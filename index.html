@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CastMind — 轻量级情境感知时序预测开源项目与交互协议</title>
   <meta name="description" content="CastMind 是中国科学技术大学认知智能全国重点实验室 AGI 研究组发布的轻量级情境感知时序预测开源项目，包含 CastMind 4B 模型权重、CastMind Harness 运行框架、开放预测交互协议与统一评测套件。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230b2242' d='M9 5h5L7 27H2z'/%3E%3Cpath fill='%231d63dc' d='M17 5h5l-7 22h-5z'/%3E%3Cpath fill='%237dd3fc' d='M25 5h5l-7 22h-5z'/%3E%3C/svg%3E">
   <style>
     :root {
       --bg-page: #f8fafd;
@@ -35,7 +36,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 67px; font-size: 16px; }
     body {
       font-family: var(--font-sans);
       background-color: var(--bg-page);
@@ -44,6 +45,10 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
+
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+    button, summary { touch-action: manipulation; }
 
     .container {
       max-width: 1180px;
@@ -113,6 +118,7 @@
       transition: color 0.2s ease;
     }
     .nav-links a:hover { color: var(--blue-600); }
+    .nav-actions .menu-toggle { display: none; }
     .nav-actions { display: flex; align-items: center; gap: 8px; }
 
     .btn {
@@ -158,7 +164,7 @@
     /* ===== Hero ===== */
     .hero {
       position: relative;
-      padding: 76px 0 64px;
+      padding: clamp(64px, 9vh, 96px) 0 clamp(56px, 8vh, 84px);
       background:
         radial-gradient(circle at 12% 18%, rgba(29, 99, 220, 0.08), transparent 40%),
         radial-gradient(circle at 88% 12%, rgba(13, 148, 136, 0.08), transparent 36%),
@@ -180,7 +186,7 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      max-width: 940px;
+      max-width: 1000px;
       margin: 0 auto;
     }
     .hero-badge {
@@ -195,9 +201,10 @@
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--navy-800);
-      margin-bottom: 22px;
+      margin-bottom: 32px;
     }
     .hero-badge-dot {
+      flex-shrink: 0;
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -205,83 +212,74 @@
       box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.18);
     }
     .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 3.65rem);
+      font-size: clamp(2.4rem, 5vw, 3.55rem);
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.24;
       letter-spacing: -0.03em;
       color: var(--navy-900);
-      margin-bottom: 16px;
+      margin-bottom: 26px;
     }
     .hero h1 .accent {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-size: 1.06em;
       background: linear-gradient(120deg, var(--blue-600) 0%, var(--teal-600) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
-    .hero-subtitle {
-      font-size: clamp(1.06rem, 2vw, 1.3rem);
-      font-weight: 600;
-      color: var(--navy-800);
-      margin-bottom: 16px;
-    }
     .hero-desc {
-      font-size: 1.02rem;
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
       color: var(--text-secondary);
-      max-width: 820px;
-      margin: 0 auto 30px;
+      max-width: 760px;
+      margin: 0 auto 36px;
       line-height: 1.78;
     }
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 46px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
-      text-align: left;
     }
-    .kpi-card {
-      background: rgba(255, 255, 255, 0.94);
+    .hero h1, .hero-desc { text-wrap: balance; }
+    .hero-desc span { display: block; }
+    .hero-cta .btn { padding: 12px 24px; }
+    .hero-results {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 820px;
+      margin: 48px auto 0;
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 20px 22px;
+      background: rgba(255, 255, 255, 0.86);
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
     }
-    .kpi-card:hover { transform: translateY(-2px); border-color: var(--border-blue); }
-    .kpi-label {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .hero-results > div { display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-end; padding: 20px 12px; gap: 6px; }
+    .hero-results > div + div { border-left: 1px solid var(--border-light); }
+    .hero-results dt {
       color: var(--text-muted);
-      margin-bottom: 6px;
+      font-size: 0.91rem;
+      text-wrap: balance;
     }
-    .kpi-value {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 6px;
+    .hero-results dd {
+      color: var(--blue-600);
+      font: 750 1.8rem/1.25 var(--font-sans);
+      letter-spacing: -0.03em;
     }
-    .kpi-value.blue { color: var(--blue-600); }
-    .kpi-value.teal { color: var(--teal-600); }
-    .kpi-note { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.45; }
+    .hero-results > div:first-child dd { color: var(--navy-900); }
+    .hero-results > div:last-child dd { color: #08776e; }
+    .hero-results dt .metric-break { margin-left: 0.2em; }
+    .hero-results dd span { color: var(--text-muted); font-weight: 500; }
 
     /* ===== Generic Sections ===== */
-    section { padding: 76px 0; }
+    section { padding: clamp(78px, 7vw, 100px) 0; }
     section.alt-bg {
       background: #ffffff;
       border-top: 1px solid var(--border-light);
       border-bottom: 1px solid var(--border-light);
     }
-    .section-header { margin-bottom: 40px; max-width: 840px; }
+    .section-header { margin-bottom: 44px; max-width: 780px; }
     .section-kicker {
       display: inline-flex;
       align-items: center;
@@ -292,7 +290,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--blue-600);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
     .section-kicker::before {
       content: "";
@@ -302,26 +300,32 @@
       background: var(--blue-600);
     }
     .section-title {
-      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-size: clamp(1.7rem, 3vw, 2.15rem);
       font-weight: 800;
       color: var(--navy-900);
       letter-spacing: -0.02em;
       line-height: 1.25;
-      margin-bottom: 12px;
+      margin-bottom: 0;
     }
-    .section-lead { font-size: 1.02rem; color: var(--text-secondary); line-height: 1.75; }
+    .section-lead { font-size: 1.08rem; color: var(--text-secondary); line-height: 1.9; margin-top: 18px; text-wrap: pretty; }
 
-    /* ===== 01 Open-Source Release Matrix ===== */
+    section:not(.hero) .container { max-width: 1104px; }
+    .section-lead strong { color: var(--navy-900); }
+    .release-grid > *, .method-layout > *, .bench-details > * { min-width: 0; }
+    summary { cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+
+    /* ===== 01 Open-source project ===== */
     .release-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
     }
     .release-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: clamp(26px, 2.5vw, 32px);
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -334,6 +338,7 @@
       box-shadow: var(--shadow-md);
     }
     .release-icon {
+      flex-shrink: 0;
       width: 40px;
       height: 40px;
       border-radius: 10px;
@@ -345,38 +350,40 @@
       font-family: var(--font-mono);
       font-weight: 800;
       font-size: 0.9rem;
-      margin-bottom: 14px;
+      margin-right: 14px;
       border: 1px solid var(--border-blue);
     }
+    .release-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .release-card h3 {
-      font-size: 1.06rem;
+      display: flex;
+      align-items: center;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--navy-900);
-      margin-bottom: 8px;
+      margin-bottom: 20px;
     }
     .release-card p {
-      font-size: 0.88rem;
+      text-wrap: pretty;
+      font-size: 1rem;
       color: var(--text-secondary);
-      line-height: 1.62;
-      margin-bottom: 18px;
+      line-height: 1.9;
+      margin-bottom: 28px;
     }
     .release-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-light);
+      align-items: center;
     }
     .release-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 11px;
+      padding: 7px 13px;
       border-radius: 7px;
       background: var(--bg-subtle);
       border: 1px solid var(--border-blue);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--blue-600);
       transition: all 0.18s ease;
@@ -387,217 +394,51 @@
       color: #ffffff;
     }
 
-    /* ===== 02 Refactored Paradigm & Workflow ===== */
-    .paradigm-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      margin-bottom: 34px;
-    }
-    .paradigm-card {
-      background: var(--bg-page);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-    }
-    .paradigm-card.featured {
-      background: linear-gradient(145deg, #0b2242 0%, #123666 100%);
-      color: #ffffff;
-      border-color: #1e4b8a;
-      box-shadow: var(--shadow-lg);
-    }
-    .paradigm-tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-    .paradigm-card:not(.featured) .paradigm-tag { background: #e2e8f0; color: var(--text-secondary); }
-    .paradigm-card.featured .paradigm-tag {
-      background: rgba(56, 189, 248, 0.18);
-      color: #7dd3fc;
-      border: 1px solid rgba(125, 211, 252, 0.3);
-    }
-    .paradigm-card h3 { font-size: 1.24rem; font-weight: 700; margin-bottom: 12px; }
-    .flow-pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    .paradigm-card:not(.featured) .flow-pill-row {
-      background: #ffffff;
-      border: 1px dashed #cbd5e1;
-      color: var(--text-secondary);
-    }
-    .paradigm-card.featured .flow-pill-row {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #e0f2fe;
-    }
-    .paradigm-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .paradigm-list li {
-      font-size: 0.92rem;
-      line-height: 1.65;
-      padding-left: 16px;
-      position: relative;
-    }
-    .paradigm-list li::before {
-      content: "";
+    /* ===== 02 Context-aware forecasting ===== */
+    .method-layout { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(30px, 5vw, 68px); align-items: center; }
+    .method-steps { list-style: none; counter-reset: method; }
+    .method-steps li { position: relative; padding: 0 0 25px 55px; counter-increment: method; }
+    .method-steps li:last-child { padding-bottom: 0; }
+    .method-steps li::before {
+      content: counter(method, decimal-leading-zero);
       position: absolute;
       left: 0;
-      top: 10px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-    }
-    .paradigm-card:not(.featured) .paradigm-list li { color: var(--text-secondary); }
-    .paradigm-card:not(.featured) .paradigm-list li::before { background: #94a3b8; }
-    .paradigm-card:not(.featured) .paradigm-list strong { color: var(--navy-900); }
-    .paradigm-card.featured .paradigm-list li { color: #dbeafe; }
-    .paradigm-card.featured .paradigm-list li::before { background: #2dd4bf; }
-    .paradigm-card.featured .paradigm-list strong { color: #ffffff; }
-
-    /* New Engineering Loop Cards */
-    .loop-panel {
-      background: var(--bg-page);
-      border: 1px solid var(--border-blue);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-    }
-    .loop-panel-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .loop-panel-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--navy-900);
-    }
-    .loop-panel-badge {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--teal-600);
-      background: var(--teal-100);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .loop-grid {
+      top: 0;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-    .loop-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .loop-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .loop-step {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--blue-600);
-      background: var(--blue-100);
-      padding: 3px 10px;
-      border-radius: 6px;
-    }
-    .loop-card h4 {
-      font-size: 1.04rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      margin-bottom: 8px;
-    }
-    .loop-card p {
-      font-size: 0.89rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-      margin-bottom: 14px;
-    }
-    .loop-tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-light);
-    }
-    .loop-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--navy-800);
-      background: var(--bg-subtle);
-      padding: 3px 8px;
-      border-radius: 5px;
-    }
-    .scenario-strip {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-left: 4px solid var(--teal-600);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .scenario-strip-label {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--teal-600);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
-    }
-    .scenario-strip-text {
-      font-size: 0.92rem;
-      color: var(--navy-900);
-      font-weight: 600;
-    }
-    .scenario-strip-flow {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-    .scenario-node {
+      place-items: center;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
       background: var(--bg-subtle);
       border: 1px solid var(--border-blue);
-      color: var(--navy-900);
-      padding: 5px 10px;
-      border-radius: 7px;
+      color: var(--blue-600);
+      font: 700 0.86rem var(--font-mono);
     }
+    .method-steps li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 43px;
+      bottom: 6px;
+      border-left: 1px dashed var(--border-blue);
+    }
+    .method-steps h3 { color: var(--navy-900); font-size: 1.08rem; margin-bottom: 8px; }
+    .method-steps p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; }
+    .promo-example {
+      margin: 0;
+      padding: 28px 30px 24px;
+      background: linear-gradient(135deg, #f6faff, #fcfeff);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .promo-example h3 { color: var(--navy-900); font-size: 1.1rem; }
+    .promo-example > p { margin-top: 4px; color: var(--text-muted); font-size: 0.9rem; }
+    .promo-example svg { display: block; width: 100%; margin-top: 25px; }
+    .promo-line { fill: none; stroke-width: 3; stroke-linejoin: round; }
+    .promo-example figcaption { margin-top: 8px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.75; }
 
-    /* ===== 03 Protocol Section (#protocol) ===== */
+    /* ===== 03 Protocol & Harness ===== */
     .protocol-section {
       background: var(--bg-dark);
       color: #f8fafc;
@@ -618,83 +459,22 @@
     .protocol-section .section-kicker::before { background: #38bdf8; }
     .protocol-section .section-title { color: #ffffff; }
     .protocol-section .section-lead { color: #cbd5e1; }
-
-    .arch-diagram {
+    .protocol-flow {
       display: grid;
-      grid-template-columns: 1fr auto 1.35fr auto 1fr;
-      align-items: stretch;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .arch-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(148, 163, 184, 0.24);
+      grid-template-columns: 1fr 38px 1.45fr 38px 1fr;
+      align-items: center;
+      padding: 24px 26px;
+      margin-bottom: 40px;
+      background: rgba(15, 35, 66, 0.48);
+      border: 1px solid rgba(148, 163, 184, 0.26);
       border-radius: var(--radius-md);
-      padding: 20px;
-    }
-    .arch-box.core {
-      background: linear-gradient(155deg, #163a6b 0%, #0f294d 100%);
-      border: 1.5px solid #38bdf8;
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.16);
-    }
-    .arch-box.output {
-      background: rgba(13, 148, 136, 0.12);
-      border-color: rgba(45, 212, 191, 0.35);
-    }
-    .arch-box h4 {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .arch-box ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 0.87rem;
-      color: #cbd5e1;
-    }
-    .arch-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #38bdf8;
-      font-weight: 700;
-      font-size: 1.25rem;
-    }
-
-    .harness-base {
-      background: rgba(29, 99, 220, 0.14);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      border-radius: var(--radius-md);
-      padding: 18px 22px;
-      margin-bottom: 32px;
-    }
-    .harness-base-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .harness-base-title { font-weight: 800; font-size: 1.02rem; color: #93c5fd; }
-    .harness-modules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .harness-mod {
-      background: rgba(10, 25, 47, 0.76);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 8px;
-      padding: 10px 12px;
       text-align: center;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #e2e8f0;
     }
+    .protocol-flow dt { color: #fff; font-weight: 700; font-size: 1.03rem; }
+    .protocol-flow dd { color: #cbd5e1; margin-top: 6px; font-size: 0.92rem; text-wrap: balance; }
+    .protocol-flow dl:nth-of-type(2) dt { color: #7dd3fc; }
+    .protocol-flow dl:last-child dt { color: #5eead4; }
+    .protocol-flow svg { width: 34px; height: 18px; stroke: #7394c6; fill: none; stroke-width: 1.5; }
 
     .proto-tabs {
       display: inline-flex;
@@ -702,17 +482,17 @@
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 10px;
       padding: 4px;
-      margin-bottom: 22px;
+      margin-bottom: 32px;
       gap: 4px;
     }
     .proto-tab-btn {
       background: transparent;
       border: none;
-      color: #94a3b8;
+      color: #cbd5e1;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       font-weight: 600;
-      padding: 8px 16px;
+      padding: 10px 20px;
       border-radius: 7px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -722,52 +502,29 @@
     .proto-panel { display: none; }
     .proto-panel.active { display: block; }
 
-    .protocol-explorer {
+    .protocol-steps { border-block: 1px solid rgba(148, 163, 184, 0.25); }
+    .proto-step + .proto-step { border-top: 1px solid rgba(148, 163, 184, 0.2); }
+    .proto-step summary {
       display: grid;
-      grid-template-columns: 1fr 1.18fr;
+      grid-template-columns: 32px 145px 1fr auto;
       gap: 22px;
-      margin-bottom: 34px;
+      align-items: center;
+      padding: 26px 4px;
+      list-style: none;
     }
-    .protocol-steps { display: flex; flex-direction: column; gap: 12px; }
-    .proto-step-btn {
-      width: 100%;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: var(--radius-md);
-      padding: 15px 18px;
-      color: #cbd5e1;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: inherit;
-    }
-    .proto-step-btn:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(125, 211, 252, 0.45); }
-    .proto-step-btn.active {
-      background: rgba(29, 99, 220, 0.22);
-      border-color: #38bdf8;
-      color: #ffffff;
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
-    }
-    .proto-step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; gap: 8px; }
-    .proto-step-name { font-weight: 700; font-size: 0.96rem; color: #ffffff; }
-    .proto-step-code {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.14);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .proto-step-desc { font-size: 0.85rem; color: #94a3b8; line-height: 1.5; }
-    .proto-step-btn.active .proto-step-desc { color: #dbeafe; }
+    .step-number { color: #7dd3fc; font: 600 0.93rem var(--font-mono); }
+    .proto-step-name { font-size: 1.09rem; color: #fff; }
+    .proto-step-desc { line-height: 1.85; color: #cbd5e1; text-wrap: pretty; }
+    .proto-step summary::after { content: "JSON  ＋"; color: #7dd3fc; white-space: pre; font: 600 0.84rem var(--font-mono); }
+    .proto-step[open] summary::after { content: "JSON  －"; }
+    .proto-step summary:hover .proto-step-name, .proto-step[open] .proto-step-name { color: #7dd3fc; }
 
     .protocol-terminal {
       background: #06101f;
       border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: var(--radius-md);
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      margin-bottom: 26px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
     .terminal-bar {
@@ -787,33 +544,34 @@
     .terminal-body {
       padding: 18px 20px;
       font-family: var(--font-mono);
-      font-size: 0.82rem;
-      line-height: 1.66;
+      font-size: 0.9rem;
+      line-height: 1.58;
       color: #e2e8f0;
-      overflow-x: auto;
-      white-space: pre;
-      flex: 1;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 32rem;
+      overflow-y: auto;
+      scrollbar-color: #3f5371 #06101f;
     }
     .tok-key { color: #7dd3fc; }
     .tok-str { color: #86efac; }
     .tok-num { color: #fcd34d; }
-    .tok-cmt { color: #64748b; }
 
     .ops-table-wrap {
       background: rgba(6, 16, 31, 0.78);
       border: 1px solid rgba(148, 163, 184, 0.24);
       border-radius: var(--radius-md);
       overflow-x: auto;
-      margin-bottom: 34px;
     }
     .ops-table {
+      min-width: 800px;
       width: 100%;
       border-collapse: collapse;
       font-size: 0.88rem;
       color: #e2e8f0;
     }
     .ops-table th, .ops-table td {
-      padding: 13px 18px;
+      padding: 19px;
       text-align: left;
       border-bottom: 1px solid rgba(148, 163, 184, 0.15);
     }
@@ -835,37 +593,33 @@
       font-size: 0.8rem;
     }
 
-    .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .cap-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: var(--radius-md);
-      padding: 22px;
-    }
-    .cap-card h4 { font-size: 1.04rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
-    .cap-sub {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #2dd4bf;
-      margin-bottom: 10px;
-      font-family: var(--font-mono);
-    }
-    .cap-card p { font-size: 0.89rem; color: #cbd5e1; line-height: 1.66; }
+    .terminal-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .terminal-bar { gap: 14px; }
+    .ops-table th:nth-child(2) { white-space: nowrap; }
+    .ops-table td:nth-child(2) { min-width: 9em; }
 
     /* ===== 04 Benchmarks ===== */
-    .bench-layout {
+    .bench-details {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 26px;
-      align-items: start;
-      margin-bottom: 30px;
+      grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+      gap: clamp(30px, 3vw, 46px);
+      align-items: center;
+      margin-top: 52px;
     }
+    .bench-details .chart-card { padding: 26px; }
+    .benchmark-finding + .benchmark-finding { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--border-light); }
+    .benchmark-finding h3 { color: var(--navy-900); font-size: 1.12rem; margin-bottom: 10px; }
+    .benchmark-finding p { color: var(--text-secondary); line-height: 1.85; text-wrap: pretty; }
+    .benchmark-finding p + p { margin-top: 12px; }
+    .benchmark-finding strong { color: var(--navy-900); }
+    .benchmark-source { color: var(--text-muted); margin-top: 18px; font-size: 0.92rem; line-height: 1.8; }
+
     .chart-card {
       background: #ffffff;
       border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-md);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
     }
     .chart-card-head {
       display: flex;
@@ -885,7 +639,8 @@
       border-radius: 999px;
       font-weight: 600;
     }
-    .scatter-wrap { position: relative; width: 100%; }
+    .scatter-wrap { position: relative; max-width: 740px; margin: 22px auto; }
+    #scalingChart text { pointer-events: none; }
     .scatter-tooltip {
       position: absolute;
       pointer-events: none;
@@ -895,27 +650,13 @@
       border-radius: 8px;
       font-size: 0.8rem;
       line-height: 1.45;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-sm);
       opacity: 0;
       transition: opacity 0.15s ease;
       z-index: 10;
       white-space: nowrap;
     }
-    .chart-footnote { font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
-
-    .advantage-stack { display: flex; flex-direction: column; gap: 15px; }
-    .adv-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-left: 4px solid var(--blue-600);
-      border-radius: var(--radius-md);
-      padding: 19px 21px;
-      box-shadow: var(--shadow-sm);
-    }
-    .adv-card.teal { border-left-color: var(--teal-600); }
-    .adv-card.navy { border-left-color: var(--navy-900); }
-    .adv-card h4 { font-size: 0.98rem; font-weight: 700; color: var(--navy-900); margin-bottom: 6px; }
-    .adv-card p { font-size: 0.89rem; color: var(--text-secondary); line-height: 1.65; }
+    .chart-footnote { text-wrap: pretty; font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; }
 
     .table-wrap {
       background: #ffffff;
@@ -924,9 +665,9 @@
       overflow-x: auto;
       box-shadow: var(--shadow-sm);
     }
-    .data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
     .data-table th, .data-table td {
-      padding: 13px 18px;
+      padding: 19px 30px;
       text-align: left;
       border-bottom: 1px solid var(--border-light);
     }
@@ -934,66 +675,43 @@
       background: var(--bg-subtle);
       color: var(--navy-900);
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.94rem;
     }
     .data-table tr:last-child td { border-bottom: none; }
     .data-table tr.highlight-row { background: #eff6ff; font-weight: 700; color: var(--navy-900); }
-    .badge-delta {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.77rem;
-      font-weight: 700;
-      color: var(--teal-600);
-      background: var(--teal-100);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
+    .data-table :is(td, th):not(:first-child) { text-align: right; white-space: nowrap; }
+    .data-table .highlight-row td:last-child { color: var(--blue-600); }
+    .group-short { display: none; }
+    .data-table u { text-underline-offset: 3px; }
+    .chart-card svg { display: block; }
 
-    /* ===== 05 Cases ===== */
-    .case-legend {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 18px;
-      margin-bottom: 18px;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-    }
-    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
-    .legend-line { width: 22px; height: 3px; border-radius: 2px; }
-    .legend-line.truth { background: #0f294d; }
-    .legend-line.castmind { background: #1d63dc; }
-    .legend-line.base { background: repeating-linear-gradient(90deg, #94a3b8 0 5px, transparent 5px 9px); }
-    .legend-band {
-      width: 18px;
-      height: 10px;
-      border-radius: 3px;
-      background: rgba(43, 125, 233, 0.18);
-      border: 1px solid rgba(43, 125, 233, 0.35);
-    }
-    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .case-card {
-      background: #ffffff;
+    /* ===== 05 Industry examples ===== */
+    .case-figure {
+      margin: 0;
+      overflow: hidden;
+      background: #fff;
       border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 18px 18px 14px;
+      border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .case-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .case-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .case-title { font-size: 0.93rem; font-weight: 700; color: var(--navy-900); }
-    .case-mae {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--teal-600);
-      background: var(--teal-100);
-      padding: 2px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
+    .case-image-scroll { overflow-x: auto; overscroll-behavior-inline: contain; }
+    .case-image { display: block; width: 100%; height: auto; }
+    .case-image-caption { padding: 13px 20px 15px; border-top: 1px solid var(--border-light); color: var(--text-muted); font-size: 0.9rem; }
+    .case-takeaway {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      gap: 18px;
+      margin-top: 32px;
+      padding: 24px 28px;
+      border-left: 4px solid var(--blue-600);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      background: #eff6ff;
+      color: var(--navy-900);
     }
+    .case-takeaway-label { padding-top: 3px; color: var(--blue-600); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; }
+    .case-takeaway p { line-height: 1.75; text-wrap: pretty; }
+    .case-takeaway strong { color: var(--blue-600); }
 
     /* ===== 06 Quickstart & Local Deployment ===== */
     .quickstart-box {
@@ -1001,7 +719,7 @@
       border: 1px solid #1e3a5f;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-md);
       color: #e2e8f0;
     }
     .qs-header {
@@ -1010,7 +728,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 20px;
+      padding: 18px 24px;
       background: #10203a;
       border-bottom: 1px solid rgba(148, 163, 184, 0.18);
     }
@@ -1021,7 +739,7 @@
       color: #94a3b8;
       padding: 6px 13px;
       border-radius: 7px;
-      font-size: 0.84rem;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
@@ -1045,41 +763,22 @@
     }
     .qs-copy-btn:hover { background: rgba(255, 255, 255, 0.15); }
     .qs-code {
-      padding: 22px 24px;
+      padding: 32px;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.94rem;
       line-height: 1.72;
       overflow-x: auto;
       white-space: pre;
     }
 
-    /* ===== 07 Training & Technical Lineage ===== */
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 36px;
-    }
-    .pillar-card {
-      background: var(--bg-page);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 24px;
-    }
-    .pillar-num {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--blue-600);
-      background: var(--blue-100);
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .pillar-card h4 { font-size: 1.08rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
-    .pillar-tagline { font-size: 0.85rem; font-weight: 700; color: var(--teal-600); margin-bottom: 10px; }
-    .pillar-card p { font-size: 0.89rem; color: var(--text-secondary); line-height: 1.66; }
+    .qs-code { scrollbar-color: #3f5371 #0b1628; }
+
+    /* ===== 07 Training and research ===== */
+    .training-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-bottom: 48px; }
+    .training-card { padding-top: 20px; border-top: 2px solid var(--border-blue); }
+    .training-stage { color: var(--blue-600); font: 700 0.83rem var(--font-mono); letter-spacing: 0.06em; }
+    .training-card h3 { color: var(--navy-900); font-size: 1.13rem; margin: 10px 0; }
+    .training-card p { color: var(--text-secondary); font-size: 0.97rem; line-height: 1.85; }
 
     .papers-list {
       background: #ffffff;
@@ -1087,66 +786,35 @@
       border-radius: var(--radius-lg);
       overflow: hidden;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 40px;
     }
-    .papers-header {
-      background: var(--bg-subtle);
-      padding: 15px 24px;
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .papers-header h3 { font-size: 1.02rem; font-weight: 800; color: var(--navy-900); }
-    .papers-header span { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+    .papers-header { background: var(--bg-subtle); color: var(--navy-900); padding: 20px 28px; font-size: 1.08rem; }
     .paper-row {
       display: grid;
-      grid-template-columns: 210px 1fr 210px;
+      grid-template-columns: 1fr 3fr 1fr;
       align-items: center;
       gap: 18px;
-      padding: 18px 24px;
+      padding: 24px 28px;
       border-bottom: 1px solid var(--border-light);
     }
     .paper-row:last-child { border-bottom: none; }
     .paper-name { font-size: 1.02rem; font-weight: 800; color: var(--navy-900); }
     .paper-topic { font-size: 0.82rem; font-weight: 600; color: var(--blue-600); margin-top: 2px; }
-    .paper-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; }
+    .paper-desc { font-size: 0.96rem; color: var(--text-secondary); line-height: 1.8; }
     .paper-venue { text-align: right; }
     .venue-name { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: var(--blue-600); }
     .venue-status { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
-
-    .vision-box {
-      background: linear-gradient(135deg, #0b2242 0%, #153e75 100%);
-      color: #ffffff;
+    .closing-box {
+      margin-top: 52px;
+      padding: 42px 38px;
       border-radius: var(--radius-lg);
-      padding: 42px 36px;
+      background: linear-gradient(125deg, var(--navy-900), var(--navy-800));
+      color: #fff;
       text-align: center;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-md);
     }
-    .vision-box h2 {
-      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
-      font-weight: 800;
-      margin-bottom: 14px;
-      letter-spacing: -0.02em;
-    }
-    .vision-box p {
-      max-width: 780px;
-      margin: 0 auto 24px;
-      font-size: 0.98rem;
-      color: #dbeafe;
-      line-height: 1.8;
-    }
-    .vision-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn-light { background: #ffffff; color: var(--navy-900); }
-    .btn-light:hover { background: #e0edff; }
-    .btn-dark-outline {
-      background: transparent;
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.35);
-    }
-    .btn-dark-outline:hover { background: rgba(255, 255, 255, 0.1); }
+    .closing-box h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.5; text-wrap: balance; }
+    .closing-box p { max-width: 760px; margin: 14px auto 0; color: #d5e4f6; line-height: 1.9; text-wrap: balance; }
+    .footer-inner a { color: var(--blue-600); }
 
     /* ===== Footer ===== */
     footer {
@@ -1165,20 +833,143 @@
     }
 
     /* ===== Responsive ===== */
-    @media (max-width: 1024px) {
-      .kpi-grid, .release-grid { grid-template-columns: repeat(2, 1fr); }
-      .loop-grid, .cap-grid, .cases-grid, .pillars-grid { grid-template-columns: 1fr; }
-      .bench-layout, .protocol-explorer, .paradigm-grid { grid-template-columns: 1fr; }
-      .arch-diagram { grid-template-columns: 1fr; }
-      .arch-arrow { transform: rotate(90deg); padding: 4px 0; }
-      .harness-modules { grid-template-columns: repeat(2, 1fr); }
-      .paper-row { grid-template-columns: 1fr; gap: 8px; }
-      .paper-venue { text-align: left; }
+    @media (max-width: 990px) {
+      .bench-details { grid-template-columns: 1fr; gap: 32px; }
+      .benchmark-findings { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+      .benchmark-finding + .benchmark-finding { padding-top: 0; margin-top: 0; border-top: 0; }
+      .method-layout { grid-template-columns: 1fr 1fr; }
+      .promo-example { padding: 22px; }
+      .training-grid { gap: 20px; }
+      .hero-results dt { font-size: 0.84rem; }
     }
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .kpi-grid, .release-grid { grid-template-columns: 1fr; }
-      .vision-box { padding: 30px 20px; }
+    @media (max-width: 940px) {
+      .brand-tag { display: none; }
+      .nav-links { gap: 16px; }
+      .release-grid { gap: 20px; }
+      .release-card { padding: 26px; }
+      .proto-step summary { grid-template-columns: 26px 115px 1fr auto; gap: 16px; }
+      .data-table td, .data-table th { padding: 18px 20px; }
+      .ops-table { min-width: 0; }
+      .ops-table th, .ops-table td { padding: 12px; }
+      .paper-row { grid-template-columns: 1fr auto; gap: 8px; }
+      .paper-desc { grid-area: 2 / 1 / 3 / 3; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 59px; }
+      .container { padding: 0 18px; }
+      .nav-inner { height: 58px; gap: 10px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 8px 18px;
+        background: #fff;
+        border-block: 1px solid var(--border-light);
+        box-shadow: var(--shadow-md);
+      }
+      .nav-links.open { display: block; }
+      .nav-links a { display: block; padding: 10px 0; }
+      .nav-actions .menu-toggle { display: inline-flex; padding: 9px; }
+      section { padding: 68px 0; }
+      .section-header { margin-bottom: 32px; }
+      .section-lead { font-size: 1rem; margin-top: 16px; }
+      .section-kicker { font-size: 0.73rem; margin-bottom: 10px; }
+      .hero { padding: 64px 0 54px; }
+      .hero-results { margin-top: 38px; }
+      .hero-results > div { padding: 16px 6px; gap: 6px; }
+      .hero-results dt { font-size: 0.78rem; }
+      .hero-results dd { font-size: clamp(1.05rem, 4.7vw, 1.42rem); }
+      .method-layout, .training-grid, .benchmark-findings { grid-template-columns: 1fr; }
+      .promo-example { width: 100%; max-width: 520px; justify-self: center; }
+      .method-steps li { padding-left: 48px; }
+      .bench-details { margin-top: 32px; }
+      .training-grid { gap: 26px; margin-bottom: 36px; }
+      .training-card { padding-top: 15px; }
+      .closing-box { margin-top: 36px; padding: 34px 20px; }
+      .case-image { width: 1134px; max-width: none; }
+      .hero h1 { font-size: clamp(1.85rem, 5.8vw, 2.45rem); line-height: 1.33; }
+      .hero h1 .accent { font-size: 1.24em; }
+      .hero-badge { font-size: 0.76rem; margin-bottom: 26px; }
+      .hero-cta { gap: 12px; }
+      .hero-cta .btn { padding: 11px 17px; font-size: 0.9rem; }
+      .hero-desc { max-width: 30em; margin-bottom: 30px; }
+      .release-grid { grid-template-columns: 1fr; }
+      .release-card h3 { font-size: 1.14rem; margin-bottom: 14px; }
+      .release-card p { margin-bottom: 22px; }
+      .proto-step summary {
+        grid-template-columns: 26px 1fr auto;
+        gap: 6px 12px;
+        padding: 22px 0;
+      }
+      .proto-step summary::after { grid-column: 3; grid-row: 1; }
+      .proto-step-desc { grid-column: 2 / 4; font-size: 0.96rem; }
+      .protocol-flow { grid-template-columns: 1fr; gap: 12px; padding: 22px 20px; text-align: left; }
+      .protocol-flow svg { width: 20px; height: 16px; transform: rotate(90deg); }
+      .protocol-flow dd { margin-top: 3px; }
+      .proto-step-name { font-size: 1.04rem; }
+      .benchmark-source { font-size: 0.86rem; }
+      .footer-inner > div { text-wrap: balance; }
+
+      .ops-table thead { position: absolute; clip-path: inset(100%); }
+      .ops-table, .ops-table tbody, .ops-table tr, .ops-table td { display: block; }
+      .ops-table tr { padding: 12px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); }
+      .ops-table tr:last-child { border: none; }
+      .ops-table td { padding: 2px 0; border: none; overflow-wrap: anywhere; }
+      .ops-table td:nth-child(2) { display: none; }
+      .ops-table td:nth-child(3) { color: #cbd5e1; }
+      .qs-header { padding: 12px; gap: 8px; }
+      .qs-tabs { gap: 4px; }
+      .qs-tab, .qs-copy-btn { padding: 7px 9px; }
+      .qs-code { font-size: 0.78rem; padding: 16px; }
+      .papers-header, .paper-row { padding: 20px 16px; }
+      .footer-inner { line-height: 1.8; font-size: 0.8rem; }
+    }
+    @media (max-width: 580px) {
+      .hero h1 .subject { display: block; }
+      .hero-badge { padding: 6px 12px; font-size: 0.72rem; text-wrap: balance; }
+      .hero-badge { max-width: 100%; }
+      .release-card { padding: 24px; }
+      .proto-tabs { margin-bottom: 26px; }
+      .proto-tab-btn { padding: 9px 14px; }
+      .terminal-body { font-size: 0.8rem; padding: 16px; }
+      .terminal-bar { padding: 10px 12px; }
+      .terminal-title { font-size: 0.75rem; }
+
+      .chart-card, .bench-details .chart-card { padding: 14px; }
+      .promo-example { padding: 20px 16px; }
+      .hero-results dt { font-size: 0.72rem; }
+      .hero-results > div { padding: 14px 4px; }
+      .hero-results dd { white-space: nowrap; }
+      .hero-results .metric-break { display: block; }
+      .chart-card-title { font-size: 0.95rem; }
+      .chart-card-tag { display: none; }
+      .chart-card-head { margin-bottom: 8px; }
+      .data-table { font-size: 0.86rem; }
+      .data-table th { font-size: 0.82rem; }
+      .data-table td:first-child { overflow-wrap: anywhere; }
+      .data-table .group-names { display: none; }
+      .data-table .group-short { display: inline; }
+      .data-table th, .data-table td { padding: 16px 9px; }
+      .case-image-caption { padding: 12px 14px; font-size: 0.82rem; }
+      .case-takeaway { grid-template-columns: 1fr; gap: 7px; margin-top: 24px; padding: 20px; }
+
+      .qs-tab, .qs-copy-btn { padding: 6px; font-size: 0.78rem; }
+      .qs-header { padding: 9px; }
+      .paper-row { gap: 6px; }
+    }
+    @media (max-width: 370px) {
+      .container { padding: 0 14px; }
+      .hero-cta .btn { padding: 10px 12px; font-size: 0.86rem; }
+      .release-card { padding: 20px; }
+      .hero-results dt { font-size: 0.66rem; }
+      .data-table td, .data-table th { padding: 14px 6px; font-size: 0.78rem; }
+      .qs-tab, .qs-copy-btn { font-size: 0.74rem; padding: 5px 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
@@ -1195,253 +986,161 @@
         <span class="brand-tag">OPEN PROJECT</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#releases">开源内容</a></li>
-        <li><a href="#framework">范式演进</a></li>
-        <li><a href="#protocol">交互协议</a></li>
-        <li><a href="#benchmarks">评测基准</a></li>
-        <li><a href="#cases">行业案例</a></li>
-        <li><a href="#quickstart">快速开始</a></li>
-      </ul>
-
+      <nav aria-label="主导航">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#releases">开源内容</a></li>
+          <li><a href="#framework">预测原理</a></li>
+          <li><a href="#protocol">交互协议</a></li>
+          <li><a href="#benchmarks">评测基准</a></li>
+          <li><a href="#cases">行业案例</a></li>
+          <li><a href="#ecosystem">训练与研究</a></li>
+        </ul>
+      </nav>
       <div class="nav-actions">
-        <a href="about:blank" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
-        <a href="about:blank" target="_blank" rel="noopener" class="btn btn-outline btn-sm">HuggingFace</a>
-        <a href="#protocol" class="btn btn-primary btn-sm">Protocol</a>
+        <a href="#quickstart" class="btn btn-primary btn-sm">快速开始</a>
+        <button class="menu-toggle btn btn-outline" type="button" aria-label="导航菜单" aria-controls="navLinks" aria-expanded="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4H18M2 10H18M2 16H18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
+  <main>
   <!-- ===== Hero ===== -->
   <section id="overview" class="hero">
     <div class="hero-grid-bg" aria-hidden="true"></div>
     <div class="container hero-content">
       <div class="hero-badge">
         <span class="hero-badge-dot"></span>
-        <span>开源项目发布 · 中国科学技术大学认知智能全国重点实验室 AGI 研究组</span>
+        <span>中国科学技术大学认知智能全国重点实验室 AGI 研究组</span>
       </div>
 
       <h1>
         <span class="accent">CastMind 4B</span><br />
-        轻量级情境感知时序预测开源项目
+        轻量级情境感知<span class="subject">时序预测开源项目</span>
       </h1>
 
-      <p class="hero-subtitle">
-        开放模型权重 · 标准化 Harness 交互协议 · 本地端侧独立闭环
-      </p>
-
-      <p class="hero-desc">
-        CastMind 以通义千问 <strong>Qwen3.5-4B</strong> 为基座，以“情境认知推理 ↔ 情境主动获取”双向协同为核心，配套开源 <strong>CastMind Harness</strong> 运行框架与 <strong>Agentic RL</strong> 后训练体系。仅凭 40 亿参数即可在本地独立完成证据检索、数值试算、候选校验与可审计决策的完整闭环。
-      </p>
+      <p class="hero-desc"><span>CastMind 4B 从历史记录中查找相似事件，判断促销、天气等因素如何影响预测。</span><span>CastMind Harness 在本地调整曲线、校验结果，记录每次修改的依据。</span></p>
 
       <div class="hero-cta">
-        <a href="about:blank" target="_blank" rel="noopener" class="btn btn-primary">
+          <a data-resource="github" href="about:blank" target="_blank" rel="noopener" class="btn btn-primary" aria-label="在 GitHub 查看项目主页仓库">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.01c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
           <span>GitHub 仓库</span>
         </a>
-        <a href="about:blank" target="_blank" rel="noopener" class="btn btn-outline">
-          <span>🤗 HuggingFace 模型</span>
-        </a>
-        <a href="about:blank" target="_blank" rel="noopener" class="btn btn-outline">
-          <span>ModelScope 魔搭</span>
-        </a>
-        <a href="#protocol" class="btn btn-ghost">
-          <span>查看 Harness 协议</span>
+        <a href="#cases" class="btn btn-ghost">
+          <span>查看预测案例</span>
         </a>
       </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">OVERALL nMAE ↓</div>
-          <div class="kpi-value blue">0.8495</div>
-          <div class="kpi-note">较同源基座（0.9611）综合预测误差大幅降低 <strong>11.61%</strong></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">LOCAL DEPLOYMENT</div>
-          <div class="kpi-value">4B 独立闭环</div>
-          <div class="kpi-note">本地端侧独立运行，全面超越 9B 推理模型与 552B Agentic 基线</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">INDUSTRY COVERAGE</div>
-          <div class="kpi-value teal">11 / 12 行业</div>
-          <div class="kpi-note">覆盖 4 大统一基准与 12 个行业领域，环境与空气质量居参评最优</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">OPEN PROTOCOL</div>
-          <div class="kpi-value">全链路可审计</div>
-          <div class="kpi-note">语言判断与数值执行解耦，开放工具协议、试算沙盒与操作回溯记录</div>
-        </div>
-      </div>
+      <dl class="hero-results" aria-label="统一评测摘要">
+        <div><dt>四项基准<span class="metric-break">整体 nMAE</span></dt><dd>0.8495</dd></div>
+        <div><dt>对比 Qwen3.5-4B<span class="metric-break">误差降幅</span></dt><dd>11.61%</dd></div>
+        <div><dt>预测误差<span class="metric-break">下降的行业</span></dt><dd>11 <span>/</span> 12</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- ===== 01 Open-Source Release Matrix ===== -->
+  <!-- ===== 01 Open source ===== -->
   <section id="releases">
     <div class="container">
       <div class="section-header">
         <div class="section-kicker">01 · OPEN-SOURCE ECOSYSTEM</div>
-        <h2 class="section-title">项目开源内容矩阵</h2>
-        <p class="section-lead">
-          CastMind 面向高隐私、低时延的行业级情境预测场景，以工程可复用、协议可扩展为原则，提供从底层模型权重、运行沙盒、交互协议到统一评测的完整开源资产。
-        </p>
+        <h2 class="section-title">模型与开源资源</h2>
+        <p class="section-lead">模型和运行框架可以部署在同一台机器上，历史数据与业务记录留在本地。通过开放的工具协议，还可以接入自己的数据源和时序模型。</p>
       </div>
 
       <div class="release-grid">
         <div class="release-card">
           <div>
-            <div class="release-icon">4B</div>
-            <h3>CastMind-4B 模型权重</h3>
-            <p>基于 Qwen3.5-4B 经多领域全链路 SFT 与 Agentic RL 后训练锻造，支持本地单卡与端侧部署，开箱即用完成情境归因与策略决策。</p>
+            <h3><span class="release-icon" aria-hidden="true">4B</span>CastMind 4B 模型权重</h3>
+            <p>基于 Qwen3.5-4B，经过多领域监督微调和智能体强化学习，能根据事件信息选择工具、确定调整幅度，支持本地单卡推理。</p>
           </div>
           <div class="release-actions">
-            <a href="about:blank" target="_blank" rel="noopener" class="release-btn">HuggingFace ↗</a>
-            <a href="about:blank" target="_blank" rel="noopener" class="release-btn">ModelScope ↗</a>
+            <a href="#ecosystem" class="release-btn">训练方法 →</a>
+            <a data-resource="huggingface" href="about:blank" target="_blank" rel="noopener" class="release-btn">Hugging Face ↗</a>
+            <a data-resource="modelscope" href="about:blank" target="_blank" rel="noopener" class="release-btn">ModelScope ↗</a>
           </div>
         </div>
-
         <div class="release-card">
           <div>
-            <div class="release-icon">HS</div>
-            <h3>CastMind Harness 运行底座</h3>
-            <p>将语义推理与数值计算解耦的时序智能体运行框架，内置基础时序模型接口、情境分析、候选试算与自动约束校验引擎。</p>
+            <h3><span class="release-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg></span>CastMind Harness</h3>
+            <p>调用基础时序模型生成初始预测，再执行检索、试算和约束校验。每条候选曲线都有独立记录，便于比较和回退。</p>
           </div>
           <div class="release-actions">
-            <a href="about:blank" target="_blank" rel="noopener" class="release-btn">GitHub 源码 ↗</a>
-            <a href="#quickstart" class="release-btn">快速安装 →</a>
+            <a href="#quickstart" class="release-btn">本地运行 →</a>
+            <a data-resource="harness" href="about:blank" target="_blank" rel="noopener" class="release-btn">运行框架 ↗</a>
           </div>
         </div>
-
         <div class="release-card">
           <div>
-            <div class="release-icon">P1</div>
-            <h3>Harness 交互协议规范</h3>
-            <p>标准化多轮工具调用、结构化曲线编辑原语（局部缩放、平移、单点修改、组合操作）与异常反馈格式，便于接入自定义业务数据源。</p>
+            <h3><span class="release-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4l-3 3 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4l3 3-3 3v4a2 2 0 0 1-2 2h-2"/></svg></span>预测交互协议</h3>
+            <p>定义模型如何发起查询、编辑曲线和接收反馈。可以按比例缩放一段预测、整体平移、单点修改，或组合多项操作。</p>
           </div>
           <div class="release-actions">
-            <a href="#protocol" class="release-btn">在线协议文档 →</a>
-            <a href="about:blank" target="_blank" rel="noopener" class="release-btn">Schema 仓库 ↗</a>
+            <a href="#protocol" class="release-btn">交互示例 →</a>
+            <a data-resource="schema" href="about:blank" target="_blank" rel="noopener" class="release-btn">Schema ↗</a>
           </div>
         </div>
-
         <div class="release-card">
           <div>
-            <div class="release-icon">BM</div>
-            <h3>统一评测与复现套件</h3>
-            <p>集成 FutureCast、Time-MMD、World2TS、CiK 四大基准及 12 个行业评测脚本与示范轨迹规范，支持透明、可复现的横向对比。</p>
+            <h3><span class="release-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4v17h18M8 16v-5m5 5V5m5 11V8"/></svg></span>统一评测套件</h3>
+            <p>整合 FutureCast、Time-MMD、World2TS 和 CiK 四项基准，提供覆盖 12 个行业的评测脚本和统一的预测轨迹格式。</p>
           </div>
           <div class="release-actions">
-            <a href="about:blank" target="_blank" rel="noopener" class="release-btn">评测代码 ↗</a>
-            <a href="about:blank" target="_blank" rel="noopener" class="release-btn">数据集卡片 ↗</a>
+            <a href="#benchmarks" class="release-btn">评测结果 →</a>
+            <a data-resource="benchmark" href="about:blank" target="_blank" rel="noopener" class="release-btn">评测代码 ↗</a>
+            <a data-resource="dataset" href="about:blank" target="_blank" rel="noopener" class="release-btn">数据集 ↗</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== 02 Refactored Paradigm & Engineering Loop ===== -->
+  <!-- ===== 02 Context-aware forecasting ===== -->
   <section id="framework" class="alt-bg">
     <div class="container">
       <div class="section-header">
-        <div class="section-kicker">02 · PARADIGM EVOLUTION</div>
-        <h2 class="section-title">从“被动模式外推”到“主动认知预测”</h2>
-        <p class="section-lead">
-          真实业务现场的拐点往往先写在文字里，再落到数字上。CastMind 将时序预测重构为“情境理解—主动取证—数值试算—约束校验”的可编程闭环，使 40 亿参数模型能够在本地完成高质量动态决策。
-        </p>
+        <div class="section-kicker">02 · CONTEXT-AWARE FORECASTING</div>
+        <h2 class="section-title">外部事件如何改变预测曲线？</h2>
+        <p class="section-lead">一家门店计划在 11 月 11 日至 14 日促销。只看最近的销售记录，可能错过这四天的需求高峰。如果把整周的预测一起上调，又会高估活动结束后的销量。</p>
       </div>
-
-      <div class="paradigm-grid">
-        <div class="paradigm-card">
-          <span class="paradigm-tag">TRADITIONAL · 静态外推管线</span>
-          <h3>传统预设输入预测的局限</h3>
-          <div class="flow-pill-row">
-            <span>历史序列与预设变量</span> → <span>模式学习与外推</span> → <span>未来序列预测</span>
-          </div>
-          <ul class="paradigm-list">
-            <li><strong>拐点先于历史数据出现：</strong>供需突变、排产促销与突发事件会改写未来走向，静态外推管线在信息不足时难以主动取证，也难以判断文本事件的作用窗口与影响幅度。</li>
-            <li><strong>语义推理与数值严谨割裂：</strong>云端大参数语言模型直接生成数值容易产生偏差，同时面临业务数据隐私与高频调用的算力成本门槛。</li>
-          </ul>
-        </div>
-
-        <div class="paradigm-card featured">
-          <span class="paradigm-tag">CASTMIND · 主动认知闭环</span>
-          <h3>CastMind 情境感知预测范式</h3>
-          <div class="flow-pill-row">
-            <span>情境认知推理</span> ⇄ <span>情境主动获取</span> → <span>可审计数值预测</span>
-          </div>
-          <ul class="paradigm-list">
-            <li><strong>按需取证、精准归因：</strong>模型自主判断当前任务缺少哪些关键上下文，调用检索工具核对历史先例，并在拐点处果断修正、在稳态时克制保留初始曲线。</li>
-            <li><strong>解耦执行、本地闭环：</strong>4B 模型专注语义归因与策略规划，CastMind Harness 负责确定性数值试算与约束校验，交付附带完整证据链的可回溯预测结果。</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Refactored Engineering Workflow (Fully decoupled from confidential PPT) -->
-      <div class="loop-panel">
-        <div class="loop-panel-head">
-          <div class="loop-panel-title">CastMind 本地预测闭环：三阶段协同工作流</div>
-          <span class="loop-panel-badge">CONTEXT-AWARE AGENTIC LOOP</span>
-        </div>
-
-        <div class="loop-grid">
-          <div class="loop-card">
-            <div>
-              <div class="loop-card-top">
-                <span class="loop-step">PHASE 01</span>
-              </div>
-              <h4>基线生成与多源情境对齐</h4>
-              <p>基础时序模型依据历史序列产出初始基准曲线，系统同步接入业务计划、事件记录与相关变量，将其精确映射至目标预测窗口。</p>
-            </div>
-            <div class="loop-tag-row">
-              <span class="loop-chip">初始基线</span>
-              <span class="loop-chip">时间窗口对齐</span>
-              <span class="loop-chip">多源上下文</span>
-            </div>
-          </div>
-
-          <div class="loop-card">
-            <div>
-              <div class="loop-card-top">
-                <span class="loop-step">PHASE 02</span>
-              </div>
-              <h4>主动取证与因果归因推理</h4>
-              <p>CastMind 4B 识别关键信息缺口，按需查询历史相似周期片段与统计基线，判断外部事件属于新增扰动还是已被历史序列提前吸收。</p>
-            </div>
-            <div class="loop-tag-row">
-              <span class="loop-chip">按需检索</span>
-              <span class="loop-chip">历史先例核对</span>
-              <span class="loop-chip">克制修正</span>
-            </div>
-          </div>
-
-          <div class="loop-card">
-            <div>
-              <div class="loop-card-top">
-                <span class="loop-step">PHASE 03</span>
-              </div>
-              <h4>结构化试算与自动约束校验</h4>
-              <p>将推理结论转化为局部缩放、平移、单点修改等标准指令交由 Harness 执行，自动检查波动范围与连续性，支持多轮试算与回退。</p>
-            </div>
-            <div class="loop-tag-row">
-              <span class="loop-chip">确定性试算</span>
-              <span class="loop-chip">异常标定</span>
-              <span class="loop-chip">全链路审计</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="scenario-strip">
-          <div>
-            <div class="scenario-strip-label">典型业务闭环示例 · 零售大促备货</div>
-            <div class="scenario-strip-text">从“历史日销 + 促销排期公告”到“可复核的门店需求曲线”</div>
-          </div>
-          <div class="scenario-strip-flow">
-            <span class="scenario-node">基线预测</span> →
-            <span class="scenario-node">检索往期同档促销倍率</span> →
-            <span class="scenario-node">窗口局部缩放试算</span> →
-            <span class="scenario-node">库存上限与连续性校验</span> →
-            <span class="scenario-node">提交可审计报告</span>
-          </div>
-        </div>
+      <div class="method-layout">
+        <ol class="method-steps">
+          <li>
+            <h3>从历史销量建立初始预测</h3>
+            <p>基础时序模型根据趋势和每周的销售规律预测每日销量。CastMind 再标出促销日期。</p>
+          </li>
+          <li>
+            <h3>查找同类活动，判断影响范围</h3>
+            <p>模型检索往期促销记录，核对销量通常提高多少、何时回落，并判断初始预测是否已经包含这种变化。</p>
+          </li>
+          <li>
+            <h3>分时段试算，保留其他日期的走势</h3>
+            <p>Harness 只修改指定日期。模型可以根据校验结果重新试算，也可以在证据不足时保留初始预测。</p>
+          </li>
+        </ol>
+        <figure class="promo-example">
+          <h3>促销前后的销量预测调整</h3>
+          <p>相对每天初始预测的调整比例</p>
+          <svg viewBox="0 0 408 206" role="img" aria-label="11 月 11 至 14 日上调 26%，15、16 日下调 9%，其余日期保持不变">
+            <path d="M91 118V40H291V118Z" fill="#e1edff"/>
+            <path d="M291 118V145H391V118Z" fill="#d5f3ee"/>
+            <path d="M14 118H394" stroke="#9aabc1" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <path d="M16 118H91V40H291V118" stroke="#1d63dc" class="promo-line"/>
+            <path d="M291 118V145H391" stroke="#0d9488" class="promo-line"/>
+            <g text-anchor="middle">
+              <text x="52" y="104" fill="#64748b" font-size="16">不变</text>
+              <text x="191" y="25" fill="#1d63dc" font-size="22" font-weight="700">+26%</text>
+              <text x="191" y="86" fill="#174eaa" font-size="16">促销期间</text>
+              <text x="342" y="104" fill="#08776e" font-size="20" font-weight="700">−9%</text>
+              <g fill="#536883" font-size="15">
+                <text x="52" y="188">活动前</text>
+                <text x="191" y="188">11 月 11 至 14 日</text>
+                <text x="342" y="188">15、16 日</text>
+              </g>
+            </g>
+          </svg>
+          <figcaption>假设原本每天预计售出 100 件，促销期间调至每天 126 件，活动结束后的两天调至每天 91 件。</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -1451,105 +1150,53 @@
     <div class="container">
       <div class="section-header">
         <div class="section-kicker">03 · CASTMIND HARNESS PROTOCOL</div>
-        <h2 class="section-title">开放预测交互协议与 Harness 运行底座</h2>
-        <p class="section-lead">
-          CastMind Harness 定义了轻量级推理模型与数值计算沙盒之间的标准交互协议：先由基础时序模型生成初始预测曲线作为基准参照，再由 CastMind 4B 按需调用证据检索、结构化数值试算与约束校验工具，全链路留痕并支持随时回退。
-        </p>
+        <h2 class="section-title">CastMind Harness 交互协议</h2>
+        <p class="section-lead">CastMind 4B 决定查什么、改哪几天以及修改多少。Harness 执行指令，把检索结果、候选曲线和异常位置返回给模型，供下一轮判断使用。</p>
       </div>
 
-      <!-- Decoupled Architecture -->
-      <div class="arch-diagram">
-        <div class="arch-box">
-          <h4>预测输入 <span style="font-family:var(--font-mono);font-size:0.74rem;color:#94a3b8;">INPUT</span></h4>
-          <ul>
-            <li>• 历史目标序列</li>
-            <li>• 相关变量与事件</li>
-            <li>• 业务计划及背景文本</li>
-          </ul>
-        </div>
-        <div class="arch-arrow">→</div>
-        <div class="arch-box core">
-          <h4>CastMind 4B · 情境推理与预测决策 <span style="font-family:var(--font-mono);font-size:0.74rem;color:#7dd3fc;">QWEN3.5-4B</span></h4>
-          <ul>
-            <li>• 识别关键影响因素与精确作用时段</li>
-            <li>• 确定结构化修正方向、幅度及适用范围</li>
-            <li>• 比较初始预测与历次候选曲线，选定最终结果</li>
-          </ul>
-        </div>
-        <div class="arch-arrow">→</div>
-        <div class="arch-box output">
-          <h4>预测输出 <span style="font-family:var(--font-mono);font-size:0.74rem;color:#2dd4bf;">AUDITABLE</span></h4>
-          <ul>
-            <li>• 最终精准预测曲线</li>
-            <li>• 完整证据链与调整依据</li>
-            <li>• 全链路可回溯操作记录</li>
-          </ul>
-        </div>
+      <div class="protocol-flow" role="group" aria-label="门店销量预测流程">
+        <dl><dt>预测输入</dt><dd>近 30 天销量与促销排期</dd></dl>
+        <svg viewBox="0 0 34 18" aria-hidden="true"><path d="M2 9H31M24 2l7 7-7 7"/></svg>
+        <dl><dt>CastMind 4B ⇄ Harness</dt><dd>检索相似活动，比较多条候选曲线</dd></dl>
+        <svg viewBox="0 0 34 18" aria-hidden="true"><path d="M2 9H31M24 2l7 7-7 7"/></svg>
+        <dl><dt>预测输出</dt><dd>每日销量预测与操作记录</dd></dl>
       </div>
 
-      <div class="harness-base">
-        <div class="harness-base-head">
-          <div class="harness-base-title">CastMind Harness · 时序预测智能体运行框架（工具调用 ↓ / 结果反馈 ↑）</div>
-          <span style="font-family:var(--font-mono);font-size:0.76rem;color:#cbd5e1;">PROTOCOL SPEC · v1.0</span>
-        </div>
-        <div class="harness-modules">
-          <div class="harness-mod">基础时序预测</div>
-          <div class="harness-mod">历史与情境分析</div>
-          <div class="harness-mod">候选曲线试算</div>
-          <div class="harness-mod">数值校验与管理</div>
-        </div>
+      <div class="proto-tabs" role="group" aria-label="协议内容">
+        <button class="proto-tab-btn active" data-tab="flow" aria-controls="panel-flow" aria-pressed="true" type="button">门店促销示例</button>
+        <button class="proto-tab-btn" data-tab="schema" aria-controls="panel-schema" aria-pressed="false" type="button">工具与参数</button>
       </div>
 
-      <!-- Protocol Tabs -->
-      <div class="proto-tabs" role="tablist">
-        <button class="proto-tab-btn active" data-tab="flow" type="button">多轮交互协议流（JSON 示例）</button>
-        <button class="proto-tab-btn" data-tab="schema" type="button">标准工具与操作原语 Schema</button>
-      </div>
-
-      <!-- Tab 1: Interactive 4-step JSON Flow -->
       <div class="proto-panel active" id="panel-flow">
-        <div class="protocol-explorer">
-          <div class="protocol-steps">
-            <button class="proto-step-btn active" data-step="0" type="button">
-              <div class="proto-step-top">
-                <span class="proto-step-name">01 · 证据分析与情境检索</span>
-                <span class="proto-step-code">retrieve_context()</span>
-              </div>
-              <div class="proto-step-desc">主动识别信息缺口，取回历史相似片段与情境文本，核对事件周期与时滞。</div>
-            </button>
-
-            <button class="proto-step-btn" data-step="1" type="button">
-              <div class="proto-step-top">
-                <span class="proto-step-name">02 · 结构化数值试算</span>
-                <span class="proto-step-code">simulate_candidate()</span>
-              </div>
-              <div class="proto-step-desc">将认知结论转化为局部缩放、平移、单点修改或组合操作，交由 Harness 生成候选曲线。</div>
-            </button>
-
-            <button class="proto-step-btn" data-step="2" type="button">
-              <div class="proto-step-top">
-                <span class="proto-step-name">03 · 约束与连续性校验</span>
-                <span class="proto-step-code">verify_constraints()</span>
-              </div>
-              <div class="proto-step-desc">自动检查数值范围、历史波动合理性、前后连续性与任务约束，标出异常位置并即时反馈。</div>
-            </button>
-
-            <button class="proto-step-btn" data-step="3" type="button">
-              <div class="proto-step-top">
-                <span class="proto-step-name">04 · 多轮对比与可回溯提交</span>
-                <span class="proto-step-code">commit_forecast()</span>
-              </div>
-              <div class="proto-step-desc">对比原始预测与历次候选方案，决定补充证据重新试算、选定候选曲线或克制保留初始预测。</div>
-            </button>
-          </div>
-
-          <div class="protocol-terminal">
-            <div class="terminal-bar">
-              <div class="terminal-dots"><span></span><span></span><span></span></div>
-              <div class="terminal-title" id="terminalTitle">castmind-harness://protocol/step-01-evidence.json</div>
-            </div>
-            <div class="terminal-body" id="terminalBody"></div>
-          </div>
+        <div class="protocol-steps">
+          <details class="proto-step">
+            <summary>
+              <span class="step-number">01</span>
+              <strong class="proto-step-name">查询往期促销</strong>
+              <span class="proto-step-desc">找到两次同类活动，销量增幅的中位数为 28%。活动结束后，销量通常会回落两天。</span>
+            </summary>
+          </details>
+          <details class="proto-step">
+            <summary>
+              <span class="step-number">02</span>
+              <strong class="proto-step-name">分段调整销量</strong>
+              <span class="proto-step-desc">11 月 11 至 14 日上调 26%，15、16 日下调 9%，生成第二条候选曲线。</span>
+            </summary>
+          </details>
+          <details class="proto-step">
+            <summary>
+              <span class="step-number">03</span>
+              <strong class="proto-step-name">检查异常波动</strong>
+              <span class="proto-step-desc">预测销量均为非负数，波动在历史范围内，活动前后也没有异常跳变。</span>
+            </summary>
+          </details>
+          <details class="proto-step">
+            <summary>
+              <span class="step-number">04</span>
+              <strong class="proto-step-name">选择最终预测</strong>
+              <span class="proto-step-desc">比较初始预测与两条候选曲线，选用第二条。保留促销日历和修改记录，便于复核。</span>
+            </summary>
+          </details>
         </div>
       </div>
 
@@ -1559,70 +1206,51 @@
           <table class="ops-table">
             <thead>
               <tr>
-                <th>协议接口 / 操作原语</th>
-                <th>职责阶段</th>
+                <th>接口与操作</th>
+                <th>阶段</th>
                 <th>核心参数</th>
-                <th>确定性执行与反馈说明</th>
+                <th>作用</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><span class="ops-code">retrieve_context</span></td>
-                <td>情境主动获取</td>
+                <td>检索</td>
                 <td><code>window, query, top_k</code></td>
-                <td>按需取回相关情境文本、历史相似片段与关键统计特征，完成时间窗口对齐。</td>
+                <td>检索相似事件与历史序列，对齐时间窗口。</td>
               </tr>
               <tr>
                 <td><span class="ops-code">local_scale</span></td>
-                <td>候选曲线试算</td>
+                <td>试算</td>
                 <td><code>step_range, factor</code></td>
-                <td>对指定预测时段执行比例缩放，适用于促销放量、气象变化等幅度型冲击。</td>
+                <td>按比例调整指定时段的预测值。</td>
               </tr>
               <tr>
                 <td><span class="ops-code">shift_window</span></td>
-                <td>候选曲线试算</td>
+                <td>试算</td>
                 <td><code>step_range, delta</code></td>
-                <td>对目标区间进行整体平移修正，适用于基准水平切换或政策性固定增减。</td>
+                <td>给指定时段的各个预测值加上相同的偏移量。</td>
               </tr>
               <tr>
                 <td><span class="ops-code">point_override / composite_op</span></td>
-                <td>候选曲线试算</td>
+                <td>试算</td>
                 <td><code>indices, values / ops[]</code></td>
-                <td>支持单点精准调整或组合多步操作，自动生成新版本候选曲线并保存快照。</td>
+                <td>修改单个值或组合多步操作，保存候选曲线。</td>
               </tr>
               <tr>
                 <td><span class="ops-code">verify_constraints</span></td>
-                <td>数值校验与反馈</td>
+                <td>校验</td>
                 <td><code>candidate_id, rules</code></td>
-                <td>自动校验数值上下界、历史波动率、边界连续性与业务约束，返回异常点位。</td>
+                <td>检查数值范围、波动和边界连续性，返回异常位置。</td>
               </tr>
               <tr>
                 <td><span class="ops-code">rollback / commit_forecast</span></td>
-                <td>决策管理与审计</td>
+                <td>提交与回退</td>
                 <td><code>candidate_id | base_forecast</code></td>
-                <td>支持随时回退至早期方案或保留初始预测，输出附带完整操作日志的预测报告。</td>
+                <td>选择候选曲线或保留初始预测，记录决策依据。</td>
               </tr>
             </tbody>
           </table>
-        </div>
-      </div>
-
-      <!-- Three Core Capabilities -->
-      <div class="cap-grid">
-        <div class="cap-card">
-          <h4>情境主动获取</h4>
-          <div class="cap-sub">IDENTIFY GAPS · ON-DEMAND QUERY</div>
-          <p>在推理中主动识别信息缺口，按需检索情境文本、历史相似片段与统计特征，确保每次判断建立在充分且对齐的证据之上。</p>
-        </div>
-        <div class="cap-card">
-          <h4>情境认知推理</h4>
-          <div class="cap-sub">CAUSAL ATTRIBUTION · CALIBRATED DECISION</div>
-          <p>结合历史趋势与多源情境开展深度归因，精准识别新增影响变量与已吸收信号，在拐点处果断修正、在稳态时保持克制。</p>
-        </div>
-        <div class="cap-card">
-          <h4>情境驱动的预测与校验</h4>
-          <div class="cap-sub">STRUCTURED OPS · FULL TRACEABILITY</div>
-          <p>通过结构化指令驱动 Harness 试算与自动约束校验，支持多轮迭代与随时回退，最终交付附带完整证据链与操作记录的可审计预测报告。</p>
         </div>
       </div>
     </div>
@@ -1633,96 +1261,48 @@
     <div class="container">
       <div class="section-header">
         <div class="section-kicker">04 · UNIFIED BENCHMARKS</div>
-        <h2 class="section-title">统一评测与模型规模性能表现</h2>
-        <p class="section-lead">
-          在覆盖 <strong>FutureCast、Time-MMD、World2TS、CiK</strong> 四大基准及 <strong>12 个行业领域</strong>的统一评测中，CastMind 4B 凭 4B 参数本地独立运行，在综合表现上全面超越主流深度学习时序模型、9B 推理模型及多款 552B Agentic 基线。
-        </p>
+        <h2 class="section-title">统一评测结果</h2>
+        <p class="section-lead">在四项基准上，Qwen3.5-4B 的整体 nMAE 为 <strong>0.9611</strong>，基于它训练的 CastMind 4B 降至 <strong>0.8495</strong>。其中，Time-MMD 和 CiK 两项基准的误差降幅均超过 8%。</p>
       </div>
 
-      <div class="bench-layout">
-        <div class="chart-card">
+      <div class="table-wrap">
+        <table class="data-table" aria-label="各模型整体 nMAE 对比">
+          <thead>
+            <tr><th>模型</th><th>参数量</th><th>nMAE ↓</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row"><td>CastMind 4B</td><td>4B</td><td><strong>0.8495</strong></td></tr>
+            <tr><td><span class="group-names">Cast-R1、AdaCast、CastFSR、TimeReasoner</span><span class="group-short">Cast-R1 等四种方法</span></td><td>552B</td><td><u>0.865</u> – 0.940</td></tr>
+            <tr><td>Chronos-3 Base</td><td>470M</td><td>0.9596</td></tr>
+            <tr><td>Qwen3.5-4B</td><td>4B</td><td>0.9611</td></tr>
+            <tr><td>CastReasoner 9B</td><td>9B</td><td>1.0608</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="benchmark-source">Cast-R1、AdaCast、CastFSR 和 TimeReasoner 均基于 DeepSeek-V4.1-Flash，表中列出四种方法的得分范围。</p>
+      <div class="bench-details">
+        <figure class="chart-card">
           <div class="chart-card-head">
-            <div class="chart-card-title">模型规模 vs 全部样本 MAE ↓（越靠左上越优）</div>
+            <div class="chart-card-title">模型规模与预测误差</div>
             <div class="chart-card-tag">Qwen3.5-4B / SFT + RL</div>
           </div>
           <div class="scatter-wrap">
             <div class="scatter-tooltip" id="scatterTooltip"></div>
             <svg id="scalingChart" viewBox="0 0 640 390" width="100%" role="img" aria-label="CastMind 4B 模型规模与预测性能散点图"></svg>
           </div>
-          <p class="chart-footnote">横轴为基座总参数量（对数刻度 10M → 1T），纵轴为全部样本 MAE（倒序，越靠上误差越低）。鼠标悬停数据点可查看详细指标。</p>
-        </div>
-
-        <div class="advantage-stack">
-          <div class="adv-card">
-            <h4>同基座全面跃升，域内强突破、域外稳泛化</h4>
-            <p>对比同源 Qwen3.5-4B 基座，CastMind 4B 在全部评测口径上误差全线下降，整体 nMAE 从 <strong>0.9611</strong> 降至 <strong>0.8495</strong>（降幅 <strong>11.61%</strong>）；Time-MMD 与 CiK 亦分别取得超 8% 误差缩减。</p>
+          <figcaption class="chart-footnote">横轴为基座参数量，纵轴为全部样本 MAE。位置越靠上，误差越低。</figcaption>
+        </figure>
+        <div class="benchmark-findings">
+          <div class="benchmark-finding">
+            <h3>4B 模型与更大模型相比如何？</h3>
+            <p>CastMind 4B 的整体 nMAE 比 CastReasoner 9B 低 19.92%。采用 552B 基座的四种方法中，最低 nMAE 为 0.865，仍高于 CastMind 的 0.8495。</p>
           </div>
-          <div class="adv-card teal">
-            <h4>小模型越级挑战，独立运行胜过多类强基线</h4>
-            <p>本地独立闭环运行，整体误差较代表性深度时序模型 <strong>Chronos-3（0.9596）降低 11.47%</strong>，较参数量翻倍的 <strong>CastReasoner 9B（1.0608）降低 19.92%</strong>，并全面优于 Cast-R1、AdaCast、CastFSR 等依托 DeepSeek-V4.1-Flash（552B）构建的 Agentic 基线。</p>
-          </div>
-          <div class="adv-card navy">
-            <h4>跨行业广泛泛化，核心领域比肩旗舰模型</h4>
-            <p>在 12 个典型行业中的 <strong>11 个</strong>实现误差改善：医疗与公共卫生（<strong>1.5758，↓ 22.11%</strong>）超越 CastMind + DeepSeek Flash（1.5959）并逼近 GPT-6 Astra（1.5704）；环境与空气质量（<strong>0.9384</strong>）取得全部参评最优。</p>
+          <div class="benchmark-finding">
+            <h3>哪些行业表现更好？</h3>
+            <p>12 个行业中有 11 个的预测误差下降。环境与空气质量领域的 nMAE 为 <strong>0.9384</strong>，在参评方法中最低。</p>
+            <p>医疗与公共卫生领域的 nMAE 为 <strong>1.5758</strong>，低于 CastMind 搭配 DeepSeek Flash 的 1.5959，略高于 GPT-6 Astra 的 1.5704。</p>
           </div>
         </div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>评测维度 / 对比对象</th>
-              <th>模型范式 / 参数规模</th>
-              <th>核心误差指标 (nMAE ↓)</th>
-              <th>CastMind 4B 相对表现</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="highlight-row">
-              <td>CastMind 4B（本项目开源模型）</td>
-              <td>情境感知 Agentic · 4B (本地独立闭环)</td>
-              <td>0.8495</td>
-              <td><span class="badge-delta">轻量化综合最优前沿</span></td>
-            </tr>
-            <tr>
-              <td>Qwen3.5-4B（同源基座）</td>
-              <td>基础语言基座 · 4B</td>
-              <td>0.9611</td>
-              <td><span class="badge-delta">误差降低 11.61%</span></td>
-            </tr>
-            <tr>
-              <td>Chronos-3 Base</td>
-              <td>代表性深度学习时序基础模型</td>
-              <td>0.9596</td>
-              <td><span class="badge-delta">误差降低 11.47%</span></td>
-            </tr>
-            <tr>
-              <td>CastReasoner 9B</td>
-              <td>推理范式时序模型 · 9B</td>
-              <td>1.0608</td>
-              <td><span class="badge-delta">误差降低 19.92%</span></td>
-            </tr>
-            <tr>
-              <td>Cast-R1 / AdaCast / CastFSR / TimeReasoner</td>
-              <td>Agentic 基线 · DeepSeek-V4.1-Flash (552B)</td>
-              <td>0.865 – 0.940</td>
-              <td><span class="badge-delta">4B 全面优于 552B 基线</span></td>
-            </tr>
-            <tr>
-              <td>医疗与公共卫生 · 行业专项</td>
-              <td>对比 DeepSeek Flash (1.5959) / GPT-6 Astra (1.5704)</td>
-              <td>1.5758</td>
-              <td><span class="badge-delta">降幅 22.11% · 逼近旗舰</span></td>
-            </tr>
-            <tr>
-              <td>环境与空气质量 · 行业专项</td>
-              <td>跨模型全参评横向对比</td>
-              <td>0.9384</td>
-              <td><span class="badge-delta">全部参评方案最优</span></td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </section>
@@ -1732,21 +1312,19 @@
     <div class="container">
       <div class="section-header">
         <div class="section-kicker">05 · INDUSTRY CASE STUDIES</div>
-        <h2 class="section-title">让情境信息真正落到预测曲线上</h2>
-        <p class="section-lead">
-          六个典型行业序列的完整预测期对比：CastMind 4B 蓝线紧密贴合真实值，浅蓝区间展示预测范围，底部热力带直观反映逐步误差强度。
-        </p>
+        <h2 class="section-title">行业预测案例</h2>
+        <p class="section-lead">六个跨领域案例集中展示了模型如何修正关键转折。蓝线为 CastMind 4B，虚线为 Chronos-3 Base，圆圈标出误差减少最多的时刻。</p>
       </div>
-
-      <div class="case-legend">
-        <span class="legend-item"><span class="legend-line truth"></span> 真实值</span>
-        <span class="legend-item"><span class="legend-line castmind"></span> CastMind 4B</span>
-        <span class="legend-item"><span class="legend-line base"></span> 基础预测</span>
-        <span class="legend-item"><span class="legend-band"></span> 预测区间</span>
-        <span class="legend-item" style="color:var(--teal-600);font-weight:600;">■ 底部热力带：逐步误差强度</span>
+      <figure class="case-figure">
+        <div class="case-image-scroll" tabindex="0" role="group" aria-label="窄屏可横向滚动查看预测修正对照图">
+          <img class="case-image" src="assets/F-预测修正对照.png" alt="六组云计算、医疗与零售预测曲线对照图，比较实测值、CastMind 4B 和 Chronos-3 Base" decoding="async" />
+        </div>
+        <figcaption class="case-image-caption">热力带表示各时刻相对 Chronos-3 Base 的绝对误差变化，圆圈标出误差减少最多的时刻。</figcaption>
+      </figure>
+      <div class="case-takeaway">
+        <span class="case-takeaway-label">CASE TAKEAWAY</span>
+        <p>这些案例共同说明，模型的价值在于识别预测曲线中的关键转折，并把调整落到具体时刻。上调、下调或保持原预测，都需要由实测曲线和事件证据共同支持。</p>
       </div>
-
-      <div class="cases-grid" id="casesGrid"></div>
     </div>
   </section>
 
@@ -1755,20 +1333,18 @@
     <div class="container">
       <div class="section-header">
         <div class="section-kicker">06 · QUICKSTART &amp; LOCAL DEPLOYMENT</div>
-        <h2 class="section-title">快速开始：本地一键运行情境感知预测闭环</h2>
-        <p class="section-lead">
-          CastMind 4B 专为高隐私、低时延的本地化业务现场设计。通过标准的 Harness SDK 与兼容 OpenAI 接口的本地推理服务，几行代码即可将情境预测能力集成至现有业务流。
-        </p>
+        <h2 class="section-title">在本地运行 CastMind 4B</h2>
+        <p class="section-lead">安装 CastMind Harness 后，通过 vLLM 启动兼容 OpenAI 接口的本地推理服务。下面的 Python 示例使用门店近 30 天的日销量、促销排期和往期活动记录，返回预测曲线与操作日志。</p>
       </div>
 
       <div class="quickstart-box">
         <div class="qs-header">
           <div class="qs-tabs" id="qsTabs">
-            <button class="qs-tab active" data-qs="0" type="button">1. 安装 Harness</button>
-            <button class="qs-tab" data-qs="1" type="button">2. 启动本地 4B 模型</button>
-            <button class="qs-tab" data-qs="2" type="button">3. Python SDK 闭环调用</button>
+            <button class="qs-tab active" data-qs="0" type="button">1. 安装</button>
+            <button class="qs-tab" data-qs="1" type="button">2. 启动模型</button>
+            <button class="qs-tab" data-qs="2" type="button">3. Python</button>
           </div>
-          <button class="qs-copy-btn" id="qsCopyBtn" type="button">复制代码</button>
+          <button class="qs-copy-btn" id="qsCopyBtn" type="button" aria-live="polite">复制代码</button>
         </div>
         <div class="qs-code" id="qsCode"></div>
       </div>
@@ -1779,40 +1355,29 @@
   <section id="ecosystem" class="alt-bg">
     <div class="container">
       <div class="section-header">
-        <div class="section-kicker">07 · ARCHITECTURE &amp; RESEARCH LINEAGE</div>
-        <h2 class="section-title">技术锻造体系与 AGI 组研究积累</h2>
-        <p class="section-lead">
-          CastMind 4B 的工程落地依托预测交互底座、多领域监督微调与智能体强化学习三阶段协同设计，并扎根于中国科学技术大学认知智能全国重点实验室 AGI 研究组在时序认知与智能体强化学习领域的系列积累。
-        </p>
+        <div class="section-kicker">07 · TRAINING &amp; RESEARCH</div>
+        <h2 class="section-title">模型训练与相关研究</h2>
+        <p class="section-lead">同样一条促销通知，有时需要上调销量，有时初始预测已经反映了活动影响。CastMind 既要学会使用工具，也要判断一次调整能否减小误差。</p>
       </div>
-
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <span class="pillar-num">STAGE 01 · SANDBOX</span>
-          <h4>CastMind Harness</h4>
-          <div class="pillar-tagline">职责清晰的预测交互底座</div>
-          <p>将语义推理与数值计算解耦，以统一工具协议串联初始预测、证据查询、候选曲线生成与异常校验；每次试算留痕可比，为强化学习提供安全、确定、可回溯的沙盒环境。</p>
+      <div class="training-grid">
+        <div class="training-card">
+          <span class="training-stage">01 · HARNESS</span>
+          <h3>在同一环境中试算</h3>
+          <p>Harness 保存初始预测、工具返回的证据和每条候选曲线。模型可以从相同的起点尝试不同的调整方案，逐步核对每次操作的影响。</p>
         </div>
-        <div class="pillar-card">
-          <span class="pillar-num">STAGE 02 · SFT</span>
-          <h4>多领域全链路监督微调</h4>
-          <div class="pillar-tagline">教会模型“如何动手”</div>
-          <p>构建覆盖多领域、保留完整“情境输入—历史分析—工具调用—候选修正—最终提交”轨迹的示范数据，让 4B 模型将抽象文本精准映射为特定时间窗口内的结构化数值操作。</p>
+        <div class="training-card">
+          <span class="training-stage">02 · SFT</span>
+          <h3>从多领域示范学习操作</h3>
+          <p>监督微调使用完整的预测过程作为示范。模型学习从事件描述中识别日期，检索相似记录，再把判断转成指定时段的缩放、平移或单点修改。</p>
         </div>
-        <div class="pillar-card">
-          <span class="pillar-num">STAGE 03 · AGENTIC RL</span>
-          <h4>Agentic RL 策略优化</h4>
-          <div class="pillar-tagline">教会模型“何时出手、何时收手”</div>
-          <p>从同一任务与同一初始预测出发并行探索多条决策路径，直接以最终真实观测误差作为回报信号进行组内对比，使模型学会权衡收益与风险，独立完成稳健决策。</p>
+        <div class="training-card">
+          <span class="training-stage">03 · AGENTIC RL</span>
+          <h3>用真实误差比较决策</h3>
+          <p>强化学习让模型在同一任务上尝试多种方案，用最终预测与真实观测之间的误差作为奖励依据，学习何时修改、何时保留初始曲线。</p>
         </div>
       </div>
-
-      <div class="papers-list">
-        <div class="papers-header">
-          <h3>技术支撑 · AGI 组智能体与时序预测系列成果</h3>
-          <span>中国科学技术大学 · 认知智能全国重点实验室</span>
-        </div>
-
+      <div class="papers-list" id="research">
+        <h3 class="papers-header">中国科学技术大学 AGI 研究组相关工作</h3>
         <div class="paper-row">
           <div>
             <div class="paper-name">TimeReasoner</div>
@@ -1821,7 +1386,6 @@
           <div class="paper-desc">结合时间戳、历史数值和情境描述，系统评估多步推理对预测精度的影响，奠定 CastMind 时序推理基础。</div>
           <div class="paper-venue">
             <div class="venue-name">ACM WSDM 2026</div>
-            <div class="venue-status">已发表</div>
           </div>
         </div>
 
@@ -1833,7 +1397,7 @@
           <div class="paper-desc">统一管理工具调用、上下文和环境反馈，训练智能体依据执行结果动态调整下一步行动。</div>
           <div class="paper-venue">
             <div class="venue-name">ACM CIKM 2026</div>
-            <div class="venue-status">Demo Track · 已录用</div>
+            <div class="venue-status">Demo Track</div>
           </div>
         </div>
 
@@ -1845,7 +1409,7 @@
           <div class="paper-desc">结合测井曲线与邻近地层信息，按需调用分析工具并依据证据判断岩性，验证情境感知与自主工具调用机制。</div>
           <div class="paper-venue">
             <div class="venue-name">ACM SIGKDD 2027</div>
-            <div class="venue-status">Research Track · 已录用</div>
+            <div class="venue-status">Research Track</div>
           </div>
         </div>
 
@@ -1857,25 +1421,17 @@
           <div class="paper-desc">用价值模型评估每个动作对任务的贡献，以完整动作为单位更新智能体策略，支撑长程预测决策训练。</div>
           <div class="paper-venue">
             <div class="venue-name">AAAI 2027</div>
-            <div class="venue-status">已录用</div>
           </div>
         </div>
       </div>
-
-      <div class="vision-box">
-        <h2>让每一次精准预测，都真正赶在下一次关键决策之前</h2>
-        <p>
-          面向未来，CastMind 项目将持续演进<strong>多情境推演能力</strong>，帮助决策者同时推演多种政策、排期或突发事件下的需求曲线、风险敞口与资源成本——让 CastMind 从历史曲线的拟合者，成长为复杂情境的研判者与前瞻决策的开源智能伙伴。
-        </p>
-        <div class="vision-actions">
-          <a href="about:blank" target="_blank" rel="noopener" class="btn btn-light">GitHub 仓库</a>
-          <a href="about:blank" target="_blank" rel="noopener" class="btn btn-dark-outline">HuggingFace</a>
-          <a href="about:blank" target="_blank" rel="noopener" class="btn btn-dark-outline">ModelScope</a>
-          <a href="#protocol" class="btn btn-dark-outline">接入 Harness 协议</a>
-        </div>
+      <div class="closing-box">
+        <h3>从平直预测，到关键转折处的修正</h3>
+        <p>图中的六组案例里，CastMind 4B 的 MAE 均低于 Chronos-3 Base，降幅为 47.0%–78.2%。预测是否真的贴近实测，仍要回到每个转折处逐段核对。</p>
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ===== Footer ===== -->
   <footer>
@@ -1883,30 +1439,75 @@
       <div>
         <strong style="color:var(--navy-900);">CastMind Open Project</strong> · 中国科学技术大学认知智能全国重点实验室 AGI 研究组
       </div>
-      <div>
-        CastMind 4B · CastMind Harness Protocol v1 · Local &amp; Auditable Time Series Forecasting
-      </div>
+      <a href="#overview">返回顶部 ↑</a>
     </div>
   </footer>
 
   <!-- ===== Interactive Scripts ===== -->
   <script>
-    // 1. Protocol Tabs (Flow vs Schema)
-    document.querySelectorAll(".proto-tab-btn").forEach((btn) => {
+    // 资源地址在此统一维护，留空时保留入口并打开空白页。
+    const resourceLinks = {
+      github: "https://github.com/castmind/castmind",
+      huggingface: "",
+      modelscope: "",
+      harness: "",
+      schema: "",
+      benchmark: "",
+      dataset: ""
+    };
+    document.querySelectorAll("[data-resource]").forEach(link => {
+      const url = resourceLinks[link.dataset.resource]?.trim();
+      if (url) link.href = url;
+    });
+
+    const menu = document.querySelector(".menu-toggle");
+    const links = document.getElementById("navLinks");
+    function toggleMenu(open) {
+      menu.setAttribute("aria-expanded", open);
+      links.classList.toggle("open", open);
+    }
+    menu.addEventListener("click", event => {
+      const open = !links.classList.contains("open");
+      toggleMenu(open);
+      if (open && event.detail === 0) links.querySelector("a").focus();
+    });
+    document.addEventListener("click", event => {
+      if (!menu.contains(event.target) && links.classList.contains("open")) toggleMenu(false);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && links.classList.contains("open")) {
+        toggleMenu(false);
+        menu.focus();
+      }
+    });
+    document.addEventListener("focusin", event => {
+      if (links.classList.contains("open") && !event.target.closest(".navbar")) toggleMenu(false);
+    });
+    window.matchMedia("(max-width: 760px)").addEventListener("change", () => toggleMenu(false));
+
+    function selectButton(buttons, active) {
+      buttons.forEach(button => {
+        button.classList.toggle("active", button === active);
+        button.setAttribute("aria-pressed", button === active);
+      });
+    }
+
+    // 1. Protocol tabs
+    const protoTabs = document.querySelectorAll(".proto-tab-btn");
+    protoTabs.forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".proto-tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".proto-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+        selectButton(protoTabs, btn);
+        document.querySelectorAll(".proto-panel").forEach(panel => {
+          panel.classList.toggle("active", panel.id === btn.getAttribute("aria-controls"));
+        });
       });
     });
 
     // 2. Protocol 4-Step Interactive Terminal (Retail Promotion Scenario)
     const protocolStepsData = [
       {
-        title: "castmind-harness://protocol/step-01-evidence.json",
-        code: `<span class="tok-cmt">// Step 1: 主动识别信息缺口，按需检索历史同档促销周期与统计特征</span>
-{
+        title: "step-01-evidence.json",
+        code: `{
   <span class="tok-key">"protocol"</span>: <span class="tok-str">"castmind-harness/v1"</span>,
   <span class="tok-key">"turn"</span>: <span class="tok-num">1</span>,
   <span class="tok-key">"action"</span>: <span class="tok-str">"retrieve_context"</span>,
@@ -1924,9 +1525,8 @@
 }`
       },
       {
-        title: "castmind-harness://protocol/step-02-simulate.json",
-        code: `<span class="tok-cmt">// Step 2: 语义结论转为结构化曲线编辑指令，交由 Harness 执行试算</span>
-{
+        title: "step-02-simulate.json",
+        code: `{
   <span class="tok-key">"protocol"</span>: <span class="tok-str">"castmind-harness/v1"</span>,
   <span class="tok-key">"turn"</span>: <span class="tok-num">2</span>,
   <span class="tok-key">"action"</span>: <span class="tok-str">"simulate_candidate"</span>,
@@ -1948,9 +1548,8 @@
 }`
       },
       {
-        title: "castmind-harness://protocol/step-03-verify.json",
-        code: `<span class="tok-cmt">// Step 3: 自动校验数值上下界、历史波动合理性与前后连续性</span>
-{
+        title: "step-03-verify.json",
+        code: `{
   <span class="tok-key">"protocol"</span>: <span class="tok-str">"castmind-harness/v1"</span>,
   <span class="tok-key">"turn"</span>: <span class="tok-num">3</span>,
   <span class="tok-key">"action"</span>: <span class="tok-str">"verify_constraints"</span>,
@@ -1965,9 +1564,8 @@
 }`
       },
       {
-        title: "castmind-harness://protocol/step-04-commit.json",
-        code: `<span class="tok-cmt">// Step 4: 4B 模型对比初始预测与历次候选方案，输出可审计决策</span>
-{
+        title: "step-04-commit.json",
+        code: `{
   <span class="tok-key">"protocol"</span>: <span class="tok-str">"castmind-harness/v1"</span>,
   <span class="tok-key">"turn"</span>: <span class="tok-num">4</span>,
   <span class="tok-key">"action"</span>: <span class="tok-str">"commit_forecast"</span>,
@@ -1982,230 +1580,169 @@
       }
     ];
 
-    const terminalTitle = document.getElementById("terminalTitle");
-    const terminalBody = document.getElementById("terminalBody");
-    const stepBtns = document.querySelectorAll(".proto-step-btn");
-
-    function setProtocolStep(idx) {
-      stepBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
-      terminalTitle.textContent = protocolStepsData[idx].title;
-      terminalBody.innerHTML = protocolStepsData[idx].code;
-    }
-    stepBtns.forEach((btn) => btn.addEventListener("click", () => setProtocolStep(Number(btn.dataset.step))));
-    setProtocolStep(0);
+    // Keep implementation details with the step they explain.
+    document.querySelectorAll(".proto-step").forEach((step, index) => {
+      const terminal = document.createElement("div");
+      terminal.className = "protocol-terminal";
+      const {title, code} = protocolStepsData[index];
+      terminal.innerHTML = `
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="terminal-title">${title}</div>
+        </div>
+        <div class="terminal-body" tabindex="0" aria-label="交互示例 JSON">${code}</div>`;
+      step.append(terminal);
+    });
 
     // 3. Interactive Scaling Scatter Chart
     (function renderScalingChart() {
       const svg = document.getElementById("scalingChart");
       const tooltip = document.getElementById("scatterTooltip");
-      const W = 640, H = 390;
-      const pad = { top: 24, right: 32, bottom: 52, left: 64 };
-      const plotW = W - pad.left - pad.right;
-      const plotH = H - pad.top - pad.bottom;
+      const narrow = window.matchMedia("(max-width: 580px)");
+      function draw() {
+        const compact = narrow.matches;
+        const W = compact ? 360 : 640, H = compact ? 400 : 390;
+        svg.setAttribute("viewBox", [0, 0, W, H].join(" "));
+        const pad = compact ? { top: 14, right: 18, bottom: 42, left: 44 }
+                            : { top: 24, right: 32, bottom: 52, left: 64 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
 
-      const minLog = Math.log10(1e7);
-      const maxLog = Math.log10(1e12);
-      const minMae = 0.80;
-      const maxMae = 1.20;
+        const minLog = Math.log10(1e7);
+        const maxLog = Math.log10(1e12);
+        const minMae = 0.80;
+        const maxMae = 1.20;
 
-      const xScale = (p) => pad.left + ((Math.log10(p) - minLog) / (maxLog - minLog)) * plotW;
-      const yScale = (m) => pad.top + ((m - minMae) / (maxMae - minMae)) * plotH;
+        const xScale = (p) => pad.left + ((Math.log10(p) - minLog) / (maxLog - minLog)) * plotW;
+        const yScale = (m) => pad.top + ((m - minMae) / (maxMae - minMae)) * plotH;
 
-      const models = [
-        { name: "CastMind 4B", params: 4e9, paramLabel: "4B (Qwen3.5-4B)", mae: 0.8495, group: "ours", lx: -18, ly: -4, anchor: "end" },
-        { name: "Moirai 2.0", params: 11.4e6, paramLabel: "11.4M", mae: 1.010, group: "dl", lx: 10, ly: 22, anchor: "start" },
-        { name: "Chronos-2", params: 120e6, paramLabel: "120M", mae: 0.995, group: "dl", lx: -12, ly: -20, anchor: "end" },
-        { name: "Sundial", params: 128e6, paramLabel: "128M", mae: 0.995, group: "dl", lx: 14, ly: 22, anchor: "start" },
-        { name: "TimesFM 3.0", params: 330e6, paramLabel: "330M", mae: 1.175, group: "dl", lx: 12, ly: 4, anchor: "start" },
-        { name: "Chronos-3 Base", params: 470e6, paramLabel: "470M", mae: 0.9596, group: "dl", lx: 12, ly: -14, anchor: "start" },
-        { name: "CastReasoner 9B", params: 9e9, paramLabel: "9B", mae: 1.0608, group: "reason", lx: 12, ly: 14, anchor: "start" },
-        { name: "Cast-R1", params: 552e9, paramLabel: "552B (DeepSeek-V4.1-Flash)", mae: 0.865, group: "agent", lx: -16, ly: -2, anchor: "end" },
-        { name: "AdaCast", params: 552e9, paramLabel: "552B (DeepSeek-V4.1-Flash)", mae: 0.885, group: "agent", lx: -16, ly: 2, anchor: "end" },
-        { name: "CastFSR", params: 552e9, paramLabel: "552B (DeepSeek-V4.1-Flash)", mae: 0.900, group: "agent", lx: -16, ly: 6, anchor: "end" },
-        { name: "TimeReasoner", params: 552e9, paramLabel: "552B (DeepSeek-V4.1-Flash)", mae: 0.940, group: "agent", lx: -16, ly: 5, anchor: "end" }
-      ];
+        const models = [
+          { name: "CastMind 4B", params: 4e9, paramLabel: "4B (Qwen3.5-4B)", mae: 0.8495, group: "ours", lx: -18, ly: -4, anchor: "end" },
+          { name: "Moirai 2.0", params: 11.4e6, paramLabel: "11.4M", mae: 1.010, group: "dl", lx: 10, ly: 22, anchor: "start" },
+          { name: "Chronos-2", params: 120e6, paramLabel: "120M", mae: 0.995, group: "dl", lx: -12, ly: -20, anchor: "end" },
+          { name: "Sundial", params: 128e6, paramLabel: "128M", mae: 0.995, group: "dl", lx: 14, ly: 22, anchor: "start" },
+          { name: "TimesFM 3.0", params: 330e6, paramLabel: "330M", mae: 1.175, group: "dl", lx: 12, ly: 4, anchor: "start" },
+          { name: "Chronos-3 Base", params: 470e6, paramLabel: "470M", mae: 0.9596, group: "dl", lx: 12, ly: -14, anchor: "start" },
+          { name: "CastReasoner 9B", params: 9e9, paramLabel: "9B", mae: 1.0608, group: "reason", lx: 12, ly: 14, anchor: "start" },
+          { name: "Cast-R1", params: 552e9, paramLabel: "552B (DeepSeek-V4.1-Flash)", mae: 0.865, group: "agent", lx: -16, ly: -2, anchor: "end" },
+          { name: "AdaCast", params: 552e9, paramLabel: "552B (DeepSeek-V4.1-Flash)", mae: 0.885, group: "agent", lx: -16, ly: 2, anchor: "end" },
+          { name: "CastFSR", params: 552e9, paramLabel: "552B (DeepSeek-V4.1-Flash)", mae: 0.900, group: "agent", lx: -16, ly: 6, anchor: "end" },
+          { name: "TimeReasoner", params: 552e9, paramLabel: "552B (DeepSeek-V4.1-Flash)", mae: 0.940, group: "agent", lx: -16, ly: 5, anchor: "end" }
+        ];
 
-      let out = `<defs>
-        <radialGradient id="oursGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#1d63dc" stop-opacity="0.34"/>
-          <stop offset="100%" stop-color="#1d63dc" stop-opacity="0"/>
-        </radialGradient>
-      </defs>`;
-
-      [0.80, 0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.20].forEach((v) => {
-        const y = yScale(v);
-        out += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
-        out += `<text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="ui-monospace, monospace">${v.toFixed(2)}</text>`;
-      });
-
-      [
-        { val: 1e7, label: "10M" }, { val: 1e8, label: "100M" },
-        { val: 1e9, label: "1B" },  { val: 1e10, label: "10B" },
-        { val: 1e11, label: "100B" }, { val: 1e12, label: "1T" }
-      ].forEach((t) => {
-        const x = xScale(t.val);
-        out += `<line x1="${x}" y1="${pad.top}" x2="${x}" y2="${H - pad.bottom}" stroke="#eef2f7" stroke-width="1"/>`;
-        out += `<text x="${x}" y="${H - pad.bottom + 20}" text-anchor="middle" font-size="11" fill="#64748b" font-family="ui-monospace, monospace">${t.label}</text>`;
-      });
-
-      out += `<text x="${pad.left + plotW / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b2242">基座总参数量（对数刻度）</text>`;
-      out += `<text x="18" y="${pad.top + plotH / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b2242" transform="rotate(-90 18 ${pad.top + plotH / 2})">全部样本 MAE ↓</text>`;
-
-      const bx = xScale(552e9) + 12;
-      out += `<path d="M${bx - 4},${yScale(0.86)} L${bx},${yScale(0.86)} L${bx},${yScale(0.945)} L${bx - 4},${yScale(0.945)}" fill="none" stroke="#64748b" stroke-width="1.2"/>`;
-      out += `<text x="${xScale(552e9) - 10}" y="${yScale(0.975)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#1e4b8a">DeepSeek-V4.1-Flash · 552B</text>`;
-
-      models.forEach((m, idx) => {
-        const cx = xScale(m.params);
-        const cy = yScale(m.mae);
-        const fill = m.group === "ours" ? "#1d63dc" : (m.group === "agent" ? "#12335e" : (m.group === "reason" ? "#2563eb" : "#6495c9"));
-        const r = m.group === "ours" ? 9 : (m.group === "agent" || m.group === "reason" ? 5.5 : 4.5);
-
-        if (m.group === "ours") {
-          out += `<circle cx="${cx}" cy="${cy}" r="34" fill="url(#oursGlow)"/>`;
-          out += `<circle cx="${cx}" cy="${cy}" r="14" fill="rgba(29,99,220,0.14)" stroke="#93c5fd" stroke-width="1.2"/>`;
-          out += `<circle class="pt" data-idx="${idx}" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="2.5" style="cursor:pointer;"/>`;
-          out += `<circle cx="${cx}" cy="${cy}" r="3" fill="#ffffff" pointer-events="none"/>`;
-          out += `<text x="${cx + m.lx}" y="${cy + m.ly}" text-anchor="${m.anchor}" font-size="14" font-weight="800" fill="#1d63dc">${m.name}</text>`;
-          out += `<text x="${cx + m.lx}" y="${cy + m.ly + 17}" text-anchor="${m.anchor}" font-size="13" font-weight="800" fill="#1d63dc" font-family="ui-monospace, monospace">0.8495</text>`;
-        } else {
-          out += `<circle class="pt" data-idx="${idx}" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="1.5" style="cursor:pointer;"/>`;
-          out += `<text x="${cx + m.lx}" y="${cy + m.ly}" text-anchor="${m.anchor}" font-size="11.5" font-weight="600" fill="#1e293b">${m.name}</text>`;
+        if (compact) {
+          // Preserve separation between labels for adjacent models on small screens.
+          const offsets = [
+            [-15, -3], [6, 25], [-8, -10], [10, 16], [8, 0], [-5, -7, "end"],
+            [8, 14], [-10, -5], [-10, -3], [-10, 2], [-10, 6]
+          ];
+          models.forEach((model, i) => {
+            const [lx, ly, anchor = model.anchor] = offsets[i];
+            Object.assign(model, {lx, ly, anchor});
+          });
         }
-      });
 
-      svg.innerHTML = out;
-      svg.querySelectorAll(".pt").forEach((el) => {
-        el.addEventListener("mouseenter", () => {
+        let out = `<defs>
+          <radialGradient id="oursGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#1d63dc" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#1d63dc" stop-opacity="0"/>
+          </radialGradient>
+        </defs>`;
+
+        [0.80, 0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.20].forEach((v) => {
+          const y = yScale(v);
+          out += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+          out += `<text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" font-size="12" fill="#64748b" font-family="ui-monospace, monospace">${v.toFixed(2)}</text>`;
+        });
+
+        [
+          { val: 1e7, label: "10M" }, { val: 1e8, label: "100M" },
+          { val: 1e9, label: "1B" },  { val: 1e10, label: "10B" },
+          { val: 1e11, label: "100B" }, { val: 1e12, label: "1T" }
+        ].forEach((t) => {
+          const x = xScale(t.val);
+          out += `<line x1="${x}" y1="${pad.top}" x2="${x}" y2="${H - pad.bottom}" stroke="#eef2f7" stroke-width="1"/>`;
+          out += `<text x="${x}" y="${H - pad.bottom + 20}" text-anchor="middle" font-size="12" fill="#64748b" font-family="ui-monospace, monospace">${t.label}</text>`;
+        });
+
+        out += `<text x="${pad.left + plotW / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b2242">基座总参数量（对数刻度）</text>`;
+        if (!compact) out += `<text x="18" y="${pad.top + plotH / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b2242" transform="rotate(-90 18 ${pad.top + plotH / 2})">全部样本 MAE ↓</text>`;
+
+        const bx = xScale(552e9) + 12;
+        out += `<path d="M${bx - 4},${yScale(0.86)} L${bx},${yScale(0.86)} L${bx},${yScale(0.945)} L${bx - 4},${yScale(0.945)}" fill="none" stroke="#64748b" stroke-width="1.2"/>`;
+        if (!compact) out += `<text x="${xScale(552e9) - 10}" y="${yScale(0.975)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#1e4b8a">DeepSeek-V4.1-Flash · 552B</text>`;
+
+        models.forEach((m, idx) => {
+          const cx = xScale(m.params);
+          const cy = yScale(m.mae);
+          const fill = m.group === "ours" ? "#1d63dc" : (m.group === "agent" ? "#12335e" : (m.group === "reason" ? "#2563eb" : "#6495c9"));
+          const r = m.group === "ours" ? 9 : (m.group === "agent" || m.group === "reason" ? 5.5 : 4.5);
+
+          if (m.group === "ours") {
+            out += `<circle cx="${cx}" cy="${cy}" r="34" fill="url(#oursGlow)"/>`;
+            out += `<circle cx="${cx}" cy="${cy}" r="14" fill="rgba(29,99,220,0.14)" stroke="#93c5fd" stroke-width="1.2"/>`;
+            out += `<circle class="pt" data-idx="${idx}" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="2.5" style="cursor:pointer;"/>`;
+            out += `<circle cx="${cx}" cy="${cy}" r="3" fill="#ffffff" pointer-events="none"/>`;
+            out += `<text x="${cx + m.lx}" y="${cy + m.ly}" text-anchor="${m.anchor}" font-size="15" font-weight="800" fill="#1d63dc">${m.name}</text>`;
+            out += `<text x="${cx + m.lx}" y="${cy + m.ly + 17}" text-anchor="${m.anchor}" font-size="14" font-weight="800" fill="#1d63dc" font-family="ui-monospace, monospace">0.8495</text>`;
+          } else {
+            out += `<circle class="pt" data-idx="${idx}" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="1.5" style="cursor:pointer;"/>`;
+            out += `<text x="${cx + m.lx}" y="${cy + m.ly}" text-anchor="${m.anchor}" font-size="13" font-weight="600" fill="#1e293b">${m.name}</text>`;
+          }
+        });
+
+        svg.innerHTML = out;
+        svg.querySelectorAll(".pt").forEach(el => {
           const m = models[Number(el.dataset.idx)];
-          tooltip.innerHTML = `<strong>${m.name}</strong><br/>参数规模：${m.paramLabel}<br/>全部样本 MAE：<strong>${m.mae.toFixed(4)}</strong>`;
-          tooltip.style.opacity = "1";
+          const show = () => {
+            tooltip.innerHTML = `<strong>${m.name}</strong><br/>${m.paramLabel}<br/>MAE ${m.mae.toFixed(4)}`;
+            const rect = svg.parentElement.getBoundingClientRect();
+            const point = el.getBoundingClientRect();
+            const left = Math.min(point.right - rect.left + 8, rect.width - tooltip.offsetWidth);
+            tooltip.style.left = Math.max(left, 0) + "px";
+            tooltip.style.top = Math.max(point.top - rect.top - tooltip.offsetHeight - 6, 0) + "px";
+            tooltip.style.opacity = "1";
+          };
+          const hide = () => { tooltip.style.opacity = "0"; };
+          el.setAttribute("tabindex", "0");
+          el.setAttribute("aria-label", `${m.name} · ${m.paramLabel} · MAE ${m.mae}`);
+          el.addEventListener("mouseenter", show);
+          el.addEventListener("mouseleave", hide);
+          el.addEventListener("focus", show);
+          el.addEventListener("blur", hide);
+          el.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
         });
-        el.addEventListener("mousemove", (e) => {
-          const rect = svg.parentElement.getBoundingClientRect();
-          tooltip.style.left = Math.min(e.clientX - rect.left + 14, rect.width - 190) + "px";
-          tooltip.style.top = Math.max(e.clientY - rect.top - 58, 8) + "px";
-        });
-        el.addEventListener("mouseleave", () => { tooltip.style.opacity = "0"; });
-      });
+      }
+      draw();
+      narrow.addEventListener("change", draw);
     })();
 
-    // 4. Six Industry Case Mini Charts
-    (function renderCases() {
-      const cases = [
-        {
-          title: "零售与销售 · Rossmann", mae: "MAE ↓ 30.5%",
-          truth: [78, 68, 65, 74, 38, 0, 58, 52, 48, 46, 42, 0, 92, 95, 78, 80, 56, 0, 92, 88, 0, 0, 32, 0, 68],
-          cast:  [77, 73, 72, 76, 39, 0, 81, 69, 67, 70, 68, 0, 79, 66, 67, 68, 42, 0, 79, 71, 0, 0, 42, 0, 77],
-          base:  [76, 72, 71, 75, 42, 0, 80, 68, 66, 69, 66, 0, 77, 65, 66, 67, 45, 0, 76, 69, 66, 68, 69, 28, 70]
-        },
-        {
-          title: "宏观经济与就业 · CGMacros", mae: "MAE ↓ 68.1%",
-          truth: [209, 206, 214, 219, 220, 215, 221, 232, 238, 241, 245, 245, 242, 240, 236, 232, 228, 214, 205, 198],
-          cast:  [212, 211, 217, 220, 224, 227, 233, 239, 245, 250, 255, 258, 246, 234, 224, 214, 204, 196, 186, 179],
-          base:  [208, 208, 207, 205, 203, 201, 200, 199, 197, 196, 194, 193, 190, 188, 185, 183, 181, 179, 178, 177]
-        },
-        {
-          title: "医疗与公共卫生 · AZT1D", mae: "MAE ↓ 67.3%",
-          truth: [121, 119, 115, 112, 109, 106, 103, 100, 97, 94, 91, 89],
-          cast:  [120, 117, 114, 111, 109, 106, 104, 103, 101, 99, 97, 95],
-          base:  [122, 120, 117, 115, 114, 112, 111, 110, 109, 107, 106, 105]
-        },
-        {
-          title: "云计算与资源运维 · Cloud Dataset", mae: "MAE ↓ 28.2%",
-          truth: [666, 666, 666, 666, 666, 664, 664, 669, 668, 667, 667, 670, 670, 670],
-          cast:  [666.5, 666.5, 666.5, 666.5, 665.5, 665.5, 665.5, 665.5, 665.5, 665.5, 665.5, 665.5, 665.5, 665.5],
-          base:  [665, 665, 665, 665, 664.2, 664.2, 664.2, 664.2, 664.2, 664.2, 664.2, 664.2, 664.2, 664.2]
-        },
-        {
-          title: "环境与空气质量 · Environment", mae: "MAE ↓ 16.9%",
-          truth: [87, 66, 64, 62, 73, 72, 65],
-          cast:  [71.5, 73.8, 74.8, 74.8, 73.8, 75.5, 76.5],
-          base:  [74, 76.2, 77.2, 77.0, 76.2, 78.0, 79.0]
-        },
-        {
-          title: "能源与电力 · Energy", mae: "MAE ↓ 76.4%",
-          truth: [2.475, 2.432, 2.423, 2.421],
-          cast:  [2.465, 2.431, 2.409, 2.395],
-          base:  [2.462, 2.398, 2.355, 2.318]
-        }
-      ];
-
-      const grid = document.getElementById("casesGrid");
-      cases.forEach((c) => {
-        const all = [...c.truth, ...c.cast, ...c.base];
-        const minV = Math.min(...all), maxV = Math.max(...all), span = maxV - minV || 1;
-        const n = c.truth.length;
-        const W = 320, H = 165, padL = 10, padR = 10, padT = 12, padB = 26;
-        const pw = W - padL - padR, ph = H - padT - padB;
-        const sx = (i) => padL + (i / (n - 1)) * pw;
-        const sy = (v) => padT + ph - ((v - minV) / span) * (ph - 8);
-        const toPath = (arr) => arr.map((v, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
-
-        const upper = c.cast.map((v) => Math.min(maxV, v + span * 0.08));
-        const lower = c.cast.map((v) => Math.max(minV, v - span * 0.08));
-        const bandPath = upper.map((v, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ") + " " +
-          lower.slice().reverse().map((v, ri) => `L${sx(n - 1 - ri).toFixed(1)},${sy(v).toFixed(1)}`).join(" ") + " Z";
-
-        const errs = c.truth.map((t, i) => Math.abs(t - c.cast[i]));
-        const maxE = Math.max(...errs) || 1;
-        const segW = pw / n;
-        const heatRects = errs.map((e, i) => {
-          const alpha = 0.15 + 0.85 * (e / maxE);
-          return `<rect x="${(padL + i * segW).toFixed(1)}" y="${H - 14}" width="${(segW + 0.6).toFixed(1)}" height="9" fill="rgba(13, 148, 136, ${alpha.toFixed(2)})"/>`;
-        }).join("");
-
-        const card = document.createElement("div");
-        card.className = "case-card";
-        card.innerHTML = `
-          <div class="case-head">
-            <div class="case-title">${c.title}</div>
-            <div class="case-mae">${c.mae}</div>
-          </div>
-          <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${c.title}">
-            <rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#eef2f7" stroke-width="1"/>
-            <path d="${bandPath}" fill="rgba(43, 125, 233, 0.14)"/>
-            <path d="${toPath(c.base)}" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,3"/>
-            <path d="${toPath(c.truth)}" fill="none" stroke="#0f294d" stroke-width="2"/>
-            <path d="${toPath(c.cast)}" fill="none" stroke="#1d63dc" stroke-width="2.2"/>
-            ${heatRects}
-          </svg>
-        `;
-        grid.appendChild(card);
-      });
-    })();
-
-    // 5. Quickstart Interactive Code Tabs (Retail Promotion Scenario)
+    // 4. Quickstart Interactive Code Tabs (Retail Promotion Scenario)
     const qsSnippets = [
-      `# 克隆 CastMind 开源仓库并安装 Harness 运行框架
-git clone https://github.com/USTC-AGI/CastMind.git
-cd CastMind
-pip install -e .`,
-      `# 本地单卡启动 CastMind-4B 推理服务
-vllm serve USTC-AGI/CastMind-4B \\
+      `# 在 CastMind Harness 源码根目录安装
+python -m pip install -e .`,
+      `# 将模型路径替换为本地权重目录
+vllm serve ./CastMind-4B \\
   --served-model-name castmind-4b \\
   --enable-auto-tool-choice \\
   --tool-call-parser hermes \\
   --port 8000`,
       `from castmind import CastMindHarness, ForecastRequest
 
-# 1. 初始化本地 Harness 沙盒与 4B 推理引擎
 harness = CastMindHarness(
     model="castmind-4b",
     base_url="http://localhost:8000/v1",
     base_forecaster="chronos-3-base"
 )
 
-# 2. 传入历史序列、业务排期情境与外部检索源，运行主动认知预测闭环
-result = harness.run(ForecastRequest(
-    history=store_daily_sales_last_30d,
-    context="11月11日-14日全店满减大促，预计客流与转化率显著提升",
-    external_store=historical_promo_archive
-))
-
-# 3. 获取最终预测曲线与全链路可审计操作日志
-print(result.forecast_curve)
-print(result.audit_trail)`
+# 传入门店近 30 天日销量和历史促销记录
+def predict(store_daily_sales_last_30d, historical_promo_archive):
+    result = harness.run(ForecastRequest(
+        history=store_daily_sales_last_30d,
+        context="11 月 11 日至 14 日全店满减促销",
+        external_store=historical_promo_archive
+    ))
+    return result.forecast_curve, result.audit_trail`
     ];
 
     const qsCode = document.getElementById("qsCode");
@@ -2215,28 +1752,32 @@ print(result.audit_trail)`
 
     function setQs(idx) {
       currentQs = idx;
-      qsTabs.forEach((t, i) => t.classList.toggle("active", i === idx));
+      selectButton(qsTabs, qsTabs[idx]);
+      qsCopyBtn.textContent = "复制代码";
+      qsCode.scrollLeft = 0;
       qsCode.textContent = qsSnippets[idx];
     }
     qsTabs.forEach((t) => t.addEventListener("click", () => setQs(Number(t.dataset.qs))));
     setQs(0);
 
-    qsCopyBtn.addEventListener("click", () => {
-      const text = qsSnippets[currentQs];
-      const done = () => {
+    let copyTimer;
+    qsCopyBtn.addEventListener("click", async () => {
+      const index = currentQs;
+      try {
+        await navigator.clipboard.writeText(qsSnippets[index]);
+      } catch {
+        const selection = window.getSelection();
+        selection.selectAllChildren(qsCode);
+        if (!document.execCommand("copy")) {
+          qsCopyBtn.textContent = "请手动复制";
+          return;
+        }
+        selection.removeAllRanges();
+      }
+      if (index === currentQs) {
+        clearTimeout(copyTimer);
         qsCopyBtn.textContent = "已复制 ✓";
-        setTimeout(() => (qsCopyBtn.textContent = "复制代码"), 1600);
-      };
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(done);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        done();
+        copyTimer = setTimeout(() => { qsCopyBtn.textContent = "复制代码"; }, 1600);
       }
     });
   </script>
