@@ -697,6 +697,8 @@
     .case-image-scroll { overflow-x: auto; overscroll-behavior-inline: contain; }
     .case-image { display: block; width: 100%; height: auto; }
     .case-image-caption { padding: 13px 20px 15px; border-top: 1px solid var(--border-light); color: var(--text-muted); font-size: 0.9rem; }
+    .case-image-caption a { color: var(--blue-600); white-space: nowrap; }
+    .case-image-caption a:hover { text-decoration: underline; }
     .case-takeaway {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
@@ -709,8 +711,9 @@
       background: #eff6ff;
       color: var(--navy-900);
     }
-    .case-takeaway-label { padding-top: 3px; color: var(--blue-600); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; }
+    .case-takeaway-label { padding-top: 2px; color: var(--blue-600); font-size: 0.88rem; font-weight: 700; }
     .case-takeaway p { line-height: 1.75; text-wrap: pretty; }
+    .case-takeaway p + p { margin-top: 10px; }
     .case-takeaway strong { color: var(--blue-600); }
 
     /* ===== 06 Quickstart & Local Deployment ===== */
@@ -1020,7 +1023,7 @@
         轻量级情境感知<span class="subject">时序预测开源项目</span>
       </h1>
 
-      <p class="hero-desc"><span>CastMind 4B 从历史记录中查找相似事件，判断促销、天气等因素如何影响预测。</span><span>CastMind Harness 在本地调整曲线、校验结果，记录每次修改的依据。</span></p>
+      <p class="hero-desc"><span>CastMind 4B 参考以往的相似事件，判断促销、天气变化会影响哪些时段。</span><span>CastMind Harness 在本地调整预测曲线，保留修改前后的数值和调整原因。</span></p>
 
       <div class="hero-cta">
           <a data-resource="github" href="about:blank" target="_blank" rel="noopener" class="btn btn-primary" aria-label="在 GitHub 查看项目主页仓库">
@@ -1052,7 +1055,7 @@
         <div class="release-card">
           <div>
             <h3><span class="release-icon" aria-hidden="true">4B</span>CastMind 4B 模型权重</h3>
-            <p>基于 Qwen3.5-4B，经过多领域监督微调和智能体强化学习，能根据事件信息选择工具、确定调整幅度，支持本地单卡推理。</p>
+            <p>CastMind 4B 基于 Qwen3.5-4B，经过多领域监督微调和强化学习，能根据事件选择工具、确定调整幅度。单张显卡即可在本地运行。</p>
           </div>
           <div class="release-actions">
             <a href="#ecosystem" class="release-btn">训练方法 →</a>
@@ -1063,7 +1066,7 @@
         <div class="release-card">
           <div>
             <h3><span class="release-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg></span>CastMind Harness</h3>
-            <p>调用基础时序模型生成初始预测，再执行检索、试算和约束校验。每条候选曲线都有独立记录，便于比较和回退。</p>
+            <p>先用时序模型生成初始预测，再按需查找历史记录、调整曲线，标出超出范围的数值。每个版本都会保留，方便比较或恢复原预测。</p>
           </div>
           <div class="release-actions">
             <a href="#quickstart" class="release-btn">本地运行 →</a>
@@ -1073,7 +1076,7 @@
         <div class="release-card">
           <div>
             <h3><span class="release-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4l-3 3 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4l3 3-3 3v4a2 2 0 0 1-2 2h-2"/></svg></span>预测交互协议</h3>
-            <p>定义模型如何发起查询、编辑曲线和接收反馈。可以按比例缩放一段预测、整体平移、单点修改，或组合多项操作。</p>
+            <p>定义查询历史数据和修改预测的接口。模型可以按比例缩放或平移一段曲线，也可以只改一个点，或组合多种操作。</p>
           </div>
           <div class="release-actions">
             <a href="#protocol" class="release-btn">交互示例 →</a>
@@ -1083,7 +1086,7 @@
         <div class="release-card">
           <div>
             <h3><span class="release-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4v17h18M8 16v-5m5 5V5m5 11V8"/></svg></span>统一评测套件</h3>
-            <p>整合 FutureCast、Time-MMD、World2TS 和 CiK 四项基准，提供覆盖 12 个行业的评测脚本和统一的预测轨迹格式。</p>
+            <p>涵盖 FutureCast、Time-MMD、World2TS 和 CiK 四项基准。评测脚本覆盖 12 个行业，按同一格式记录各模型的预测过程。</p>
           </div>
           <div class="release-actions">
             <a href="#benchmarks" class="release-btn">评测结果 →</a>
@@ -1106,16 +1109,16 @@
       <div class="method-layout">
         <ol class="method-steps">
           <li>
-            <h3>从历史销量建立初始预测</h3>
-            <p>基础时序模型根据趋势和每周的销售规律预测每日销量。CastMind 再标出促销日期。</p>
+            <h3>根据历史销量预测每天的需求</h3>
+            <p>时序模型根据近期销量走势和每周的销售规律预测每日销量。CastMind 再从活动通知中找出促销日期。</p>
           </li>
           <li>
-            <h3>查找同类活动，判断影响范围</h3>
-            <p>模型检索往期促销记录，核对销量通常提高多少、何时回落，并判断初始预测是否已经包含这种变化。</p>
+            <h3>对照往期促销的涨幅和回落时间</h3>
+            <p>CastMind 会查看同类活动期间销量涨了多少、活动结束后多久恢复正常。如果初始预测已经反映了促销的影响，就保留原值。</p>
           </li>
           <li>
-            <h3>分时段试算，保留其他日期的走势</h3>
-            <p>Harness 只修改指定日期。模型可以根据校验结果重新试算，也可以在证据不足时保留初始预测。</p>
+            <h3>只调整受影响的日期</h3>
+            <p>在这个例子里，CastMind 上调促销四天的销量预测，下调随后两天的预测。其他日期保持不变。</p>
           </li>
         </ol>
         <figure class="promo-example">
@@ -1151,13 +1154,13 @@
       <div class="section-header">
         <div class="section-kicker">03 · CASTMIND HARNESS PROTOCOL</div>
         <h2 class="section-title">CastMind Harness 交互协议</h2>
-        <p class="section-lead">CastMind 4B 决定查什么、改哪几天以及修改多少。Harness 执行指令，把检索结果、候选曲线和异常位置返回给模型，供下一轮判断使用。</p>
+        <p class="section-lead">CastMind 4B 指定要查的活动、要改的日期和调整幅度。Harness 返回往期销量和调整后的曲线。如果某天的预测值为负或波动过大，Harness 会标出日期，模型可以重新调整。</p>
       </div>
 
       <div class="protocol-flow" role="group" aria-label="门店销量预测流程">
         <dl><dt>预测输入</dt><dd>近 30 天销量与促销排期</dd></dl>
         <svg viewBox="0 0 34 18" aria-hidden="true"><path d="M2 9H31M24 2l7 7-7 7"/></svg>
-        <dl><dt>CastMind 4B ⇄ Harness</dt><dd>检索相似活动，比较多条候选曲线</dd></dl>
+        <dl><dt>CastMind 4B ⇄ Harness</dt><dd>查找同类活动，比较不同方案</dd></dl>
         <svg viewBox="0 0 34 18" aria-hidden="true"><path d="M2 9H31M24 2l7 7-7 7"/></svg>
         <dl><dt>预测输出</dt><dd>每日销量预测与操作记录</dd></dl>
       </div>
@@ -1179,22 +1182,22 @@
           <details class="proto-step">
             <summary>
               <span class="step-number">02</span>
-              <strong class="proto-step-name">分段调整销量</strong>
-              <span class="proto-step-desc">11 月 11 至 14 日上调 26%，15、16 日下调 9%，生成第二条候选曲线。</span>
+              <strong class="proto-step-name">分段调整预测</strong>
+              <span class="proto-step-desc">第二个方案将 11 月 11 日至 14 日的预测销量上调 26%，将 15 日和 16 日的预测销量下调 9%。</span>
             </summary>
           </details>
           <details class="proto-step">
             <summary>
               <span class="step-number">03</span>
               <strong class="proto-step-name">检查异常波动</strong>
-              <span class="proto-step-desc">预测销量均为非负数，波动在历史范围内，活动前后也没有异常跳变。</span>
+              <span class="proto-step-desc">每天的预测销量都不低于零，波动幅度在历史范围内，促销开始和结束时也没有异常跳变。</span>
             </summary>
           </details>
           <details class="proto-step">
             <summary>
               <span class="step-number">04</span>
               <strong class="proto-step-name">选择最终预测</strong>
-              <span class="proto-step-desc">比较初始预测与两条候选曲线，选用第二条。保留促销日历和修改记录，便于复核。</span>
+              <span class="proto-step-desc">CastMind 对比原预测和两个调整方案后，选用第二个方案。Harness 保存促销日历和修改记录。</span>
             </summary>
           </details>
         </div>
@@ -1215,39 +1218,39 @@
             <tbody>
               <tr>
                 <td><span class="ops-code">retrieve_context</span></td>
-                <td>检索</td>
+                <td>查询</td>
                 <td><code>window, query, top_k</code></td>
-                <td>检索相似事件与历史序列，对齐时间窗口。</td>
+                <td>查找相似事件，按事件发生时间对齐历史数据。</td>
               </tr>
               <tr>
                 <td><span class="ops-code">local_scale</span></td>
-                <td>试算</td>
+                <td>调整</td>
                 <td><code>step_range, factor</code></td>
                 <td>按比例调整指定时段的预测值。</td>
               </tr>
               <tr>
                 <td><span class="ops-code">shift_window</span></td>
-                <td>试算</td>
+                <td>调整</td>
                 <td><code>step_range, delta</code></td>
-                <td>给指定时段的各个预测值加上相同的偏移量。</td>
+                <td>将指定时段的预测值统一增加或减少同一个数。</td>
               </tr>
               <tr>
                 <td><span class="ops-code">point_override / composite_op</span></td>
-                <td>试算</td>
+                <td>调整</td>
                 <td><code>indices, values / ops[]</code></td>
-                <td>修改单个值或组合多步操作，保存候选曲线。</td>
+                <td>修改单个预测值或组合多项操作，保存调整后的曲线。</td>
               </tr>
               <tr>
                 <td><span class="ops-code">verify_constraints</span></td>
-                <td>校验</td>
+                <td>检查</td>
                 <td><code>candidate_id, rules</code></td>
-                <td>检查数值范围、波动和边界连续性，返回异常位置。</td>
+                <td>标出超出范围的数值、过大的波动和调整前后的突变。</td>
               </tr>
               <tr>
                 <td><span class="ops-code">rollback / commit_forecast</span></td>
                 <td>提交与回退</td>
                 <td><code>candidate_id | base_forecast</code></td>
-                <td>选择候选曲线或保留初始预测，记录决策依据。</td>
+                <td>选用调整后的曲线或恢复原预测，记录选择的原因。</td>
               </tr>
             </tbody>
           </table>
@@ -1262,7 +1265,7 @@
       <div class="section-header">
         <div class="section-kicker">04 · UNIFIED BENCHMARKS</div>
         <h2 class="section-title">统一评测结果</h2>
-        <p class="section-lead">在四项基准上，Qwen3.5-4B 的整体 nMAE 为 <strong>0.9611</strong>，基于它训练的 CastMind 4B 降至 <strong>0.8495</strong>。其中，Time-MMD 和 CiK 两项基准的误差降幅均超过 8%。</p>
+        <p class="section-lead">在同一套预测框架下，将 Qwen3.5-4B 换成基于它训练的 CastMind 4B，四项基准的整体 nMAE 从 <strong>0.9611</strong> 降至 <strong>0.8495</strong>。其中，Time-MMD 和 CiK 的误差降幅均超过 8%。</p>
       </div>
 
       <div class="table-wrap">
@@ -1290,7 +1293,7 @@
             <div class="scatter-tooltip" id="scatterTooltip"></div>
             <svg id="scalingChart" viewBox="0 0 640 390" width="100%" role="img" aria-label="CastMind 4B 模型规模与预测性能散点图"></svg>
           </div>
-          <figcaption class="chart-footnote">横轴为基座参数量，纵轴为全部样本 MAE。位置越靠上，误差越低。</figcaption>
+          <figcaption class="chart-footnote">横轴为基座模型的参数量，纵轴为整体 nMAE。位置越靠上，误差越低。</figcaption>
         </figure>
         <div class="benchmark-findings">
           <div class="benchmark-finding">
@@ -1299,8 +1302,8 @@
           </div>
           <div class="benchmark-finding">
             <h3>哪些行业表现更好？</h3>
-            <p>12 个行业中有 11 个的预测误差下降。环境与空气质量领域的 nMAE 为 <strong>0.9384</strong>，在参评方法中最低。</p>
-            <p>医疗与公共卫生领域的 nMAE 为 <strong>1.5758</strong>，低于 CastMind 搭配 DeepSeek Flash 的 1.5959，略高于 GPT-6 Astra 的 1.5704。</p>
+            <p>从 Qwen3.5-4B 换到 CastMind 4B 后，12 个行业中有 11 个的预测误差下降。金融与市场是唯一的例外，nMAE 从 0.6741 升至 0.6840。</p>
+            <p>环境与空气质量领域的 nMAE 为 <strong>0.9384</strong>，在参评方法中最低。医疗与公共卫生领域为 <strong>1.5758</strong>，低于 CastMind 搭配 DeepSeek Flash 的 1.5959，略高于 GPT-6 Astra 的 1.5704。</p>
           </div>
         </div>
       </div>
@@ -1313,17 +1316,20 @@
       <div class="section-header">
         <div class="section-kicker">05 · INDUSTRY CASE STUDIES</div>
         <h2 class="section-title">行业预测案例</h2>
-        <p class="section-lead">六个跨领域案例集中展示了模型如何修正关键转折。蓝线为 CastMind 4B，虚线为 Chronos-3 Base，圆圈标出误差减少最多的时刻。</p>
+        <p class="section-lead">下图对比了云实例用量、血糖和门店销售额的预测结果。在这六个案例中，CastMind 4B 的 MAE 比 Chronos-3 Base 低 47.0% 至 78.2%。</p>
       </div>
       <figure class="case-figure">
         <div class="case-image-scroll" tabindex="0" role="group" aria-label="窄屏可横向滚动查看预测修正对照图">
-          <img class="case-image" src="assets/F-预测修正对照.png" alt="六组云计算、医疗与零售预测曲线对照图，比较实测值、CastMind 4B 和 Chronos-3 Base" decoding="async" />
+          <img class="case-image" src="assets/F-预测修正对照.png" width="3780" height="2300" alt="云实例用量、四组血糖变化及门店销售额的历史与预测曲线。深色实线为实测值，蓝线为 CastMind 4B，橙色虚线为 Chronos-3 Base。" decoding="async" />
         </div>
-        <figcaption class="case-image-caption">热力带表示各时刻相对 Chronos-3 Base 的绝对误差变化，圆圈标出误差减少最多的时刻。</figcaption>
+        <figcaption class="case-image-caption">竖虚线左侧是历史记录，右侧是预测时段。下方色带中，蓝色表示误差减小，橙色表示误差增大。圆圈标出误差减少最多的时刻。<a href="assets/F-预测修正对照.png" target="_blank" rel="noopener">查看原图 ↗</a></figcaption>
       </figure>
       <div class="case-takeaway">
-        <span class="case-takeaway-label">CASE TAKEAWAY</span>
-        <p>这些案例共同说明，模型的价值在于识别预测曲线中的关键转折，并把调整落到具体时刻。上调、下调或保持原预测，都需要由实测曲线和事件证据共同支持。</p>
+        <span class="case-takeaway-label">案例解读</span>
+        <div>
+          <p>门店在<strong>第 16 天</strong>闭店。Chronos-3 Base 仍预测当天销售额为 6,189，CastMind 4B 将预测下调至 0，与实际销售额一致。</p>
+          <p>午餐后<strong>第 65 分钟</strong>，血糖达到峰值。CastMind 4B 准确预测了达峰时间，但预测峰值约为 153 mg/dL，低于实测的 167 mg/dL。</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1334,7 +1340,7 @@
       <div class="section-header">
         <div class="section-kicker">06 · QUICKSTART &amp; LOCAL DEPLOYMENT</div>
         <h2 class="section-title">在本地运行 CastMind 4B</h2>
-        <p class="section-lead">安装 CastMind Harness 后，通过 vLLM 启动兼容 OpenAI 接口的本地推理服务。下面的 Python 示例使用门店近 30 天的日销量、促销排期和往期活动记录，返回预测曲线与操作日志。</p>
+        <p class="section-lead">安装 CastMind Harness 后，用 vLLM 在本地启动兼容 OpenAI 接口的模型服务。下面的 Python 示例输入门店近 30 天的日销量、促销排期和往期活动记录，返回预测曲线和修改记录。</p>
       </div>
 
       <div class="quickstart-box">
@@ -1357,23 +1363,23 @@
       <div class="section-header">
         <div class="section-kicker">07 · TRAINING &amp; RESEARCH</div>
         <h2 class="section-title">模型训练与相关研究</h2>
-        <p class="section-lead">同样一条促销通知，有时需要上调销量，有时初始预测已经反映了活动影响。CastMind 既要学会使用工具，也要判断一次调整能否减小误差。</p>
+        <p class="section-lead">如果初始预测已经包含促销带来的销量增长，再上调一次就会高估需求。训练时，CastMind 会比较不同方案与实测值的差距，学习什么时候该调整，什么时候该保留原预测。</p>
       </div>
       <div class="training-grid">
         <div class="training-card">
           <span class="training-stage">01 · HARNESS</span>
-          <h3>在同一环境中试算</h3>
-          <p>Harness 保存初始预测、工具返回的证据和每条候选曲线。模型可以从相同的起点尝试不同的调整方案，逐步核对每次操作的影响。</p>
+          <h3>从同一条预测曲线出发</h3>
+          <p>Harness 保存初始预测、查到的历史记录和每次修改后的曲线。模型可以从同一个起点尝试不同的调整幅度，比较各个版本。</p>
         </div>
         <div class="training-card">
           <span class="training-stage">02 · SFT</span>
-          <h3>从多领域示范学习操作</h3>
-          <p>监督微调使用完整的预测过程作为示范。模型学习从事件描述中识别日期，检索相似记录，再把判断转成指定时段的缩放、平移或单点修改。</p>
+          <h3>从不同领域的示例中学习</h3>
+          <p>监督微调使用多个行业的完整预测示例。模型从中学习如何找出事件日期、查找相似记录，以及如何调整一段曲线或单个数值。</p>
         </div>
         <div class="training-card">
           <span class="training-stage">03 · AGENTIC RL</span>
-          <h3>用真实误差比较决策</h3>
-          <p>强化学习让模型在同一任务上尝试多种方案，用最终预测与真实观测之间的误差作为奖励依据，学习何时修改、何时保留初始曲线。</p>
+          <h3>用实测值比较调整效果</h3>
+          <p>强化学习给预测误差更小的方案更高的奖励。以门店促销为例，模型可以比较两种方案，一种只上调促销四天的销量预测，另一种上调一整周。</p>
         </div>
       </div>
       <div class="papers-list" id="research">
@@ -1381,9 +1387,9 @@
         <div class="paper-row">
           <div>
             <div class="paper-name">TimeReasoner</div>
-            <div class="paper-topic">大模型时序推理</div>
+            <div class="paper-topic">大模型时序预测</div>
           </div>
-          <div class="paper-desc">结合时间戳、历史数值和情境描述，系统评估多步推理对预测精度的影响，奠定 CastMind 时序推理基础。</div>
+          <div class="paper-desc">将时间、历史数值和事件描述放在一起，研究分步分析这些信息能否让大模型预测得更准。</div>
           <div class="paper-venue">
             <div class="venue-name">ACM WSDM 2026</div>
           </div>
@@ -1394,7 +1400,7 @@
             <div class="paper-name">Agent-R1</div>
             <div class="paper-topic">多轮交互强化学习框架</div>
           </div>
-          <div class="paper-desc">统一管理工具调用、上下文和环境反馈，训练智能体依据执行结果动态调整下一步行动。</div>
+          <div class="paper-desc">记录模型每一轮调用的工具和返回结果，训练模型根据已有结果选择下一步操作。</div>
           <div class="paper-venue">
             <div class="venue-name">ACM CIKM 2026</div>
             <div class="venue-status">Demo Track</div>
@@ -1406,7 +1412,7 @@
             <div class="paper-name">GeoMind</div>
             <div class="paper-topic">情境感知岩性预测</div>
           </div>
-          <div class="paper-desc">结合测井曲线与邻近地层信息，按需调用分析工具并依据证据判断岩性，验证情境感知与自主工具调用机制。</div>
+          <div class="paper-desc">模型结合测井曲线与邻近地层信息，选择合适的分析工具，判断目标地层的岩石类型。</div>
           <div class="paper-venue">
             <div class="venue-name">ACM SIGKDD 2027</div>
             <div class="venue-status">Research Track</div>
@@ -1418,15 +1424,15 @@
             <div class="paper-name">CAPO</div>
             <div class="paper-topic">动作级策略优化</div>
           </div>
-          <div class="paper-desc">用价值模型评估每个动作对任务的贡献，以完整动作为单位更新智能体策略，支撑长程预测决策训练。</div>
+          <div class="paper-desc">用价值模型估计每一步操作对最终结果的贡献，再以完整操作为单位训练模型。</div>
           <div class="paper-venue">
             <div class="venue-name">AAAI 2027</div>
           </div>
         </div>
       </div>
       <div class="closing-box">
-        <h3>从平直预测，到关键转折处的修正</h3>
-        <p>图中的六组案例里，CastMind 4B 的 MAE 均低于 Chronos-3 Base，降幅为 47.0%–78.2%。预测是否真的贴近实测，仍要回到每个转折处逐段核对。</p>
+        <h3>把行业经验用到预测中</h3>
+        <p>营业日历能告诉我们门店哪天歇业，用餐记录能帮助判断血糖何时回升。借助 CastMind，团队可以在本地接入自己的数据和时序模型，比较加入这些信息前后的预测误差。</p>
       </div>
     </div>
   </section>
@@ -1536,13 +1542,13 @@
       <span class="tok-key">"op"</span>: <span class="tok-str">"local_scale"</span>,
       <span class="tok-key">"step_range"</span>: [<span class="tok-num">11</span>, <span class="tok-num">14</span>],
       <span class="tok-key">"factor"</span>: <span class="tok-num">1.26</span>,
-      <span class="tok-key">"rationale"</span>: <span class="tok-str">"依据往期同档促销放量倍率，上调活动窗口销量"</span>
+      <span class="tok-key">"rationale"</span>: <span class="tok-str">"参考往期同类促销的销量涨幅，将活动期间的预测上调 26%"</span>
     },
     {
       <span class="tok-key">"op"</span>: <span class="tok-str">"local_scale"</span>,
       <span class="tok-key">"step_range"</span>: [<span class="tok-num">15</span>, <span class="tok-num">16</span>],
       <span class="tok-key">"factor"</span>: <span class="tok-num">0.91</span>,
-      <span class="tok-key">"rationale"</span>: <span class="tok-str">"反映活动结束后的短期需求回落"</span>
+      <span class="tok-key">"rationale"</span>: <span class="tok-str">"往期活动结束后销量会回落两天，将这两天的预测下调 9%"</span>
     }
   ]
 }`
@@ -1666,7 +1672,7 @@
         });
 
         out += `<text x="${pad.left + plotW / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b2242">基座总参数量（对数刻度）</text>`;
-        if (!compact) out += `<text x="18" y="${pad.top + plotH / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b2242" transform="rotate(-90 18 ${pad.top + plotH / 2})">全部样本 MAE ↓</text>`;
+        if (!compact) out += `<text x="18" y="${pad.top + plotH / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b2242" transform="rotate(-90 18 ${pad.top + plotH / 2})">整体 nMAE ↓</text>`;
 
         const bx = xScale(552e9) + 12;
         out += `<path d="M${bx - 4},${yScale(0.86)} L${bx},${yScale(0.86)} L${bx},${yScale(0.945)} L${bx - 4},${yScale(0.945)}" fill="none" stroke="#64748b" stroke-width="1.2"/>`;
@@ -1695,7 +1701,7 @@
         svg.querySelectorAll(".pt").forEach(el => {
           const m = models[Number(el.dataset.idx)];
           const show = () => {
-            tooltip.innerHTML = `<strong>${m.name}</strong><br/>${m.paramLabel}<br/>MAE ${m.mae.toFixed(4)}`;
+            tooltip.innerHTML = `<strong>${m.name}</strong><br/>${m.paramLabel}<br/>nMAE ${m.mae.toFixed(4)}`;
             const rect = svg.parentElement.getBoundingClientRect();
             const point = el.getBoundingClientRect();
             const left = Math.min(point.right - rect.left + 8, rect.width - tooltip.offsetWidth);
@@ -1705,7 +1711,7 @@
           };
           const hide = () => { tooltip.style.opacity = "0"; };
           el.setAttribute("tabindex", "0");
-          el.setAttribute("aria-label", `${m.name} · ${m.paramLabel} · MAE ${m.mae}`);
+          el.setAttribute("aria-label", `${m.name} · ${m.paramLabel} · nMAE ${m.mae}`);
           el.addEventListener("mouseenter", show);
           el.addEventListener("mouseleave", hide);
           el.addEventListener("focus", show);
