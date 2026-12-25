@@ -1,6 +1,6 @@
 // English copy keyed by the Chinese text in index.html and its interactive views.
 const englishCopy = {
-  "中国科学技术大学认知智能全国重点实验室 AGI 研究组发布的 CastMind 4B 是面向门店备货、云资源容量规划等场景的情境感知时序预测开源项目。可在本地接入已有时序模型，结合促销排期、资源预订等业务信息调整预测。": "CastMind 4B is an open-source, context-aware forecasting project from the AGI Research Group at the State Key Laboratory of Cognitive Intelligence, University of Science and Technology of China. It runs locally alongside existing time-series models and adjusts forecasts using information such as promotion schedules and resource bookings.",
+  "中国科学技术大学认知智能全国重点实验室 AGI 研究组推出的开源项目，结合历史序列和外部情境，推演未来变化。": "An open-source project from the AGI Research Group at USTC’s State Key Laboratory of Cognitive Intelligence. It combines historical time series with context about external events to forecast future changes.",
   "主导航": "Main navigation",
   "预测思路": "Forecasting Approach",
   "性能评测": "Performance",
@@ -157,7 +157,7 @@ const englishCopy = {
   "滑动查看数值": "Swipe to inspect",
   "移动指针或点按曲线查看数值": "Hover or tap to see values",
   "查看完整走势": "Show full timeline",
-  "CastMind — 情境认知的时序推演模型与交互协议": "CastMind — A Context-Aware Model for Time-Series Reasoning and Its Interaction Protocol",
+  "星思CastMind — 情境认知的时序推演模型": "星思CastMind — A Context-Aware Model for Time-Series Reasoning",
   "科言星思": "Keyan Xingsi",
   "首页总览": "Overview",
   "模型家族": "Model Family",
@@ -304,7 +304,7 @@ function localizePage() {
     ["[aria-label]", "aria-label"],
     ["[alt]", "alt"],
     ["[title]", "title"],
-    ["meta[name='description']", "content"]
+    ["meta[name='description'], meta[property='og:title'], meta[property='og:description']", "content"]
   ]) {
     for (const element of document.querySelectorAll(selector)) {
       const source = element.getAttribute(attribute);
