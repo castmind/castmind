@@ -1236,12 +1236,11 @@
     .team-roster > div + div { border-left: 1px solid var(--border-light); }
     .team-roster dt { margin-bottom: 8px; color: var(--blue-600); font-weight: 700; }
     .team-roster dd { color: var(--navy-900); font-size: 1.12rem; font-weight: 750; }
-    .team-roster ul { display: flex; flex-wrap: wrap; gap: 8px clamp(20px, 4vw, 60px); list-style: none; }
+    .team-groups { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 16px clamp(20px, 4vw, 48px); }
+    .team-groups dt { margin-bottom: 4px; color: var(--text-secondary); font-size: 0.9rem; }
+    .team-groups ul { display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 2.5vw, 36px); list-style: none; }
     .team-roster + .papers-list { margin-top: clamp(20px, 3vw, 30px); }
     .affiliation-links a { color: var(--blue-600); text-decoration: underline; text-underline-offset: 0.2em; }
-    @media (min-width: 761px) {
-      .team-roster ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; }
-    }
 
     /* ===== Footer ===== */
     footer {
@@ -1311,6 +1310,7 @@
     }
     @media (max-width: 580px) {
       .hero h1 .subject { display: block; }
+      .team-groups { grid-template-columns: 1fr; }
       .release-card { padding: 24px; }
       .family-harness .family-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .proto-tab-btn { padding: 9px 14px; }
@@ -1982,11 +1982,22 @@
         <div>
           <dt>团队成员</dt>
           <dd>
-            <ul lang="en">
-              <li>Yitong Zhou</li>
-              <li>Yifan Lu</li>
-              <li>Yuyang Bao</li>
-            </ul>
+            <dl class="team-groups">
+              <div>
+                <dt data-en-text="Engineering Team">工程组</dt>
+                <dd>
+                  <ul lang="en">
+                    <li>Yitong Zhou</li>
+                    <li>Yifan Lu</li>
+                    <li>Yuyang Bao</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt data-en-text="Algorithms Team">算法组</dt>
+                <dd lang="en">Xiaoyu Tao</dd>
+              </div>
+            </dl>
           </dd>
         </div>
       </dl>
