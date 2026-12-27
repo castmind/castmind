@@ -160,8 +160,6 @@ const englishCopy = {
   "帮助模型判断历史规律是否仍然适用。同样是用电负荷回落，设备检修和天气转凉可能对应不同的恢复走势。": " helps the model judge whether historical patterns still apply. Power demand may recover differently after a drop caused by maintenance or cooler weather.",
   "模型以": "The model uses ",
   "表征趋势、周期、状态变化与外部情境，调用工具获取证据、检验假设，并根据反馈修正预测。": " to represent trends, cycles, regime shifts, and external context. It gathers evidence with tools, tests hypotheses, and revises forecasts based on feedback.",
-  "研究主张": "Research Direction",
-  "从模式识别，走向证据推理与自主行动。": "From pattern recognition to evidence-based reasoning and autonomous action.",
   "CastMind-M1 架构图。模型融合历史时序、外部情境与领域知识，输出推理依据和数值预测。": "CastMind-M1 architecture. The model combines historical time series, external context, and domain knowledge to produce reasoning evidence and numerical forecasts.",
   "读情境、找证据、推未来": "Understand Context, Gather Evidence, Forecast the Future",
   "由 Harness 编排证据获取、假设推演与验证，让推理结论和交互反馈持续更新预测状态。": "The Harness coordinates evidence gathering, hypothesis development, and verification. Reasoning outcomes and feedback from interactions continually update the forecasting state.",
