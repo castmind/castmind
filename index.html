@@ -738,6 +738,11 @@
       padding-top: 28px;
       border-top: 1px solid var(--border-light);
     }
+    .bench-study-latest {
+      margin-top: 34px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-light);
+    }
     .bench-study h3 {
       margin-bottom: 5px;
       color: var(--navy-900);
@@ -881,6 +886,7 @@
       .bench-tabs button { font-size: 0.9rem; padding-block: 12px; }
       .bench-caption { font-size: 0.83rem; column-gap: 8px; }
       .bench-study + .bench-study { margin-top: 26px; padding-top: 22px; }
+      .bench-study-latest { margin-top: 26px; padding-top: 22px; }
       .bench-study h3 { font-size: 1.02rem; }
       .bench-intro { font-size: 0.86rem; }
       .data-table, .data-table thead th { font-size: 0.86rem; }
@@ -1285,22 +1291,22 @@
       </h1>
 
       <div class="hero-cta">
-        <a data-resource="github" href="about:blank" target="_blank" rel="noopener" class="btn btn-primary" aria-label="在 GitHub 查看项目主页仓库">
+        <a data-resource="github" href="https://github.com/castmind/castmind" target="_blank" rel="noopener" class="btn btn-primary" aria-label="在 GitHub 查看项目主页仓库">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.01c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
           <span>GitHub 仓库</span>
         </a>
-        <a data-resource="huggingface" href="about:blank" target="_blank" rel="noopener" class="btn btn-outline" aria-label="在 Hugging Face 查看 CastMind 模型">
+        <a data-resource="huggingface" hidden target="_blank" rel="noopener" class="btn btn-outline" aria-label="在 Hugging Face 查看 CastMind 模型">
           <span>Hugging Face 模型 ↗</span>
         </a>
-        <a data-resource="modelscope" href="about:blank" target="_blank" rel="noopener" class="btn btn-outline" aria-label="在 ModelScope 查看 CastMind 模型">
+        <a data-resource="modelscope" hidden target="_blank" rel="noopener" class="btn btn-outline" aria-label="在 ModelScope 查看 CastMind 模型">
           <span>ModelScope 模型 ↗</span>
         </a>
         <a href="#cases" class="btn btn-ghost">
           <span>查看行业案例</span>
         </a>
       </div>
-      <dl class="hero-results" aria-label="统一评测摘要">
-        <div><dt>四项基准子集<span class="metric-break">整体 nMAE</span></dt><dd>0.8495</dd></div>
+      <dl class="hero-results" aria-label="CastMind 4B 通用评测摘要">
+        <div><dt>CastMind 4B<span class="metric-break">四项基准整体 nMAE</span></dt><dd>0.8495</dd></div>
         <div><dt>对比 Qwen3.5-4B<span class="metric-break" data-en-text=" vs. Qwen3.5-4B">误差降幅</span></dt><dd>11.61%</dd></div>
         <div><dt>预测误差<span class="metric-break">下降的行业</span></dt><dd>11 <span>/</span> 12</dd></div>
       </dl>
@@ -1612,7 +1618,7 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">性能评测</h2>
-        <p class="section-lead">在四项基准上比较 CastMind 4B 与三类基线的 nMAE。</p>
+        <p class="section-lead">公开结果包括 CastMind 4B 的通用与行业 nMAE，以及 CastMind-M1 的能源与电力 MAE。两组评测范围和计分口径不同，分别呈现。</p>
       </div>
 
       <div class="bench-tabs" role="tablist" aria-label="评测结果" hidden>
@@ -1686,8 +1692,40 @@
         <p class="bench-result">与 Qwen3.5-4B 相比，CastMind 4B 在 12 个行业中有 11 个误差更低。医疗与公共卫生降幅最大，达 22.11%。金融与市场是唯一例外，nMAE 从 0.6741 升至 0.6840。</p>
       </div>
 
+      <div class="bench-study bench-study-latest">
+        <h3>CastMind-M1 · 能源与电力</h3>
+        <p class="bench-intro">在全部样本上，CastMind-M1 的 MAE 为 0.3932，是表列方案中最低的结果。分基准结果与各方法对照如下。</p>
+        <div class="bench-caption"><span><b>MAE ↓</b>　全部样本与六项 Benchmark</span></div>
+        <details class="bench-notes">
+          <summary>展开查看完整基线对照</summary>
+          <div class="table-wrap" role="region" tabindex="0" aria-label="CastMind-M1 与各基线在能源与电力全部样本及六项 Benchmark 上的 MAE，可横向滚动">
+            <table class="data-table" aria-label="能源与电力任务各预测方案的 MAE">
+              <thead>
+                <tr><th scope="col" class="bench-method">预测方案</th><th scope="col">全部样本</th><th scope="col">Time-MMD</th><th scope="col">CiK</th><th scope="col">fev-text</th><th scope="col">World2TS</th><th scope="col">Gift-eval-CTX</th><th scope="col">fev-bench</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" class="bench-method">Chronos-2</th><td>0.8270</td><td>0.3365</td><td>4.4259</td><td>0.5688</td><td>0.7058</td><td>0.5708</td><td>0.3692</td></tr>
+                <tr><th scope="row" class="bench-method">Chronos-3</th><td>0.5724</td><td>0.3144</td><td>1.8405</td><td>0.5568</td><td>0.7005</td><td>0.5701</td><td><strong>0.3170</strong></td></tr>
+                <tr><th scope="row" class="bench-method">TimesFM 3.0</th><td>0.8666</td><td>0.3192</td><td>4.9022</td><td>0.5748</td><td>0.7150</td><td>0.5578</td><td>0.3745</td></tr>
+                <tr><th scope="row" class="bench-method">Moirai 2.0</th><td>0.8159</td><td>0.3980</td><td>3.8942</td><td>0.5937</td><td>0.7277</td><td>0.5851</td><td>0.4099</td></tr>
+                <tr><th scope="row" class="bench-method">Sundial</th><td>0.7951</td><td>0.3890</td><td>3.7981</td><td>0.5769</td><td>0.7143</td><td>0.5253</td><td>0.4585</td></tr>
+                <tr><th scope="row" class="bench-method">TimeReasoner + DeepSeek Flash</th><td>0.7038</td><td>0.2542</td><td>3.0312</td><td>0.6540</td><td>0.7502</td><td>0.6224</td><td>0.4415</td></tr>
+                <tr><th scope="row" class="bench-method">CastReasoner 9B</th><td>0.5998</td><td>0.3508</td><td>1.9792</td><td>0.5548</td><td>0.7370</td><td>0.5684</td><td>0.4316</td></tr>
+                <tr><th scope="row" class="bench-method">Cast-R1 + DeepSeek Flash</th><td>0.5048</td><td><strong>0.1927</strong></td><td>1.9381</td><td>0.5052</td><td><strong>0.6883</strong></td><td><strong>0.5168</strong></td><td>0.3660</td></tr>
+                <tr><th scope="row" class="bench-method">CastFSR + DeepSeek Flash</th><td>0.6934</td><td>0.2739</td><td>3.4907</td><td>0.5266</td><td>0.6907</td><td>0.5472</td><td>0.4656</td></tr>
+                <tr><th scope="row" class="bench-method">AdaCast + DeepSeek Flash</th><td>0.8105</td><td>0.3183</td><td>4.3903</td><td>0.5576</td><td>0.7038</td><td>0.5608</td><td>0.4161</td></tr>
+                <tr><th scope="row" class="bench-method">CastMind + Qwen3.5-4B</th><td>0.5737</td><td>0.3276</td><td>1.7759</td><td>0.5602</td><td>0.7338</td><td>0.5526</td><td>0.3489</td></tr>
+                <tr class="highlight-row"><th scope="row" class="bench-method">CastMind-M1</th><td><strong>0.3932</strong></td><td>0.2307</td><td><strong>0.5931</strong></td><td><strong>0.4985</strong></td><td>0.7102</td><td>0.5352</td><td>0.3197</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <p class="bench-result">CastMind-M1 在全部样本、CiK 和 fev-text 上取得表中最低 MAE。Time-MMD、World2TS 与 Gift-eval-CTX 由 Cast-R1 + DeepSeek Flash 领先，fev-bench 由 Chronos-3 领先。</p>
+        <p class="bench-scope">该表报告 MAE，与上方 CastMind 4B 的 nMAE 结果分开展示。</p>
+      </div>
+
       <details class="bench-notes">
-        <summary>评测范围与计分方式</summary>
+        <summary>CastMind 4B 评测范围与计分方式</summary>
         <p><strong>评测范围</strong>　结果覆盖 FutureCast、Time-MMD、World2TS 和 CiK。World2TS 与 CiK 的分数针对经过筛选的评测子集。</p>
         <p><strong>模型设置</strong>　CastMind 4B 的初始预测来自 Chronos-3 Base。TimeReasoner 使用 DeepSeek-V4.1-Flash。</p>
         <p><strong>误差计算</strong>　先计算预测期 MAE，再除以历史序列的标准差得到 nMAE。历史标准差为零的样本不计入 nMAE。基准和行业是同一评测数据的两种划分。</p>
@@ -1718,7 +1756,7 @@
               <small lang="en">ENERGY</small>
             </div>
             <h4>能源电力</h4>
-            <p>连接负荷、气象与日历信息，理解供需波动与周期变化。</p>
+            <p>围绕电力负荷与光伏功率预测，结合气象和日历情境理解供需波动与出力变化。</p>
             <canvas class="case-domain-wave" width="660" height="110" aria-hidden="true"></canvas>
           </article>
 
@@ -1884,7 +1922,7 @@
     homeUrl.hash = "";
     document.getElementById("homeLink").href = homeUrl.href;
 
-    // 资源地址在此统一维护，留空时保留入口并打开空白页。
+    // 资源地址在此统一维护；尚未配置公开地址的入口会隐藏。
     const resourceLinks = {
       github: "https://github.com/castmind/castmind",
       huggingface: "",
@@ -1892,7 +1930,15 @@
     };
     document.querySelectorAll("[data-resource]").forEach(link => {
       const url = resourceLinks[link.dataset.resource]?.trim();
-      if (url) link.href = url;
+      if (url) {
+        link.href = url;
+        link.hidden = false;
+      } else {
+        link.hidden = true;
+      }
+    });
+    document.querySelectorAll(".nav-resources").forEach(resources => {
+      if (!resources.querySelector("a[data-resource]:not([hidden])")) resources.closest("li").hidden = true;
     });
 
     const menu = document.querySelector(".menu-toggle");
