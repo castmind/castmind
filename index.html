@@ -1186,6 +1186,7 @@
     .paper-name { font-size: 1.02rem; font-weight: 800; color: var(--navy-900); }
     .paper-topic { font-size: 0.82rem; font-weight: 600; color: var(--blue-600); margin-top: 2px; }
     .paper-desc { font-size: 0.96rem; color: var(--text-secondary); line-height: 1.8; }
+    .paper-desc p + p { margin-top: 5px; }
     .paper-venue { text-align: right; }
     .venue-name { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: var(--blue-600); }
     .venue-status { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
@@ -1203,7 +1204,6 @@
     .team-roster dd { color: var(--navy-900); font-size: 1.12rem; font-weight: 750; }
     .team-groups dt { margin-bottom: 4px; color: var(--text-secondary); font-size: 0.9rem; }
     .team-groups ul { display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 2.5vw, 36px); list-style: none; }
-    .team-roster + .papers-list { margin-top: clamp(20px, 3vw, 30px); }
     .affiliation-links a { color: var(--blue-600); text-decoration: underline; text-underline-offset: 0.2em; }
 
     /* ===== Footer ===== */
@@ -1611,8 +1611,8 @@
           <a href="./assets/castmind-m1-training-workflow.png" target="_blank" rel="noopener" data-en-text="View Full-Size Diagram ↗">查看原图 ↗</a>
         </figcaption>
       </figure>
-      <div class="papers-list" id="research">
-        <h3 class="papers-header">中国科学技术大学 AGI 研究组相关工作</h3>
+      <section class="papers-list" id="research" aria-labelledby="publications">
+        <h3 class="papers-header" id="publications">中国科学技术大学 AGI 研究组相关工作</h3>
         <div class="paper-row">
           <div>
             <div class="paper-name">TimeReasoner</div>
@@ -1629,10 +1629,14 @@
             <div class="paper-name">Agent-R1</div>
             <div class="paper-topic">多轮交互强化学习框架</div>
           </div>
-          <div class="paper-desc">记录模型每一轮调用的工具和返回结果，训练模型根据已有结果选择下一步操作。</div>
+          <div class="paper-desc">
+            <p lang="en">Agent-R1: A Unified and Modular Framework for Agentic Reinforcement Learning</p>
+            <p>记录模型每一轮调用的工具和返回结果，训练模型根据已有结果选择下一步操作。</p>
+          </div>
           <div class="paper-venue">
             <div class="venue-name">ACM CIKM 2026</div>
             <div class="venue-status">Demo Track</div>
+            <a class="venue-name" href="https://arxiv.org/abs/2511.14460" target="_blank" rel="noopener" aria-label="Agent-R1 · arXiv">arXiv ↗</a>
           </div>
         </div>
 
@@ -1658,7 +1662,28 @@
             <div class="venue-name">AAAI 2027</div>
           </div>
         </div>
-      </div>
+        <article class="paper-row">
+          <h4 class="paper-name" lang="en">Cast-R1</h4>
+          <p class="paper-desc" lang="en">Learning Agentic Time Series Forecasting via Trajectory Distillation and Memory-Based Reinforcement Learning</p>
+          <div class="paper-venue">
+            <a class="venue-name" href="https://arxiv.org/abs/2602.13802" target="_blank" rel="noopener" aria-label="Cast-R1 · arXiv">arXiv ↗</a>
+          </div>
+        </article>
+        <article class="paper-row">
+          <h4 class="paper-name" lang="en">AlphaCast</h4>
+          <p class="paper-desc" lang="en">AlphaCast: A Human Wisdom-LLM Intelligence Co-Reasoning Framework for Time Series Forecasting</p>
+          <div class="paper-venue">
+            <a class="venue-name" href="https://arxiv.org/abs/2511.08947" target="_blank" rel="noopener" aria-label="AlphaCast · arXiv">arXiv ↗</a>
+          </div>
+        </article>
+        <article class="paper-row">
+          <h4 class="paper-name" lang="en">CastWorld</h4>
+          <p class="paper-desc" lang="en">CastWorld: The World Behind the Numbers — Benchmarking Context-Aware Agentic Time Series Forecasting</p>
+          <div class="paper-venue">
+            <a class="venue-name" href="https://arxiv.org/abs/2611.15262" target="_blank" rel="noopener" aria-label="CastWorld · arXiv">arXiv ↗</a>
+          </div>
+        </article>
+      </section>
     </div>
   </section>
 
@@ -1941,38 +1966,6 @@
           </dl>
         </dd>
       </dl>
-
-      <section class="papers-list" id="publications" aria-labelledby="publications-title">
-        <h3 class="papers-header" id="publications-title" data-en-text="Related Papers">相关论文</h3>
-        <article class="paper-row">
-          <h4 class="paper-name" lang="en">Cast-R1</h4>
-          <p class="paper-desc" lang="en">Learning Agentic Time Series Forecasting via Trajectory Distillation and Memory-Based Reinforcement Learning</p>
-          <div class="paper-venue">
-            <a class="venue-name" href="https://arxiv.org/abs/2602.13802" target="_blank" rel="noopener" aria-label="Cast-R1 · arXiv">arXiv ↗</a>
-          </div>
-        </article>
-        <article class="paper-row">
-          <h4 class="paper-name" lang="en">AlphaCast</h4>
-          <p class="paper-desc" lang="en">AlphaCast: A Human Wisdom-LLM Intelligence Co-Reasoning Framework for Time Series Forecasting</p>
-          <div class="paper-venue">
-            <a class="venue-name" href="https://arxiv.org/abs/2511.08947" target="_blank" rel="noopener" aria-label="AlphaCast · arXiv">arXiv ↗</a>
-          </div>
-        </article>
-        <article class="paper-row">
-          <h4 class="paper-name" lang="en">CastWorld</h4>
-          <p class="paper-desc" lang="en">CastWorld: The World Behind the Numbers — Benchmarking Context-Aware Agentic Time Series Forecasting</p>
-          <div class="paper-venue">
-            <a class="venue-name" href="https://arxiv.org/abs/2611.15262" target="_blank" rel="noopener" aria-label="CastWorld · arXiv">arXiv ↗</a>
-          </div>
-        </article>
-        <article class="paper-row">
-          <h4 class="paper-name" lang="en">Agent-R1</h4>
-          <p class="paper-desc" lang="en">Agent-R1: A Unified and Modular Framework for Agentic Reinforcement Learning</p>
-          <div class="paper-venue">
-            <a class="venue-name" href="https://arxiv.org/abs/2511.14460" target="_blank" rel="noopener" aria-label="Agent-R1 · arXiv">arXiv ↗</a>
-          </div>
-        </article>
-      </section>
     </div>
   </section>
 
