@@ -5,7 +5,7 @@ const englishCopy = {
   "预测思路": "Forecasting Approach",
   "性能评测": "Performance",
   "行业案例": "Case Studies",
-  "核心技术": "Core Technologies",
+  "关键技术": "Key Technologies",
   "关于我们": "About Us",
   "导航菜单": "Navigation menu",
   "情境认知的": "A Context‑Aware ",
