@@ -98,55 +98,14 @@
       list-style: none;
     }
     html[lang="en"] .nav-links { column-gap: 14px; }
-    .nav-links > li > a, .nav-resources > summary {
+    .nav-links > li > a {
       font-size: 0.9rem;
       font-weight: 500;
       color: var(--text-secondary);
       transition: color 0.2s ease;
       white-space: nowrap;
     }
-    .nav-links > li > a:hover, .nav-resources > summary:hover, .nav-resources[open] > summary {
-      color: var(--blue-600);
-    }
-    .nav-resources { position: relative; }
-    .nav-resources > summary {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      list-style: none;
-      white-space: nowrap;
-    }
-    .nav-resources > summary::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: translateY(-2px) rotate(45deg);
-    }
-    .nav-resources[open] > summary::after { transform: translateY(2px) rotate(225deg); }
-    .nav-resource-links {
-      position: absolute;
-      top: calc(100% + 12px);
-      left: 0;
-      min-width: 180px;
-      padding: 6px;
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-md);
-      list-style: none;
-    }
-    .nav-resource-links a {
-      display: block;
-      padding: 8px 12px;
-      border-radius: 6px;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      white-space: nowrap;
-    }
-    .nav-resource-links a:hover, .nav-resource-links a:focus-visible {
-      background: var(--bg-subtle);
+    .nav-links > li > a:hover {
       color: var(--blue-600);
     }
     .nav-actions .menu-toggle { display: none; }
@@ -164,8 +123,6 @@
     }
     .navbar.compact-nav .nav-links.open { display: block; }
     .navbar.compact-nav .nav-links > li > a { display: block; padding: 10px 0; }
-    .navbar.compact-nav .nav-resources > summary { padding: 10px 0; }
-    .navbar.compact-nav .nav-resource-links { position: static; margin-bottom: 6px; box-shadow: none; }
     .navbar.compact-nav .nav-links { max-height: calc(100dvh - 67px); overflow-y: auto; }
     .navbar.compact-nav .menu-toggle { display: inline-flex; padding: 9px; }
 
@@ -1316,17 +1273,6 @@
           <li><a href="#ecosystem">关键技术</a></li>
           <li><a href="#benchmarks">性能评测</a></li>
           <li><a href="#cases">行业案例</a></li>
-          <li class="nav-resource-item">
-            <details class="nav-resources">
-              <summary>项目资源</summary>
-              <ul class="nav-resource-links">
-                <li><a data-resource="harness" href="about:blank" target="_blank" rel="noopener">CastMind Harness ↗</a></li>
-                <li><a data-resource="schema" href="about:blank" target="_blank" rel="noopener">交互 Schema ↗</a></li>
-                <li><a data-resource="benchmark" href="about:blank" target="_blank" rel="noopener">评测代码 ↗</a></li>
-                <li><a data-resource="dataset" href="about:blank" target="_blank" rel="noopener">数据集 ↗</a></li>
-              </ul>
-            </details>
-          </li>
           <li><a href="#about">关于我们</a></li>
         </ul>
       </nav>
@@ -1982,11 +1928,7 @@
     const resourceLinks = {
       github: "https://github.com/castmind/castmind",
       huggingface: "",
-      modelscope: "",
-      harness: "",
-      schema: "",
-      benchmark: "",
-      dataset: ""
+      modelscope: ""
     };
     document.querySelectorAll("[data-resource]").forEach(link => {
       const url = resourceLinks[link.dataset.resource]?.trim();
@@ -1995,12 +1937,10 @@
 
     const menu = document.querySelector(".menu-toggle");
     const links = document.getElementById("navLinks");
-    const resources = links.querySelector(".nav-resources");
-    const resourceSummary = resources.querySelector("summary");
+    const navbar = menu.closest(".navbar");
     function toggleMenu(open) {
       menu.setAttribute("aria-expanded", open);
       links.classList.toggle("open", open);
-      if (!open) resources.open = false;
     }
     menu.addEventListener("click", event => {
       const open = !links.classList.contains("open");
@@ -2008,25 +1948,17 @@
       if (open && event.detail === 0) links.querySelector("a").focus();
     });
     document.addEventListener("click", event => {
-      if (resourceSummary.contains(event.target)) return;
-      resources.open = false;
       if (!menu.contains(event.target) && links.classList.contains("open")) toggleMenu(false);
     });
     document.addEventListener("keydown", event => {
-      if (event.key !== "Escape") return;
-      if (resources.open) {
-        resources.open = false;
-        resourceSummary.focus();
-      } else if (links.classList.contains("open")) {
+      if (event.key === "Escape" && links.classList.contains("open")) {
         toggleMenu(false);
         menu.focus();
       }
     });
     document.addEventListener("focusin", event => {
-      if (!resources.contains(event.target)) resources.open = false;
-      if (links.classList.contains("open") && !event.target.closest(".navbar")) toggleMenu(false);
+      if (links.classList.contains("open") && !navbar.contains(event.target)) toggleMenu(false);
     });
-    const navbar = menu.closest(".navbar");
     const compactMenu = window.matchMedia(isEnglish ? "(max-width: 1200px)" : "(max-width: 900px)");
     function updateMenuLayout() {
       navbar.classList.toggle("compact-nav", compactMenu.matches);
