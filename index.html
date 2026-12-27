@@ -1237,6 +1237,7 @@
     .team-roster dt { margin-bottom: 8px; color: var(--blue-600); font-weight: 700; }
     .team-roster dd { color: var(--navy-900); font-size: 1.12rem; font-weight: 750; }
     .team-roster ul { display: flex; flex-wrap: wrap; gap: 8px clamp(20px, 4vw, 60px); list-style: none; }
+    .team-roster + .papers-list { margin-top: clamp(20px, 3vw, 30px); }
     .affiliation-links a { color: var(--blue-600); text-decoration: underline; text-underline-offset: 0.2em; }
     @media (min-width: 761px) {
       .team-roster ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; }
@@ -1989,6 +1990,17 @@
           </dd>
         </div>
       </dl>
+
+      <section class="papers-list" id="publications" aria-labelledby="publications-title">
+        <h3 class="papers-header" id="publications-title" data-en-text="Related Papers">相关论文</h3>
+        <article class="paper-row">
+          <h4 class="paper-name" lang="en">Cast-R1</h4>
+          <p class="paper-desc" lang="en">Learning Agentic Time Series Forecasting via Trajectory Distillation and Memory-Based Reinforcement Learning</p>
+          <div class="paper-venue">
+            <a class="venue-name" href="https://arxiv.org/abs/2602.13802" target="_blank" rel="noopener" aria-label="Cast-R1 · arXiv">arXiv ↗</a>
+          </div>
+        </article>
+      </section>
     </div>
   </section>
 
