@@ -158,7 +158,6 @@ const englishCopy = {
   "移动指针或点按曲线查看数值": "Hover or tap to see values",
   "查看完整走势": "Show full timeline",
   "星思CastMind — 情境认知的时序推演基础模型": "星思CastMind — A Context-Aware Foundation Model for Time-Series Reasoning",
-  "科言星思": "Keyan Xingsi",
   "首页总览": "Overview",
   "模型家族": "Model Family",
   "时序推演基础模型": "Foundation Model for Time‑Series Reasoning",
