@@ -173,7 +173,7 @@ const englishCopy = {
   "研究主张": "Research Direction",
   "从模式识别，走向证据推理与自主行动。": "From pattern recognition to evidence-based reasoning and autonomous action.",
   "CastMind-M1 架构图。模型融合历史时序、外部情境与领域知识，输出推理依据和数值预测。": "CastMind-M1 architecture. The model combines historical time series, external context, and domain knowledge to produce reasoning evidence and numerical forecasts.",
-  "证据驱动推理，状态持续演进": "Evidence-Driven Reasoning Updates the Forecasting State",
+  "读情境、找证据、推未来": "Understand Context, Gather Evidence, Forecast the Future",
   "由 Harness 编排证据获取、假设推演与验证，让推理结论和交互反馈持续更新预测状态。": "The Harness coordinates evidence gathering, hypothesis development, and verification. Reasoning outcomes and feedback from interactions continually update the forecasting state.",
   "预测推演流程": "Forecast reasoning workflow",
   "观察": "Observe",
