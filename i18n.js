@@ -133,7 +133,6 @@ const englishCopy = {
   "模型结合测井曲线与邻近地层信息，选择合适的分析工具，判断目标地层的岩石类型。": "GeoMind combines well logs with information about nearby strata and selects analysis tools to identify the rock type of the target formation.",
   "动作级策略优化": "Action-Level Policy Optimization",
   "用价值模型估计每一步操作对最终结果的贡献，再以完整操作为单位训练模型。": "CAPO uses a value model to estimate how much each action contributes to the outcome, then trains on complete actions.",
-  "指导老师": "Faculty Advisor",
   "团队成员": "Team Members",
   "返回顶部 ↑": "Back to Top ↑",
   "参考往期同类促销的销量涨幅，将活动期间的预测上调 26%": "Raise the forecast by 26% during the promotion, based on sales lifts from comparable past promotions",
