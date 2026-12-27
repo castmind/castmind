@@ -543,44 +543,18 @@
     .forecast-claim span { display: block; color: var(--text-muted); font-size: 0.85rem; }
     .forecast-claim strong { display: block; margin-top: 5px; color: var(--navy-800); font-size: 1.04rem; }
 
-    .forecast-state {
+    .diagram-figure img { display: block; width: 100%; height: auto; }
+    .diagram-figure figcaption { margin-top: 8px; text-align: right; font-size: 0.86rem; }
+    .diagram-figure a { color: var(--blue-600); text-decoration: underline; text-underline-offset: 0.2em; }
+    .forecast-diagram {
       min-width: 0;
+      margin: 0;
+      padding: clamp(8px, 1.2vw, 16px);
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
     }
-    .forecast-state-header, .forecast-chart-caption, .forecast-legend {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 16px;
-    }
-    .forecast-state-header {
-      justify-content: space-between;
-      padding: 16px clamp(14px, 2vw, 22px);
-      border-bottom: 1px solid var(--border-light);
-    }
-    .forecast-state-header h3 { font-size: 1.18rem; color: var(--navy-900); }
-    .forecast-state-header span, .forecast-chart-caption, .forecast-legend { font-size: 0.84rem; color: var(--text-muted); }
-    .forecast-state-body { padding: clamp(14px, 2vw, 22px); }
-    .forecast-legend span { display: inline-flex; align-items: center; gap: 7px; }
-    .forecast-legend span::before { content: ""; width: 17px; border-top: 2px solid var(--blue-600); }
-    .forecast-legend span + span::before { border-top-style: dashed; }
-    .forecast-state canvas { display: block; width: 100%; height: auto; margin: 12px 0; }
-    .forecast-chart-caption { justify-content: space-between; margin-bottom: 14px; }
-    .forecast-state-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1px;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      background: var(--border-light);
-      overflow: hidden;
-    }
-    .forecast-state-grid > div { padding: 10px 12px; background: var(--bg-page); overflow-wrap: anywhere; }
-    .forecast-state-grid dt { color: var(--blue-600); font-size: 0.88rem; font-weight: 700; }
-    .forecast-state-grid dd { color: var(--text-muted); font-size: 0.84rem; }
 
     .forecast-loop { margin-top: clamp(30px, 4vw, 48px); }
     .forecast-loop-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 24px; }
@@ -644,7 +618,7 @@
       html[lang="en"] .forecast-loop-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
     @media (max-width: 480px) {
-      .forecast-state-grid, .forecast-loop-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .forecast-loop-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     .protocol-details {
@@ -1199,9 +1173,6 @@
 
     /* ===== 06 Training and research ===== */
     .training-figure { max-width: 832px; margin: 0 auto clamp(24px, 3vw, 36px); }
-    .training-figure img { display: block; width: 100%; height: auto; }
-    .training-figure figcaption { margin-top: 8px; text-align: right; font-size: 0.86rem; }
-    .training-figure a { color: var(--blue-600); text-decoration: underline; text-underline-offset: 0.2em; }
     .papers-list {
       background: #ffffff;
       border: 1px solid var(--border-light);
@@ -1427,24 +1398,11 @@
           </div>
         </div>
 
-        <figure class="forecast-state" aria-labelledby="forecast-state-title">
-          <div class="forecast-state-header">
-            <h3 id="forecast-state-title" lang="en">Forecasting State</h3>
-            <span>统一状态表征</span>
-          </div>
-          <div class="forecast-state-body">
-            <div class="forecast-legend" aria-hidden="true"><span>历史观测</span><span>未来演化</span></div>
-            <canvas id="forecastStateChart" width="920" height="285" role="img" aria-label="预测状态概念示意。实线表示历史观测，虚线表示未来演化，阴影表示不确定性。">历史观测、未来演化与预测不确定性概念示意</canvas>
-            <div class="forecast-chart-caption"><span>历史序列 + 上下文</span><span>概念示意</span></div>
-            <dl class="forecast-state-grid">
-              <div><dt lang="en">Trend</dt><dd>趋势结构</dd></div>
-              <div><dt lang="en">Seasonality</dt><dd>季节周期</dd></div>
-              <div><dt lang="en">Regime</dt><dd>运行状态</dd></div>
-              <div><dt lang="en">Uncertainty</dt><dd>不确定性</dd></div>
-              <div><dt lang="en">Context</dt><dd>外部上下文</dd></div>
-              <div><dt lang="en">Dynamics</dt><dd>演化规律</dd></div>
-            </dl>
-          </div>
+        <figure class="diagram-figure forecast-diagram">
+          <img src="./assets/castmind-m1-architecture.png" width="832" height="334" loading="lazy" alt="CastMind-M1 架构图。模型融合历史时序、外部情境与领域知识，输出推理依据和数值预测。" />
+          <figcaption>
+            <a href="./assets/castmind-m1-architecture.png" target="_blank" rel="noopener" data-en-text="View Full-Size Diagram ↗">查看原图 ↗</a>
+          </figcaption>
         </figure>
       </div>
 
@@ -1657,7 +1615,7 @@
         <h2 class="section-title">核心技术</h2>
         <p class="section-lead">如果初始预测已经包含促销带来的销量增长，再上调一次就会高估需求。训练时，CastMind 会比较不同方案与实测值的差距，学习什么时候该调整，什么时候该保留原预测。</p>
       </div>
-      <figure class="training-figure">
+      <figure class="diagram-figure training-figure">
         <img src="./assets/castmind-m1-training-workflow.png" width="832" height="326" loading="lazy" alt="CastMind-M1 训练流程。认知推演 Harness 构建训练数据，用于监督微调和可验证奖励强化学习。" />
         <figcaption>
           <a href="./assets/castmind-m1-training-workflow.png" target="_blank" rel="noopener" data-en-text="View Full-Size Diagram ↗">查看原图 ↗</a>
@@ -2052,7 +2010,7 @@
   </footer>
 
   <!-- ===== Interactive Scripts ===== -->
-  <script src="./i18n.js?v=4"></script>
+  <script src="./i18n.js?v=5"></script>
   <script>
     // 资源地址在此统一维护，留空时保留入口并打开空白页。
     const resourceLinks = {
@@ -2117,92 +2075,6 @@
         button.setAttribute("aria-pressed", button === active);
       });
     }
-
-    // Draw the conceptual forecasting state diagram.
-    (() => {
-      const canvas = document.getElementById("forecastStateChart");
-      const context = canvas?.getContext("2d");
-      if (!context) return;
-
-      const left = 4;
-      const right = canvas.width - 4;
-      const top = 9;
-      const bottom = canvas.height - 12;
-      const cutoff = left + (right - left) * 0.65;
-      const signalColor = "#1d86dd";
-      const history = [
-        0.17, 0.14, 0.23, 0.19, 0.35, 0.47, 0.35, 0.31,
-        0.18, 0.28, 0.44, 0.57, 0.41, 0.38, 0.30, 0.43,
-        0.61, 0.73, 0.55, 0.50, 0.40, 0.50, 0.67, 0.48
-      ];
-      const forecast = [
-        { value: 0.48, uncertainty: 0 },
-        { value: 0.58, uncertainty: 0.12 },
-        { value: 0.47, uncertainty: 0.16 },
-        { value: 0.72, uncertainty: 0.19 },
-        { value: 0.57, uncertainty: 0.21 },
-        { value: 0.76, uncertainty: 0.23 },
-        { value: 0.67, uncertainty: 0.27 }
-      ];
-
-      const y = value => bottom - value * (bottom - top);
-      const forecastX = index => cutoff + index * (right - cutoff) / (forecast.length - 1);
-
-      function trace(points) {
-        context.beginPath();
-        points.forEach(([x, plotY], index) => {
-          if (index === 0) context.moveTo(x, plotY);
-          else context.lineTo(x, plotY);
-        });
-      }
-
-      context.strokeStyle = "#e1e9f2";
-      context.lineWidth = 1.5;
-      [0, 0.25, 0.5, 0.75].forEach(value => {
-        trace([[left, y(value)], [right, y(value)]]);
-        context.stroke();
-      });
-
-      const upperEdge = forecast.map(({ value, uncertainty }, index) =>
-        [forecastX(index), y(Math.min(1, value + uncertainty))]
-      );
-      const lowerEdge = forecast.map(({ value, uncertainty }, index) =>
-        [forecastX(index), y(Math.max(0, value - uncertainty))]
-      );
-      trace([...upperEdge, ...lowerEdge.reverse()]);
-      context.closePath();
-      context.fillStyle = "#e1f0fd";
-      context.fill();
-
-      context.setLineDash([5, 8]);
-      context.strokeStyle = "#8fafd0";
-      context.lineWidth = 1.5;
-      trace([[cutoff, top], [cutoff, bottom + 6]]);
-      context.stroke();
-
-      context.strokeStyle = signalColor;
-      context.lineWidth = 3.5;
-      context.lineCap = "round";
-      context.lineJoin = "round";
-      context.setLineDash([]);
-      trace(history.map((value, index) =>
-        [left + index * (cutoff - left) / (history.length - 1), y(value)]
-      ));
-      context.stroke();
-
-      context.setLineDash([8, 8]);
-      trace(forecast.map(({ value }, index) => [forecastX(index), y(value)]));
-      context.stroke();
-      context.setLineDash([]);
-
-      context.beginPath();
-      context.arc(cutoff, y(history[history.length - 1]), 7, 0, Math.PI * 2);
-      context.fillStyle = signalColor;
-      context.fill();
-      context.strokeStyle = "#fff";
-      context.lineWidth = 2;
-      context.stroke();
-    })();
 
     // 1. Protocol tabs
     const protoTabs = document.querySelectorAll(".proto-tab-btn");
