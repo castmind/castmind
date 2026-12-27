@@ -1198,6 +1198,10 @@
     .qs-code { scrollbar-color: #3f5371 #0b1628; }
 
     /* ===== 06 Training and research ===== */
+    .training-figure { max-width: 832px; margin: 0 auto clamp(24px, 3vw, 36px); }
+    .training-figure img { display: block; width: 100%; height: auto; }
+    .training-figure figcaption { margin-top: 8px; text-align: right; font-size: 0.86rem; }
+    .training-figure a { color: var(--blue-600); text-decoration: underline; text-underline-offset: 0.2em; }
     .papers-list {
       background: #ffffff;
       border: 1px solid var(--border-light);
@@ -1653,6 +1657,12 @@
         <h2 class="section-title">核心技术</h2>
         <p class="section-lead">如果初始预测已经包含促销带来的销量增长，再上调一次就会高估需求。训练时，CastMind 会比较不同方案与实测值的差距，学习什么时候该调整，什么时候该保留原预测。</p>
       </div>
+      <figure class="training-figure">
+        <img src="./assets/castmind-m1-training-workflow.png" width="832" height="326" loading="lazy" alt="CastMind-M1 训练流程。认知推演 Harness 构建训练数据，用于监督微调和可验证奖励强化学习。" />
+        <figcaption>
+          <a href="./assets/castmind-m1-training-workflow.png" target="_blank" rel="noopener" data-en-text="View Full-Size Diagram ↗">查看原图 ↗</a>
+        </figcaption>
+      </figure>
       <div class="papers-list" id="research">
         <h3 class="papers-header">中国科学技术大学 AGI 研究组相关工作</h3>
         <div class="paper-row">
@@ -2042,7 +2052,7 @@
   </footer>
 
   <!-- ===== Interactive Scripts ===== -->
-  <script src="./i18n.js?v=3"></script>
+  <script src="./i18n.js?v=4"></script>
   <script>
     // 资源地址在此统一维护，留空时保留入口并打开空白页。
     const resourceLinks = {

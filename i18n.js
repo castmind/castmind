@@ -124,6 +124,7 @@ const englishCopy = {
   "3. 接口示例": "3. API Example",
   "复制代码": "Copy Code",
   "如果初始预测已经包含促销带来的销量增长，再上调一次就会高估需求。训练时，CastMind 会比较不同方案与实测值的差距，学习什么时候该调整，什么时候该保留原预测。": "If the baseline forecast already reflects the lift from a promotion, raising it again overestimates demand. During training, CastMind compares how far candidate forecasts are from observed values to learn when to adjust the baseline and when to keep it.",
+  "CastMind-M1 训练流程。认知推演 Harness 构建训练数据，用于监督微调和可验证奖励强化学习。": "CastMind-M1 training workflow. The cognitive forecasting harness builds training data for supervised fine-tuning and reinforcement learning with verifiable rewards.",
   "中国科学技术大学 AGI 研究组相关工作": "Related Work from the USTC AGI Research Group",
   "大模型时序预测": "LLMs for Time-Series Forecasting",
   "将时间、历史数值和事件描述放在一起，研究分步分析这些信息能否让大模型预测得更准。": "TimeReasoner studies whether reasoning step by step over historical values, timestamps, and event descriptions improves forecasts.",
