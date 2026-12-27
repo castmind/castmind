@@ -484,10 +484,17 @@
       align-items: center;
       gap: clamp(24px, 4vw, 48px);
     }
-    .forecast-vision-copy .section-title { font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.32; }
-    .forecast-vision-copy .section-title span { display: block; text-wrap: normal; }
-    html[lang="en"] .forecast-vision-copy .section-title { font-size: clamp(1.9rem, 3.1vw, 2.4rem); }
-    html[lang="en"] .forecast-vision-copy .section-title span { display: inline; text-wrap: inherit; }
+    .forecast-vision-copy { container-type: inline-size; }
+    .forecast-vision-copy .section-title {
+      font-size: clamp(1.125rem, 2.8vw, 2.25rem);
+      font-size: min(7.6cqi, 2.25rem);
+      line-height: 1.32;
+      white-space: nowrap;
+    }
+    html[lang="en"] .forecast-vision-copy .section-title {
+      font-size: clamp(1.9rem, 3.1vw, 2.4rem);
+      white-space: normal;
+    }
     .forecast-vision-copy p { margin-top: 16px; color: var(--text-secondary); line-height: 1.9; }
     html[lang="en"] .forecast-vision-copy p { line-height: 1.75; }
     .forecast-vision-copy p strong { color: var(--blue-600); }
@@ -1323,7 +1330,7 @@
     <div class="container">
       <div class="forecast-vision">
         <div class="forecast-vision-copy">
-          <h2 class="section-title"><span>情境认知驱动的</span><span>时间序列预测</span></h2>
+          <h2 class="section-title">情境认知驱动的时间序列预测</h2>
           <p>从历史观测理解系统状态，以知识与证据推理未来变化，再通过工具与环境交互支持预测与决策。</p>
           <p><strong>情境认知</strong>帮助模型判断历史规律在当前条件下是否仍然适用。同样是用电负荷回落，设备检修与天气转凉可能带来不同的恢复路径。检修计划和天气预报为估计影响的持续时间与幅度提供依据，帮助模型决定是否修正初始预测。</p>
           <p>以 <strong lang="en">Forecasting State</strong> 连接趋势、周期、状态切换与外部上下文。通过<strong>证据推理</strong>形成并检验演化假设，在交互反馈中持续更新状态与判断。</p>
@@ -1918,7 +1925,7 @@
   </footer>
 
   <!-- ===== Interactive Scripts ===== -->
-  <script src="./i18n.js?v=11"></script>
+  <script src="./i18n.js?v=12"></script>
   <script>
     const homeUrl = new URL(window.location.href);
     homeUrl.hash = "";
