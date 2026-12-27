@@ -255,11 +255,9 @@ const englishCopy = {
   "商贸零售": "Retail",
   "云计算服务": "Cloud Services",
   "医疗健康": "Healthcare",
-  "CastMind 由": "CastMind is released by the ",
   "中国科学技术大学": "University of Science and Technology of China",
   "认知智能全国重点实验室": "State Key Laboratory of Cognitive Intelligence",
   "AGI 研究组": "AGI Research Group",
-  "发布。": ".",
   "致谢：": "Acknowledgments: ",
   "感谢华为昇腾提供算力支撑。": "We thank Huawei Ascend for providing computing resources."
 };
@@ -274,9 +272,6 @@ function translate(source) {
 
 function localizePage() {
   document.documentElement.lang = "en";
-  const affiliation = document.querySelector("#about .affiliation-links");
-  const [university, laboratory, group] = affiliation.querySelectorAll("a");
-  affiliation.replaceChildren("CastMind is released by the ", group, " at the ", laboratory, ", ", university, ".");
 
   const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
