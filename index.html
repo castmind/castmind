@@ -227,21 +227,40 @@
       box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
-    .hero-results > div { display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-end; padding: 20px 12px; gap: 6px; }
+    .hero-results > div {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      padding: 20px 12px;
+    }
     .hero-results > div + div { border-left: 1px solid var(--border-light); }
     .hero-results dt {
-      color: var(--text-muted);
+      display: grid;
+      grid-row: 2 / 4;
+      grid-template-rows: subgrid;
+      align-items: center;
+      color: var(--text-secondary);
       font-size: 0.91rem;
+      font-weight: 500;
+      line-height: 1.45;
       text-wrap: balance;
+      word-break: keep-all;
     }
     .hero-results dd {
+      grid-row: 1;
+      margin-bottom: 6px;
       color: var(--blue-600);
       font: 750 1.8rem/1.25 var(--font-sans);
       letter-spacing: -0.03em;
     }
     .hero-results > div:first-child dd { color: var(--navy-900); }
-    .hero-results dt .metric-break { margin-left: 0.2em; }
-    .hero-results dd span { color: var(--text-muted); font-weight: 500; }
+    .hero-results .metric-model {
+      align-self: start;
+      margin-top: 3px;
+      color: var(--text-muted);
+      font-size: 0.9em;
+      font-weight: 400;
+    }
 
     /* ===== Generic Sections ===== */
     main > section:not(.hero) { padding-block: clamp(42px, 4vw, 64px) clamp(38px, 3.6vw, 54px); }
@@ -1198,7 +1217,7 @@
       .nav-inner { height: 58px; gap: 10px; }
       .section-lead { font-size: 1rem; margin-top: 16px; }
       .section-kicker { font-size: 0.73rem; margin-bottom: 10px; }
-      .hero-results > div { padding: 16px 6px; gap: 6px; }
+      .hero-results > div { padding: 16px 6px; }
       .hero-results dt { font-size: 0.78rem; }
       .hero-results dd { font-size: clamp(1.05rem, 4.7vw, 1.42rem); }
       .hero h1 { font-size: clamp(1.85rem, 5.8vw, 2.45rem); line-height: 1.33; }
@@ -1235,7 +1254,7 @@
       .hero-results dt { font-size: 0.72rem; }
       .hero-results > div { padding: 14px 4px; }
       .hero-results dd { white-space: nowrap; }
-      .hero-results .metric-break { display: block; }
+      .hero-results .metric-model span { display: block; }
 
       .qs-tab, .qs-copy-btn { padding: 6px; font-size: 0.78rem; }
       .qs-header { padding: 9px; }
@@ -1307,10 +1326,10 @@
           <span>查看行业案例</span>
         </a>
       </div>
-      <dl class="hero-results" aria-label="CastMind 4B 通用评测摘要">
-        <div><dt>CastMind 4B<span class="metric-break">四项基准整体 nMAE</span></dt><dd>0.8495</dd></div>
-        <div><dt>对比 Qwen3.5-4B<span class="metric-break" data-en-text=" vs. Qwen3.5-4B">误差降幅</span></dt><dd>11.61%</dd></div>
-        <div><dt>预测误差<span class="metric-break">下降的行业</span></dt><dd>11 <span>/</span> 12</dd></div>
+      <dl class="hero-results" aria-label="CastMind 4B 与 CastMind-M1 评测摘要">
+        <div><dt>四项基准整体 nMAE<span class="metric-model">CastMind 4B</span></dt><dd>0.8495</dd></div>
+        <div><dt>四项基准 nMAE 降幅<span class="metric-model">CastMind 4B <span>对比 Qwen3.5-4B</span></span></dt><dd>11.61%</dd></div>
+        <div><dt>能源与电力 MAE 降幅<span class="metric-model">CastMind-M1 <span>对比 Chronos-3</span></span></dt><dd>31.3%</dd></div>
       </dl>
     </div>
   </section>
@@ -1948,7 +1967,7 @@
   </footer>
 
   <!-- ===== Interactive Scripts ===== -->
-  <script src="./i18n.js?v=16"></script>
+  <script src="./i18n.js?v=17"></script>
   <script>
     const homeUrl = new URL(window.location.href);
     homeUrl.hash = "";
