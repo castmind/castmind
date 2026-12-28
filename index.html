@@ -529,52 +529,6 @@
       box-shadow: var(--shadow-md);
     }
 
-    .forecast-loop { margin-top: clamp(30px, 4vw, 48px); }
-    .forecast-loop-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 24px; }
-    .forecast-loop-header h3 { font-size: clamp(1.4rem, 2.35vw, 1.85rem); color: var(--navy-900); }
-    .forecast-loop-header p { max-width: 24em; color: var(--text-secondary); line-height: 1.8; }
-    .forecast-loop-steps {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: 10px;
-      margin: 20px 0 16px;
-      counter-reset: forecast-step;
-      list-style: none;
-    }
-    .forecast-loop-steps li {
-      counter-increment: forecast-step;
-      padding: 12px 10px;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-    }
-    .forecast-loop-steps li::before {
-      content: counter(forecast-step, decimal-leading-zero);
-      display: block;
-      margin-bottom: 6px;
-      font: 600 0.79rem var(--font-mono);
-      color: var(--text-muted);
-    }
-    .forecast-loop-steps strong, .forecast-loop-steps small { display: block; }
-    .forecast-loop-steps small { color: var(--text-muted); }
-    html[lang="en"] .forecast-loop-steps small { display: none; }
-    .forecast-loop-steps li:last-child { color: #fff; border-color: var(--blue-600); background: var(--blue-600); }
-    .forecast-loop-steps li:last-child::before, .forecast-loop-steps li:last-child small { color: #e1edff; }
-    .forecast-outcome {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 20px;
-      padding: 18px clamp(14px, 2.4vw, 24px);
-      border: 1px solid var(--border-blue);
-      border-radius: var(--radius-md);
-      background: var(--bg-page);
-    }
-    .forecast-outcome-copy { flex: 1 1 28em; }
-    .forecast-outcome strong { color: var(--navy-900); }
-    .forecast-outcome p { margin-top: 4px; color: var(--text-secondary); line-height: 1.8; }
-    .forecast-outcome > span { padding: 5px 9px; color: var(--blue-600); border: 1px solid var(--border-blue); border-radius: 6px; font-size: 0.86rem; }
     .forecast-protocol { margin-top: 20px; }
     .forecast-protocol > summary { width: fit-content; color: var(--blue-600); font-weight: 650; list-style: none; }
     .forecast-protocol > summary::after { content: "＋"; margin-left: 7px; }
@@ -582,16 +536,9 @@
     .forecast-protocol .protocol-details { margin-top: 12px; padding-top: 16px; }
     @media (max-width: 880px) {
       .forecast-vision { grid-template-columns: 1fr; }
-      .forecast-loop-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
     @media (min-width: 881px) {
       html[lang="en"] .forecast-vision { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 881px) and (max-width: 1060px) {
-      html[lang="en"] .forecast-loop-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    @media (max-width: 480px) {
-      .forecast-loop-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     .protocol-details {
@@ -1352,29 +1299,6 @@
         </figure>
       </div>
 
-      <div class="forecast-loop">
-        <div class="forecast-loop-header">
-          <h3>读情境、找证据、推未来</h3>
-          <p>由 Harness 编排证据获取、假设推演与验证，让推理结论和交互反馈持续更新预测状态。</p>
-        </div>
-        <ol class="forecast-loop-steps" aria-label="预测推演流程">
-          <li><strong>观察</strong><small lang="en">Observe</small></li>
-          <li><strong>诊断</strong><small lang="en">Diagnose</small></li>
-          <li><strong>规划</strong><small lang="en">Plan</small></li>
-          <li><strong>求证</strong><small lang="en">Acquire</small></li>
-          <li><strong>预测</strong><small lang="en">Forecast</small></li>
-          <li><strong>验证</strong><small lang="en">Verify</small></li>
-          <li><strong>反思</strong><small lang="en">Reflect</small></li>
-          <li><strong>停止</strong><small lang="en">Stop</small></li>
-        </ol>
-        <div class="forecast-outcome">
-          <div class="forecast-outcome-copy">
-            <strong>在充分求证之后，给出有边界的结论。</strong>
-            <p>当验证条件满足，或继续行动的收益不足时自主停止，输出预测、关键依据和剩余不确定性，支持后续决策与人工判断。</p>
-          </div>
-          <span>S* · 预测与决策支持</span>
-        </div>
-      </div>
       <details class="forecast-protocol" id="protocol">
         <summary>查看 Harness 交互协议</summary>
         <div class="protocol-details" id="protocol-content">
