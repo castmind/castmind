@@ -17,6 +17,8 @@
 
 The model was developed at the State Key Laboratory of Cognitive Intelligence, University of Science and Technology of China (USTC).
 
+CastMind-M1 is designed for forecasting tasks where the observed history alone may not explain what happens next. It brings together three kinds of evidence: **historical dynamics**, **current conditions**, and **external context** such as weather, schedules, and events. The model relates these signals to the target series, reasons about their likely effect, and produces a forecast that can be inspected and checked.
+
 <p align="center">
   <img src="assets/castmind-m1-concept.jpg" width="100%" alt="The same load history can lead to different forecasts depending on the weather, schedule, and domain knowledge." />
 </p>
@@ -32,6 +34,22 @@ Given an initial forecast, CastMind can inspect past observations, look up relev
 > **World2TS · Parking garage electricity demand**
 >
 > In the [Energy & Power case study](https://castmind.github.io/castmind/?lang=en#cases), demand dipped below 6 kW during the day and rose above 9 kW each evening for three consecutive days. CastMind lowered the next day’s forecast by 0.5 kW **only from 08:00 through 16:00**. That brought the 24-hour MAE down from 0.345 to 0.175 kW. Applying the same reduction all day would have raised it to 0.350 kW.
+
+## Evaluation highlights
+
+Results below summarize distinct evaluation settings. MAE is reported for the task and comparison named in each row; the robustness result uses normalized MAE.
+
+| Evaluation setting | Result | Scope |
+| --- | --- | --- |
+| General time-series forecasting | **11.9% lower average MAE** | CastMind-M1 4B across four benchmarks and 12 application domains, compared with the ten methods shown in the release evaluation, including forecasting models and reasoning or agent systems |
+| Context robustness | **27.1% lower normalized MAE** | Average across five context types and five evaluation rounds, compared with Chronos-3 Base (0.6217 → 0.4535) |
+| Energy and power forecasting | **31.3% lower MAE** | Time-MMD, CiK, and FEV-Text, 108 tasks; the lowest aggregate-error round among five rounds, compared with Chronos-3 Base (0.5724 → 0.3932) |
+
+Within the energy and power evaluation, CastMind-M1 reduced MAE by **67.8% on CiK** relative to Chronos-3 Base. This is a benchmark-specific result and should not be read as the overall reduction across all six benchmarks mentioned in the release.
+
+## Energy and power examples
+
+The [project website](https://castmind.github.io/castmind/?lang=en#cases) presents examples from electricity demand and solar power forecasting. In the World2TS parking-garage case above, a time-localized adjustment improved the next-day 24-hour MAE from 0.345 to 0.175 kW. For the solar example, the model's 11:00 forecast was 13.464 kW against an observed 13.334 kW. The accompanying case page provides the task context and visualization.
 
 ## Use the inference harness
 
