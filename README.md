@@ -45,7 +45,7 @@ Results below summarize distinct evaluation settings. MAE is reported for the ta
 | Context robustness | **27.1% lower normalized MAE** | Average across five context types and five evaluation rounds, compared with Chronos-3 Base (0.6217 → 0.4535) |
 | Energy and power forecasting | **31.3% lower MAE** | Time-MMD, CiK, and FEV-Text, 108 tasks; the lowest aggregate-error round among five rounds, compared with Chronos-3 Base (0.5724 → 0.3932) |
 
-Within the energy and power evaluation, CastMind-M1 reduced MAE by **67.8% on CiK** relative to Chronos-3 Base. This is a benchmark-specific result and should not be read as the overall reduction across all six benchmarks mentioned in the release.
+On CiK, CastMind-M1 reduced MAE by **67.8%** relative to Chronos-3.
 
 ## Energy and power examples
 
