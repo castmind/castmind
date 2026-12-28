@@ -6,7 +6,7 @@
   <h1>CastMind-M1</h1>
   <p><strong>A context-aware foundation model for time‑series reasoning</strong></p>
   <p>
-    <a href="https://castmind.github.io/castmind/?lang=en">Website</a> ·
+    <a href="https://castmind.github.io/?lang=en">Website</a> ·
     <a href="https://huggingface.co/USTC-AGI/CastMind-M1">Hugging Face</a> ·
     <a href="harness/README.md">Harness</a> ·
     <a href="README.zh-CN.md" lang="zh-CN">简体中文</a>
@@ -65,4 +65,4 @@ The [Python harness](harness/castmind/) runs the forecasting workflow and return
 2. **Define the task.** Provide the time axis, past observations, and available context. Pass in your own initial forecast and quantiles, or use a local Chronos-3 Base checkpoint.
 3. **Read the result.** Use `forecast_values` for the final forecast, `c0_values` for the original, and `operations_chain` to inspect the edits.
 
-[Python 3.11+](harness/README.md#requirements) · [Selection rules](harness/README.md#candidate-selection) · [Site source](index.html)
+[Python 3.11+](harness/README.md#requirements) · [Selection rules](harness/README.md#candidate-selection) · [Site source](https://github.com/castmind/castmind.github.io)

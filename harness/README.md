@@ -4,7 +4,7 @@
 
 CastMind Harness is the inference orchestration layer for CastMind-M1 (星思), a context-aware time-series forecasting model. It connects a forecasting task, an initial forecast, contextual evidence, and a model-serving endpoint in a bounded tool-use workflow.
 
-[Project homepage](https://castmind.github.io/castmind/) · [CastMind-M1 on Hugging Face](https://huggingface.co/USTC-AGI/CastMind-M1) · [GitHub repository](https://github.com/castmind/castmind)
+[Project homepage](https://castmind.github.io/?lang=en) · [CastMind-M1 on Hugging Face](https://huggingface.co/USTC-AGI/CastMind-M1) · [GitHub repository](https://github.com/castmind/castmind)
 
 ## Overview
 
