@@ -935,7 +935,7 @@
       margin-bottom: 18px;
     }
     .case-study h3 { color: var(--navy-900); font-size: clamp(1.2rem, 2vw, 1.48rem); line-height: 1.5; text-wrap: balance; }
-    .case-study p, .case-sources p { color: var(--text-secondary); line-height: 1.85; text-wrap: pretty; }
+    .case-study p { color: var(--text-secondary); line-height: 1.85; text-wrap: pretty; }
     .case-study > p { margin-top: 10px; max-width: 54em; }
     .case-study strong, .case-model-name { white-space: nowrap; }
     .case-study strong { color: var(--navy-900); }
@@ -992,11 +992,6 @@
     .case-readings span b { color: var(--line); min-width: 3.5em; margin-left: 6px; }
     .case-date { min-width: 7em; }
     .case-zoom { margin-left: auto; }
-    .case-sources { padding: 0 3px; font-size: 0.9rem; }
-    .case-sources summary { list-style: none; color: var(--navy-800); font-weight: 600; }
-    .case-sources summary::after { content: "＋"; margin-left: 8px; color: var(--blue-600); }
-    .case-sources details[open] summary::after { content: "−"; }
-    .case-sources p { margin-top: 10px; }
     @media (max-width: 950px) {
       .case-readings { display: grid; grid-template-columns: repeat(3, 1fr); }
       .case-date { grid-column: 1 / 3; }
@@ -1019,7 +1014,6 @@
       .case-readings span::before { width: 13px; margin-right: 4px; }
       .case-readings span b { display: block; margin: 2px 0 0 17px; font-size: 1.12em; }
       .case-zoom { font-size: 0.8rem; padding: 7px; }
-      .case-sources { font-size: 0.85rem; }
     }
 
     /* ===== 05 Quickstart & Local Deployment ===== */
@@ -1798,14 +1792,6 @@
           <p>8 月 10 日实际用到 2,845 个实例。当天低估的数量从 162 个减到 22 个。运维团队可以将逐日预测与可用容量对照，判断哪天需要扩容。</p>
         </figure>
       </article>
-
-      <div class="case-sources">
-        <details>
-          <summary>案例模型与数据来源 · Qwen3.5-4B 微调版</summary>
-          <p>这三个案例来自 CastMind 框架下的 Qwen3.5-4B 微调实验，训练使用 2,311 条示范。门店销售和云资源案例取自验证集，停车楼用电案例取自测试集。性能评测中的 CastMind-M1 使用另一组模型权重。</p>
-          <p>每例的 MAE 按完整预测期计算，放大视图不改变计分范围。</p>
-        </details>
-      </div>
     </div>
   </section>
 
@@ -1849,7 +1835,7 @@
   </footer>
 
   <!-- ===== Interactive Scripts ===== -->
-  <script src="./i18n.js?v=22"></script>
+  <script src="./i18n.js?v=23"></script>
   <script>
     const homeUrl = new URL(window.location.href);
     homeUrl.hash = "";
