@@ -31,6 +31,14 @@ Given an initial forecast, CastMind can inspect past observations, look up relev
   <img src="assets/castmind-m1-architecture.png" width="832" alt="CastMind-M1 encodes historical patterns and context, reasons about their relationship, and produces a numerical forecast with supporting evidence." />
 </p>
 
+## Evaluation results
+
+<p align="center">
+  <img src="assets/castmind-m1-size-performance.png" width="100%" alt="All-sample MAE versus model parameter count for CastMind-M1 and selected deep learning, reasoning, and agentic baselines. CastMind-M1, based on Qwen3.5-4B with SFT and RL, has an MAE of 0.8456." />
+</p>
+
+In this all-sample comparison, CastMind-M1 (Qwen3.5-4B, SFT + RL) has the lowest MAE (**0.8456**), with Cast-R1 next at **0.8661**. The difference is about **2.4%**, a modest margin that makes this an encouraging result rather than a broad claim about every forecasting setting. The cases below show how the model performs on individual tasks.
+
 ## Energy and power cases
 
 ### World2TS parking-garage demand

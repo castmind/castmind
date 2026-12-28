@@ -29,6 +29,14 @@
   <img src="assets/castmind-m1-architecture.png" width="832" alt="星思分别提取历史时序和情境特征，推理二者之间的联系，给出预测数值及其依据。" />
 </p>
 
+## 实验结果
+
+<p align="center">
+  <img src="assets/castmind-m1-size-performance.png" width="100%" alt="星思与部分深度学习、推理和智能体基线的全部样本 MAE 及模型参数量对比。基于 Qwen3.5-4B 并经过 SFT 和 RL 的 CastMind-M1，MAE 为 0.8456。" />
+</p>
+
+在这组全部样本对比中，CastMind-M1（Qwen3.5-4B，SFT + RL）的 MAE 最低，为 **0.8456**；Cast-R1 次低，为 **0.8661**。两者相差约 **2.4%**，差距有限，说明这是一项积极的综合结果，具体任务上的表现还可结合下方案例来看。
+
 ## 能源与电力案例
 
 ### World2TS 停车楼负荷
