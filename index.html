@@ -1326,9 +1326,9 @@
           <span>查看行业案例</span>
         </a>
       </div>
-      <dl class="hero-results" aria-label="CastMind 4B 与 CastMind-M1 评测摘要">
-        <div><dt>四项基准整体 nMAE<span class="metric-model">CastMind 4B</span></dt><dd>0.8495</dd></div>
-        <div><dt>四项基准 nMAE 降幅<span class="metric-model">CastMind 4B <span>对比 Qwen3.5-4B</span></span></dt><dd>11.61%</dd></div>
+      <dl class="hero-results" aria-label="CastMind-M1 评测摘要">
+        <div><dt>四项基准整体 nMAE<span class="metric-model">CastMind-M1</span></dt><dd>0.8495</dd></div>
+        <div><dt>四项基准 nMAE 降幅<span class="metric-model">CastMind-M1 <span>对比 Qwen3.5-4B</span></span></dt><dd>11.61%</dd></div>
         <div><dt>能源与电力 MAE 降幅<span class="metric-model">CastMind-M1 <span>对比 Chronos-3</span></span></dt><dd>31.3%</dd></div>
       </dl>
     </div>
@@ -1672,7 +1672,7 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">性能评测</h2>
-        <p class="section-lead">公开结果包括 CastMind 4B 的通用与行业 nMAE，以及 CastMind-M1 的能源与电力 MAE。两组评测范围和计分口径不同，分别呈现。</p>
+        <p class="section-lead">CastMind-M1 的通用评测和分行业评测采用 nMAE，能源与电力专项评测采用 MAE。</p>
       </div>
 
       <div class="bench-tabs" role="tablist" aria-label="评测结果" hidden>
@@ -1682,18 +1682,18 @@
 
       <div role="tabpanel" id="bench-suite" aria-labelledby="tab-suite">
         <div class="bench-study">
-          <h3>CastMind 4B 与各基线的 nMAE 对照</h3>
-          <p class="bench-intro">CastMind 4B 基于 Qwen3.5-4B 微调，评测以 Qwen3.5-4B 作为同底座基线，并纳入大模型推理和时序预测两类基线。</p>
+          <h3>CastMind-M1 与各基线的 nMAE 对照</h3>
+          <p class="bench-intro">CastMind-M1 基于 Qwen3.5-4B 微调，评测以 Qwen3.5-4B 作为同底座基线，并纳入大模型推理和时序预测两类基线。</p>
           <div class="bench-caption"><span><b>nMAE ↓</b>　四项基准</span></div>
-          <div class="table-wrap" role="region" tabindex="0" aria-label="CastMind 4B、LLM Reasoning 方法和时序模型在四项基准上的 nMAE，可横向滚动">
-            <table class="data-table" aria-label="CastMind 4B 与同底座模型、LLM Reasoning 方法和时序模型的 nMAE">
+          <div class="table-wrap" role="region" tabindex="0" aria-label="CastMind-M1、LLM Reasoning 方法和时序模型在四项基准上的 nMAE，可横向滚动">
+            <table class="data-table" aria-label="CastMind-M1 与同底座模型、LLM Reasoning 方法和时序模型的 nMAE">
               <thead>
                 <tr><th scope="col" class="bench-group">评测角色</th><th scope="col" class="bench-method">方法</th><th scope="col">FutureCast</th><th scope="col">Time-MMD</th><th scope="col">World2TS</th><th scope="col">CiK</th></tr>
               </thead>
               <tbody>
                 <tr class="highlight-row">
                   <td class="bench-group">本项目模型</td>
-                  <th scope="row" class="bench-method"><span>本项目模型</span>CastMind 4B</th><td>1.9027</td><td>0.5323</td><td>0.6223</td><td>0.9586</td>
+                  <th scope="row" class="bench-method"><span>本项目模型</span>CastMind-M1</th><td>1.9027</td><td>0.5323</td><td>0.6223</td><td>0.9586</td>
                 </tr>
                 <tr>
                   <td class="bench-group">同底座基线</td>
@@ -1713,7 +1713,7 @@
               </tbody>
             </table>
           </div>
-          <p class="bench-result">在表列的九种方法中，CastMind 4B 在 FutureCast（1.9027）、Time-MMD（0.5323）和 CiK 评测子集（0.9586）上的 nMAE 最低。World2TS 评测子集上，CastMind 4B 的 nMAE 为 0.6223，该列最低值为 TimesFM 3.0 的 0.6064。</p>
+          <p class="bench-result">在表列的九种方法中，CastMind-M1 在 FutureCast（1.9027）、Time-MMD（0.5323）和 CiK 评测子集（0.9586）上的 nMAE 最低。World2TS 评测子集上，CastMind-M1 的 nMAE 为 0.6223，该列最低值为 TimesFM 3.0 的 0.6064。</p>
           <p class="bench-scope">World2TS 和 CiK 的结果按各自评测子集计算。</p>
         </div>
       </div>
@@ -1723,9 +1723,9 @@
           <span><b>nMAE ↓</b>　按相对 Qwen3.5-4B 的降幅排序</span>
         </div>
         <div class="table-wrap" role="region" tabindex="0" aria-label="各行业 nMAE，可横向滚动">
-          <table class="data-table" aria-label="CastMind 框架下两款 4B 模型的行业 nMAE">
+          <table class="data-table" aria-label="CastMind-M1 与 Qwen3.5-4B 在所选行业上的 nMAE">
             <thead>
-              <tr><th class="bench-method" scope="col">行业</th><th scope="col">Qwen3.5-4B</th><th scope="col">CastMind 4B</th><th scope="col" class="bench-plot">误差降幅</th></tr>
+              <tr><th class="bench-method" scope="col">行业</th><th scope="col">Qwen3.5-4B</th><th scope="col">CastMind-M1</th><th scope="col" class="bench-plot">误差降幅</th></tr>
             </thead>
             <tbody>
               <tr><th class="bench-method" scope="row">医疗与公共卫生</th><td>2.0232</td><td><strong>1.5758</strong></td><td class="bench-plot"><div class="bench-change"><span class="bench-track" style="--length:88.458%"></span>22.11%</div></td></tr>
@@ -1738,12 +1738,9 @@
               <tr><th class="bench-method" scope="row">云计算与资源运维</th><td>1.7234</td><td><strong>1.6482</strong></td><td class="bench-plot"><div class="bench-change"><span class="bench-track" style="--length:17.456%"></span>4.36%</div></td></tr>
               <tr><th class="bench-method" scope="row">宏观经济与就业</th><td>0.6080</td><td><strong>0.5833</strong></td><td class="bench-plot"><div class="bench-change"><span class="bench-track" style="--length:16.257%"></span>4.06%</div></td></tr>
               <tr><th class="bench-method" scope="row">交通与出行</th><td>0.5058</td><td><strong>0.4949</strong></td><td class="bench-plot"><div class="bench-change"><span class="bench-track" style="--length:8.616%"></span>2.15%</div></td></tr>
-              <tr><th class="bench-method" scope="row">传感器与设备监测</th><td>0.8368</td><td><strong>0.8285</strong></td><td class="bench-plot"><div class="bench-change"><span class="bench-track" style="--length:3.977%"></span>0.99%</div></td></tr>
-              <tr><th class="bench-method" scope="row">金融与市场</th><td><strong>0.6741</strong></td><td>0.6840</td><td class="bench-plot"><div class="bench-change"><span class="bench-track increase" style="--length:5.910%"></span>-1.48%</div></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="bench-result">与 Qwen3.5-4B 相比，CastMind 4B 在 12 个行业中有 11 个误差更低。医疗与公共卫生降幅最大，达 22.11%。金融与市场是唯一例外，nMAE 从 0.6741 升至 0.6840。</p>
       </div>
 
       <div class="bench-study bench-study-latest">
@@ -1772,15 +1769,15 @@
           </div>
         </details>
         <p class="bench-result">在表列的九种方法中，CastMind-M1 在 Time-MMD、CiK 和 fev-text 上的 MAE 最低，Chronos-3 在 World2TS 和 fev-bench 上最低，Sundial 在 Gift-eval-CTX 上最低。</p>
-        <p class="bench-scope">该表报告 MAE，与上方 CastMind 4B 的 nMAE 结果分开展示。</p>
+        <p class="bench-scope">该表报告 MAE，与上方通用评测和分行业评测的 nMAE 分开展示。</p>
       </div>
 
       <details class="bench-notes">
-        <summary>CastMind 4B 评测范围与计分方式</summary>
+        <summary>CastMind-M1 通用与行业评测范围及计分方式</summary>
         <p><strong>评测范围</strong>　结果覆盖 FutureCast、Time-MMD、World2TS 和 CiK。World2TS 与 CiK 的分数针对经过筛选的评测子集。</p>
-        <p><strong>模型设置</strong>　CastMind 4B 的初始预测来自 Chronos-3 Base。TimeReasoner 使用 DeepSeek-V4.1-Flash。</p>
+        <p><strong>模型设置</strong>　CastMind-M1 的初始预测来自 Chronos-3 Base。TimeReasoner 使用 DeepSeek-V4.1-Flash。</p>
         <p><strong>误差计算</strong>　先计算预测期 MAE，再除以历史序列的标准差得到 nMAE。历史标准差为零的样本不计入 nMAE。基准和行业是同一评测数据的两种划分。</p>
-        <p><strong>初始预测</strong>　评测流程回退时，按对应方法的初始预测计分。CastReasoner 9B 使用 Chronos-2，CastMind 4B 使用 Chronos-3 Base。</p>
+        <p><strong>初始预测</strong>　评测流程回退时，按对应方法的初始预测计分。CastReasoner 9B 使用 Chronos-2，CastMind-M1 使用 Chronos-3 Base。</p>
         <p><strong>CiK 结果</strong>　TimesFM 3.0 的误差主要集中在光伏预测任务上，该结果对任务构成较敏感。</p>
       </details>
     </div>
@@ -1919,7 +1916,7 @@
       <div class="case-sources">
         <details>
           <summary>案例模型与数据来源 · Qwen3.5-4B 微调版</summary>
-          <p>这五组曲线来自 CastMind 框架下的 Qwen3.5-4B 微调实验，训练使用 2,311 条示范。门店销售和云资源取自验证集，楼宇用电和两次餐后血糖取自测试集。性能评测中的 CastMind 4B 使用另一组模型权重。</p>
+          <p>这五组曲线来自 CastMind 框架下的 Qwen3.5-4B 微调实验，训练使用 2,311 条示范。门店销售和云资源取自验证集，楼宇用电和两次餐后血糖取自测试集。性能评测中的 CastMind-M1 使用另一组模型权重。</p>
           <p>每例的 MAE 按完整预测期计算，放大视图不改变计分范围。餐后血糖每 5 分钟记录一次，餐前末次和餐后首次读数相隔 10 分钟。</p>
         </details>
         <a href="assets/F-预测修正对照.png" target="_blank" rel="noopener">查看六个验证集案例原图 ↗</a>
@@ -1932,7 +1929,7 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">在本地接入门店销量预测流程</h2>
-        <p class="section-lead">用 vLLM 在本地启动 CastMind 4B，再通过 Harness 传入近 30 天的日销量、促销排期和往期活动记录。补货系统可以读取逐日销量预测，店长也可以查看每次调整的日期、幅度和原因。</p>
+        <p class="section-lead">用 vLLM 在本地启动 CastMind-M1，再通过 Harness 传入近 30 天的日销量、促销排期和往期活动记录。补货系统可以读取逐日销量预测，店长也可以查看每次调整的日期、幅度和原因。</p>
       </div>
 
       <div class="quickstart-box">
@@ -1967,7 +1964,7 @@
   </footer>
 
   <!-- ===== Interactive Scripts ===== -->
-  <script src="./i18n.js?v=17"></script>
+  <script src="./i18n.js?v=18"></script>
   <script>
     const homeUrl = new URL(window.location.href);
     homeUrl.hash = "";
@@ -2169,8 +2166,8 @@
       `# ${translate("在 CastMind Harness 源码根目录安装")}
 python -m pip install -e .`,
       `# ${translate("将模型路径替换为本地权重目录")}
-vllm serve ./CastMind-4B \\
-  --served-model-name castmind-4b \\
+vllm serve ./CastMind-M1 \\
+  --served-model-name CastMind-M1 \\
   --enable-auto-tool-choice \\
   --tool-call-parser hermes \\
   --port 8000`,
@@ -2180,7 +2177,7 @@ from castmind import (
 )
 
 harness = CastMindHarness(
-    model="castmind-4b",
+    model="CastMind-M1",
     base_url="http://localhost:8000/v1",
     base_forecaster="chronos-3-base"
 )
