@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=https://castmind.github.io/">
+  <title>CastMind</title>
+</head>
+<body>
+  <p>CastMind has moved to <a id="link" href="https://castmind.github.io/">castmind.github.io</a>.</p>
+  <script>
+    const destination = 'https://castmind.github.io/' + window.location.search + window.location.hash;
+    document.getElementById('link').href = destination;
+    window.location.replace(destination);
+  </script>
+</body>
+</html>
