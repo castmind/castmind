@@ -1746,16 +1746,13 @@
                 <tr><th scope="row" class="bench-method">Sundial</th><td>0.7951</td><td>0.3890</td><td>3.7981</td><td>0.5769</td><td>0.7143</td><td>0.5253</td><td>0.4585</td></tr>
                 <tr><th scope="row" class="bench-method">TimeReasoner + DeepSeek Flash</th><td>0.7038</td><td>0.2542</td><td>3.0312</td><td>0.6540</td><td>0.7502</td><td>0.6224</td><td>0.4415</td></tr>
                 <tr><th scope="row" class="bench-method">CastReasoner 9B</th><td>0.5998</td><td>0.3508</td><td>1.9792</td><td>0.5548</td><td>0.7370</td><td>0.5684</td><td>0.4316</td></tr>
-                <tr><th scope="row" class="bench-method">Cast-R1 + DeepSeek Flash</th><td>0.5048</td><td>0.1927</td><td>1.9381</td><td>0.5052</td><td>0.6883</td><td>0.5168</td><td>0.3660</td></tr>
-                <tr><th scope="row" class="bench-method">CastFSR + DeepSeek Flash</th><td>0.6934</td><td>0.2739</td><td>3.4907</td><td>0.5266</td><td>0.6907</td><td>0.5472</td><td>0.4656</td></tr>
-                <tr><th scope="row" class="bench-method">AdaCast + DeepSeek Flash</th><td>0.8105</td><td>0.3183</td><td>4.3903</td><td>0.5576</td><td>0.7038</td><td>0.5608</td><td>0.4161</td></tr>
                 <tr><th scope="row" class="bench-method">CastMind + Qwen3.5-4B</th><td>0.5737</td><td>0.3276</td><td>1.7759</td><td>0.5602</td><td>0.7338</td><td>0.5526</td><td>0.3489</td></tr>
                 <tr class="highlight-row"><th scope="row" class="bench-method">CastMind-M1</th><td>0.3932</td><td>0.2307</td><td>0.5931</td><td>0.4985</td><td>0.7102</td><td>0.5352</td><td>0.3197</td></tr>
               </tbody>
             </table>
           </div>
         </details>
-        <p class="bench-result">CastMind-M1 在全部样本、CiK 和 fev-text 上取得表中最低 MAE。Time-MMD、World2TS 与 Gift-eval-CTX 由 Cast-R1 + DeepSeek Flash 领先，fev-bench 由 Chronos-3 领先。</p>
+        <p class="bench-result">在表列的九种方法中，CastMind-M1 在 Time-MMD、CiK 和 fev-text 上的 MAE 最低，Chronos-3 在 World2TS 和 fev-bench 上最低，Sundial 在 Gift-eval-CTX 上最低。</p>
         <p class="bench-scope">该表报告 MAE，与上方 CastMind 4B 的 nMAE 结果分开展示。</p>
       </div>
 
@@ -1951,7 +1948,7 @@
   </footer>
 
   <!-- ===== Interactive Scripts ===== -->
-  <script src="./i18n.js?v=15"></script>
+  <script src="./i18n.js?v=16"></script>
   <script>
     const homeUrl = new URL(window.location.href);
     homeUrl.hash = "";

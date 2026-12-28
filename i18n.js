@@ -233,7 +233,7 @@ const englishCopy = {
   "CastMind-M1 与各基线在能源与电力全部样本及六项 Benchmark 上的 MAE，可横向滚动": "Energy and power MAE for CastMind-M1 and baselines across all samples and six benchmarks. Scroll horizontally to see all columns.",
   "能源与电力任务各预测方案的 MAE": "MAE of forecasting methods on energy and power tasks",
   "预测方案": "Forecasting Method",
-  "CastMind-M1 在全部样本、CiK 和 fev-text 上取得表中最低 MAE。Time-MMD、World2TS 与 Gift-eval-CTX 由 Cast-R1 + DeepSeek Flash 领先，fev-bench 由 Chronos-3 领先。": "CastMind-M1 has the lowest MAE on all samples, CiK, and fev-text. Cast-R1 + DeepSeek Flash leads on Time-MMD, World2TS, and Gift-eval-CTX, while Chronos-3 leads on fev-bench.",
+  "在表列的九种方法中，CastMind-M1 在 Time-MMD、CiK 和 fev-text 上的 MAE 最低，Chronos-3 在 World2TS 和 fev-bench 上最低，Sundial 在 Gift-eval-CTX 上最低。": "Among the nine methods shown, CastMind-M1 has the lowest MAE on Time-MMD, CiK, and fev-text. Chronos-3 leads on World2TS and fev-bench, while Sundial leads on Gift-eval-CTX.",
   "该表报告 MAE，与上方 CastMind 4B 的 nMAE 结果分开展示。": "This table reports MAE and is shown separately from the CastMind 4B nMAE results above.",
   "CastMind 4B 评测范围与计分方式": "CastMind 4B Evaluation Scope and Scoring",
   "综合预测性能评估": "Overall Forecasting Performance",
