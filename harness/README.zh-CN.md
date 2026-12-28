@@ -4,7 +4,7 @@
 
 CastMind Harness 是星思（CastMind-M1）的推理编排层。它将时序预测任务、初始预测、情境证据和模型服务端点连接到有边界的工具调用流程中。
 
-[项目主页](https://castmind.github.io/castmind/) · [Hugging Face 模型页](https://huggingface.co/ustc-zyt/CastMind-M1) · [GitHub 仓库](https://github.com/castmind/castmind)
+[项目主页](https://castmind.github.io/castmind/) · [Hugging Face 模型页](https://huggingface.co/USTC-AGI/CastMind-M1) · [GitHub 仓库](https://github.com/castmind/castmind)
 
 ## 项目概览
 

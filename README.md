@@ -7,7 +7,7 @@
   <p><strong>A context-aware foundation model for time‑series reasoning</strong></p>
   <p>
     <a href="https://castmind.github.io/castmind/?lang=en">Website</a> ·
-    <a href="https://huggingface.co/ustc-zyt/CastMind-M1">Hugging Face</a> ·
+    <a href="https://huggingface.co/USTC-AGI/CastMind-M1">Hugging Face</a> ·
     <a href="harness/README.md">Harness</a> ·
     <a href="README.zh-CN.md" lang="zh-CN">简体中文</a>
   </p>
@@ -61,7 +61,7 @@ This example compares CastMind-M1 and Chronos-2 with observed solar generation o
 
 The [Python harness](harness/castmind/) runs the forecasting workflow and returns the selected values and the sequence of edits that produced them.
 
-1. **Connect the model.** Serve the [CastMind-M1 weights](https://huggingface.co/ustc-zyt/CastMind-M1) and connect your endpoint through the `chat_fn` callback in the [integration example](harness/README.md#inference-integration).
+1. **Connect the model.** Serve the [CastMind-M1 weights](https://huggingface.co/USTC-AGI/CastMind-M1) and connect your endpoint through the `chat_fn` callback in the [integration example](harness/README.md#inference-integration).
 2. **Define the task.** Provide the time axis, past observations, and available context. Pass in your own initial forecast and quantiles, or use a local Chronos-3 Base checkpoint.
 3. **Read the result.** Use `forecast_values` for the final forecast, `c0_values` for the original, and `operations_chain` to inspect the edits.
 
