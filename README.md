@@ -41,19 +41,21 @@ In this all-sample comparison, CastMind-M1 (Qwen3.5-4B, SFT + RL) has the lowest
 
 ## Energy and power cases
 
-### World2TS parking-garage demand
-
-The preceding 96 hours show demand below 6 kW during the day and above 9 kW in the evening. For the Nov 26 forecast, CastMind lowered the values from 08:00 to 16:00 by 0.5 kW per hour while keeping the rest of the curve unchanged.
+### Electricity demand under different dispatch conditions
 
 <p align="center">
-  <img src="assets/case-world2ts-parking.png" width="100%" alt="World2TS parking-garage case showing 96 hours of historical demand and the 24-hour forecast. CastMind lowers only the 08:00 to 16:00 interval, bringing the forecast closer to observed demand." />
+  <img src="assets/release-load-context.png" width="100%" alt="Electricity demand forecasts under different dispatch conditions, illustrating how context changes the predicted load profile." />
 </p>
 
-Across the full 24-hour horizon, MAE fell from **0.345 to 0.175 kW**. For the nine adjusted hours, MAE fell from 0.705 to 0.250 kW. Lowering the forecast by the same amount all day would have increased the full-horizon MAE to 0.350 kW.
+The forecast changes with the dispatch context, showing how operating conditions can shape the expected electricity demand profile.
 
-### Solar power
+### Solar power forecasting
 
-At 11:00, CastMind forecast **13.464 kW** against an observed **13.334 kW**. The peak-hour relative error was about 0.975%.
+<p align="center">
+  <img src="assets/release-solar-forecast.png" width="100%" alt="Solar power forecasting case comparing CastMind-M1 and Chronos-2 predictions with observed generation." />
+</p>
+
+This example compares CastMind-M1 and Chronos-2 with observed solar generation over the forecast horizon.
 
 ## Use the inference harness
 
