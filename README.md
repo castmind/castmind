@@ -31,10 +31,6 @@ Given an initial forecast, CastMind can inspect past observations, look up relev
   <img src="assets/castmind-m1-architecture.png" width="832" alt="CastMind-M1 encodes historical patterns and context, reasons about their relationship, and produces a numerical forecast with supporting evidence." />
 </p>
 
-> **World2TS · Parking garage electricity demand**
->
-> In the [Energy & Power case study](https://castmind.github.io/castmind/?lang=en#cases), demand dipped below 6 kW during the day and rose above 9 kW each evening for three consecutive days. CastMind lowered the next day’s forecast by 0.5 kW **only from 08:00 through 16:00**. That brought the 24-hour MAE down from 0.345 to 0.175 kW. Applying the same reduction all day would have raised it to 0.350 kW.
-
 ## Evaluation highlights
 
 Results below summarize distinct evaluation settings. MAE is reported for the task and comparison named in each row; the robustness result uses normalized MAE.
@@ -47,9 +43,21 @@ Results below summarize distinct evaluation settings. MAE is reported for the ta
 
 On CiK, CastMind-M1 reduced MAE by **67.8%** relative to Chronos-3.
 
-## Energy and power examples
+## Energy and power cases
 
-The [project website](https://castmind.github.io/castmind/?lang=en#cases) presents examples from electricity demand and solar power forecasting. In the World2TS parking-garage case above, a time-localized adjustment improved the next-day 24-hour MAE from 0.345 to 0.175 kW. For the solar example, the model's 11:00 forecast was 13.464 kW against an observed 13.334 kW. The accompanying case page provides the task context and visualization.
+### World2TS parking-garage demand
+
+The preceding 96 hours show demand below 6 kW during the day and above 9 kW in the evening. For the Nov 26 forecast, CastMind lowered the values from 08:00 to 16:00 by 0.5 kW per hour while keeping the rest of the curve unchanged.
+
+<p align="center">
+  <img src="assets/case-world2ts-parking.png" width="100%" alt="World2TS parking-garage case showing 96 hours of historical demand and the 24-hour forecast. CastMind lowers only the 08:00 to 16:00 interval, bringing the forecast closer to observed demand." />
+</p>
+
+Across the full 24-hour horizon, MAE fell from **0.345 to 0.175 kW**. For the nine adjusted hours, MAE fell from 0.705 to 0.250 kW. Lowering the forecast by the same amount all day would have increased the full-horizon MAE to 0.350 kW.
+
+### Solar power
+
+At 11:00, CastMind forecast **13.464 kW** against an observed **13.334 kW**. The peak-hour relative error was about 0.975%.
 
 ## Use the inference harness
 
