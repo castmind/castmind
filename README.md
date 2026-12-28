@@ -37,25 +37,25 @@ Given an initial forecast, CastMind can inspect past observations, look up relev
   <img src="assets/castmind-m1-size-performance.png" width="100%" alt="All-sample MAE versus model parameter count for CastMind-M1 and selected deep learning, reasoning, and agentic baselines. CastMind-M1, based on Qwen3.5-4B with SFT and RL, has an MAE of 0.8456." />
 </p>
 
-In this all-sample comparison, CastMind-M1 (Qwen3.5-4B, SFT + RL) has the lowest MAE (**0.8456**), with Cast-R1 next at **0.8661**. The difference is about **2.4%**, a modest margin that makes this an encouraging result rather than a broad claim about every forecasting setting. The cases below show how the model performs on individual tasks.
+Across all samples, CastMind-M1 achieves the lowest MAE among the models shown (**0.8456**), a **2.4%** reduction compared with Cast-R1 (0.8661).
 
-## Energy and power cases
+## ⚡ Energy and Power Applications
 
-### Electricity demand under different dispatch conditions
-
-<p align="center">
-  <img src="assets/release-load-context.png" width="100%" alt="Electricity demand forecasts under different dispatch conditions, illustrating how context changes the predicted load profile." />
-</p>
-
-The forecast changes with the dispatch context, showing how operating conditions can shape the expected electricity demand profile.
-
-### Solar power forecasting
+### Electricity Demand Forecasting under Dynamic Dispatch Conditions
 
 <p align="center">
-  <img src="assets/release-solar-forecast.png" width="100%" alt="Solar power forecasting case comparing CastMind-M1 and Chronos-2 predictions with observed generation." />
+  <img src="assets/release-load-context.png" width="100%" alt="Demand forecasts with and without the scheduled load reduction differ only from 13:00 to 17:00. At 15:00, the forecast rises from 20,798 MW to 22,173 MW after cancellation." />
 </p>
 
-This example compares CastMind-M1 and Chronos-2 with observed solar generation over the forecast horizon.
+CastMind-M1 accurately interprets changes in dispatch instructions and translates them into precise demand adjustments. When a scheduled load reduction is canceled, it predicts a **1,375 MW increase** in electricity demand at 15:00, while precisely restricting adjustments to the affected **4 hours out of a 168-hour forecast horizon**, demonstrating fine-grained contextual understanding and temporal reasoning.
+
+### Weather-Aware Solar Power Forecasting
+
+<p align="center">
+  <img src="assets/release-solar-forecast.png" width="100%" alt="Observed solar output and forecasts from CastMind-M1 and Chronos-2, with rainfall periods shaded. Output peaks at 11:00 and drops sharply by 13:00." />
+</p>
+
+By incorporating rainfall information, CastMind-M1 accurately captures both the solar generation peak and the subsequent sharp decline. At 11:00, it predicts a peak output of **13.464 kW**, closely matching the observed **13.334 kW** with a relative error of only **0.97%**.
 
 ## Use the inference harness
 
