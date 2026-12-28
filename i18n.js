@@ -268,7 +268,7 @@ const englishCopy = {
   "认知智能全国重点实验室": "State Key Laboratory of Cognitive Intelligence",
   "AGI 研究组": "AGI Research Group",
   "致谢：": "Acknowledgments: ",
-  "感谢华为昇腾提供算力支撑。": "We thank Huawei Ascend for providing computing resources."
+  "感谢华为2012实验室、华为昇腾提供算力支撑。": "We thank Huawei 2012 Laboratories and Huawei Ascend for providing computing resources."
 };
 
 const isEnglish = new URL(window.location.href).searchParams.get("lang") === "en";
