@@ -1,58 +1,42 @@
 <div align="center">
-  <img src="assets/castmind-hero.svg" width="760" alt="CastMind 项目插图" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/castmind-hero-dark.png" />
+    <img src="assets/castmind-hero.svg" width="380" alt="星思 CastMind" />
+  </picture>
   <h1>星思 CastMind-M1</h1>
-  <p><strong>情境认知驱动的时序预测基础模型</strong></p>
+  <p><strong>情境认知驱动的时序推演基础模型</strong></p>
   <p>
     <a href="https://castmind.github.io/castmind/">项目主页</a> ·
     <a href="https://huggingface.co/ustc-zyt/CastMind-M1">Hugging Face</a> ·
-    <a href="harness/README.zh-CN.md">Harness 使用说明</a>
+    <a href="harness/README.zh-CN.md">Harness</a> ·
+    <a href="README.md" lang="en">English</a>
   </p>
-  <p><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a></p>
 </div>
 
----
-
-星思（CastMind-M1）由中国科学技术大学认知智能全国重点实验室研发，面向复杂动态系统的时序预测。模型综合历史观测、外部情境与领域知识，支持结合现实条件变化进行预测。
-
-## 模型概览
+**星思（CastMind-M1）** 由中国科学技术大学认知智能全国重点实验室研发，将时序预测与大语言模型的推理能力相结合。模型根据历史观测、天气、日历、事件和领域知识，判断**是否需要调整预测、调整哪些时段、调整多大幅度**，可用于电力负荷和光伏发电功率预测。
 
 <p align="center">
-  <img src="assets/castmind-m1-concept.jpg" width="900" alt="星思 CastMind-M1 概念示意图，展示历史模式、多源情境、推理与预测之间的关系" />
+  <img src="assets/castmind-m1-concept.jpg" width="100%" alt="同一段历史负荷在不同的天气和日程安排下，可能对应不同的未来走势。星思结合多源情境与领域知识推演未来负荷。" />
 </p>
 
-CastMind-M1 将时间序列与可能影响未来变化的情境信息结合起来，主要包含以下能力：
+## 星思如何调整预测
 
-- **时序理解**，表示历史观测及其时间结构。
-- **情境认知**，利用天气、时间安排、事件和领域知识等相关信息。
-- **关联推理与未来预测**，把情境证据与可能的未来变化联系起来。
-
-下图概括了模型的信息处理流程。
+星思从一条初始预测曲线出发，查看历史观测，查找相关情境信息，并模拟调整特定时段后的走势。**CastMind Harness** 会逐一校验候选曲线。模型可以采用符合要求的修正方案，也可以保留初始预测。
 
 <p align="center">
-  <img src="assets/castmind-m1-architecture.png" width="900" alt="CastMind-M1 模型架构图，展示多源输入经过时序理解、情境认知和关联推理后形成预测" />
+  <img src="assets/castmind-m1-architecture.png" width="832" alt="星思分别提取历史时序和情境特征，推理二者之间的联系，给出预测数值及其依据。" />
 </p>
 
-## 仓库内容
+> **World2TS · 停车楼用电负荷预测**
+>
+> 在[项目主页的能源电力案例](https://castmind.github.io/castmind/#cases)中，停车楼连续三天的日间最低负荷都低于 6 千瓦，入夜后又回到 9 千瓦以上。预测次日负荷时，星思**只下调了 8 点至 16 点的预测**，每个整点下调 0.5 千瓦。全天 MAE 从 0.345 降至 0.175 千瓦。如果全天都下调相同幅度，MAE 反而会升至 0.350 千瓦。
 
-本仓库同时承载 **CastMind 项目主页** 与 **CastMind 推理 Harness**。
+## 接入推理 Harness
 
-| 路径 | 内容 |
-| --- | --- |
-| [`index.html`](index.html) | 项目主页入口 |
-| [`assets/`](assets/) | 主页与项目配图 |
-| [`harness/`](harness/README.zh-CN.md) | Python 推理编排源码和接入说明 |
+[Python 版 Harness](harness/castmind/) 负责校验任务、调用工具并返回选定的预测值及其修改记录。
 
-模型单独发布在 [Hugging Face](https://huggingface.co/ustc-zyt/CastMind-M1)。
+1. **连接模型服务。** 部署 [CastMind-M1 权重](https://huggingface.co/ustc-zyt/CastMind-M1)，在[接入示例](harness/README.zh-CN.md#推理接入)的 `chat_fn` 回调中调用模型服务。
+2. **提供预测任务。** 传入时间轴、历史观测和可用的情境信息。可以自行提供初始预测和分位数，也可以使用本地的 Chronos-3 Base 模型生成。
+3. **查看预测结果。** `forecast_values` 是最终预测，`c0_values` 是初始预测，`operations_chain` 记录了从初始预测到最终预测的各步修改。
 
-## 推理 Harness
-
-Harness 将预测任务和初始预测与情境证据、模型服务端点连接起来。它会校验任务、协调有边界的工具交互、检查候选预测修改，并返回带有来源记录的选定预测。
-
-模型服务端点以及可选的预测或情境服务由接入应用提供。环境要求、接入方式和接口示例请参阅 [Harness 使用说明](harness/README.zh-CN.md)。
-
-## 相关链接
-
-- [CastMind 项目主页](https://castmind.github.io/castmind/)
-- [星思 CastMind-M1 · Hugging Face](https://huggingface.co/ustc-zyt/CastMind-M1)
-- [CastMind-M1 推理 Harness](harness/README.zh-CN.md)
-- [English README](README.md)
+[Python 3.11+](harness/README.zh-CN.md#环境要求) · [选择规则](harness/README.zh-CN.md#候选预测选择) · [主页源码](index.html)
