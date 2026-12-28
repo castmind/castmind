@@ -1772,15 +1772,6 @@
         <p class="bench-result">在表列的九种方法中，CastMind-M1 在 Time-MMD、CiK 和 fev-text 上的 MAE 最低，Chronos-3 在 World2TS 和 fev-bench 上最低，Sundial 在 Gift-eval-CTX 上最低。</p>
         <p class="bench-scope">该表报告 MAE，与上方通用评测和分行业评测的 nMAE 分开展示。</p>
       </div>
-
-      <details class="bench-notes">
-        <summary>CastMind-M1 通用与行业评测范围及计分方式</summary>
-        <p><strong>评测范围</strong>　结果覆盖 FutureCast、Time-MMD、World2TS 和 CiK。World2TS 与 CiK 的分数针对经过筛选的评测子集。</p>
-        <p><strong>模型设置</strong>　CastMind-M1 的初始预测来自 Chronos-3 Base。TimeReasoner 使用 DeepSeek-V4.1-Flash。</p>
-        <p><strong>误差计算</strong>　先计算预测期 MAE，再除以历史序列的标准差得到 nMAE。历史标准差为零的样本不计入 nMAE。基准和行业是同一评测数据的两种划分。</p>
-        <p><strong>初始预测</strong>　评测流程回退时，按对应方法的初始预测计分。CastReasoner 9B 使用 Chronos-2，CastMind-M1 使用 Chronos-3 Base。</p>
-        <p><strong>CiK 结果</strong>　TimesFM 3.0 的误差主要集中在光伏预测任务上，该结果对任务构成较敏感。</p>
-      </details>
     </div>
   </section>
 
@@ -1965,7 +1956,7 @@
   </footer>
 
   <!-- ===== Interactive Scripts ===== -->
-  <script src="./i18n.js?v=20"></script>
+  <script src="./i18n.js?v=21"></script>
   <script>
     const homeUrl = new URL(window.location.href);
     homeUrl.hash = "";
