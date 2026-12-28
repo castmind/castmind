@@ -31,18 +31,6 @@ Given an initial forecast, CastMind can inspect past observations, look up relev
   <img src="assets/castmind-m1-architecture.png" width="832" alt="CastMind-M1 encodes historical patterns and context, reasons about their relationship, and produces a numerical forecast with supporting evidence." />
 </p>
 
-## Evaluation highlights
-
-Results below summarize distinct evaluation settings. MAE is reported for the task and comparison named in each row; the robustness result uses normalized MAE.
-
-| Evaluation setting | Result | Scope |
-| --- | --- | --- |
-| General time-series forecasting | **11.9% lower average MAE** | CastMind-M1 4B across four benchmarks and 12 application domains, compared with the ten methods shown in the release evaluation, including forecasting models and reasoning or agent systems |
-| Context robustness | **27.1% lower normalized MAE** | Average across five context types and five evaluation rounds, compared with Chronos-3 Base (0.6217 → 0.4535) |
-| Energy and power forecasting | **31.3% lower MAE** | Time-MMD, CiK, and FEV-Text, 108 tasks; the lowest aggregate-error round among five rounds, compared with Chronos-3 Base (0.5724 → 0.3932) |
-
-On CiK, CastMind-M1 reduced MAE by **67.8%** relative to Chronos-3.
-
 ## Energy and power cases
 
 ### World2TS parking-garage demand
