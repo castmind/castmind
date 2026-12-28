@@ -804,7 +804,7 @@
     .data-table .bench-method { position: sticky; left: 0; z-index: 1; }
     .data-table tbody .bench-method { background: var(--bg-surface); }
     .data-table .highlight-row > :is(.bench-method, td) { background: var(--blue-100); }
-    .data-table .highlight-row .bench-method { color: var(--blue-600); font-weight: 700; }
+    #bench-suite .highlight-row .bench-method { color: var(--blue-600); font-weight: 700; }
     @media (hover: hover) {
       .data-table tbody tr:not(.highlight-row):hover > :is(.bench-method, td) { background: var(--bg-subtle); }
     }
@@ -1740,17 +1740,17 @@
               </thead>
               <tbody>
                 <tr><th scope="row" class="bench-method">Chronos-2</th><td>0.8270</td><td>0.3365</td><td>4.4259</td><td>0.5688</td><td>0.7058</td><td>0.5708</td><td>0.3692</td></tr>
-                <tr><th scope="row" class="bench-method">Chronos-3</th><td>0.5724</td><td>0.3144</td><td>1.8405</td><td>0.5568</td><td>0.7005</td><td>0.5701</td><td><strong>0.3170</strong></td></tr>
+                <tr><th scope="row" class="bench-method">Chronos-3</th><td>0.5724</td><td>0.3144</td><td>1.8405</td><td>0.5568</td><td>0.7005</td><td>0.5701</td><td>0.3170</td></tr>
                 <tr><th scope="row" class="bench-method">TimesFM 3.0</th><td>0.8666</td><td>0.3192</td><td>4.9022</td><td>0.5748</td><td>0.7150</td><td>0.5578</td><td>0.3745</td></tr>
                 <tr><th scope="row" class="bench-method">Moirai 2.0</th><td>0.8159</td><td>0.3980</td><td>3.8942</td><td>0.5937</td><td>0.7277</td><td>0.5851</td><td>0.4099</td></tr>
                 <tr><th scope="row" class="bench-method">Sundial</th><td>0.7951</td><td>0.3890</td><td>3.7981</td><td>0.5769</td><td>0.7143</td><td>0.5253</td><td>0.4585</td></tr>
                 <tr><th scope="row" class="bench-method">TimeReasoner + DeepSeek Flash</th><td>0.7038</td><td>0.2542</td><td>3.0312</td><td>0.6540</td><td>0.7502</td><td>0.6224</td><td>0.4415</td></tr>
                 <tr><th scope="row" class="bench-method">CastReasoner 9B</th><td>0.5998</td><td>0.3508</td><td>1.9792</td><td>0.5548</td><td>0.7370</td><td>0.5684</td><td>0.4316</td></tr>
-                <tr><th scope="row" class="bench-method">Cast-R1 + DeepSeek Flash</th><td>0.5048</td><td><strong>0.1927</strong></td><td>1.9381</td><td>0.5052</td><td><strong>0.6883</strong></td><td><strong>0.5168</strong></td><td>0.3660</td></tr>
+                <tr><th scope="row" class="bench-method">Cast-R1 + DeepSeek Flash</th><td>0.5048</td><td>0.1927</td><td>1.9381</td><td>0.5052</td><td>0.6883</td><td>0.5168</td><td>0.3660</td></tr>
                 <tr><th scope="row" class="bench-method">CastFSR + DeepSeek Flash</th><td>0.6934</td><td>0.2739</td><td>3.4907</td><td>0.5266</td><td>0.6907</td><td>0.5472</td><td>0.4656</td></tr>
                 <tr><th scope="row" class="bench-method">AdaCast + DeepSeek Flash</th><td>0.8105</td><td>0.3183</td><td>4.3903</td><td>0.5576</td><td>0.7038</td><td>0.5608</td><td>0.4161</td></tr>
                 <tr><th scope="row" class="bench-method">CastMind + Qwen3.5-4B</th><td>0.5737</td><td>0.3276</td><td>1.7759</td><td>0.5602</td><td>0.7338</td><td>0.5526</td><td>0.3489</td></tr>
-                <tr class="highlight-row"><th scope="row" class="bench-method">CastMind-M1</th><td><strong>0.3932</strong></td><td>0.2307</td><td><strong>0.5931</strong></td><td><strong>0.4985</strong></td><td>0.7102</td><td>0.5352</td><td>0.3197</td></tr>
+                <tr class="highlight-row"><th scope="row" class="bench-method">CastMind-M1</th><td>0.3932</td><td>0.2307</td><td>0.5931</td><td>0.4985</td><td>0.7102</td><td>0.5352</td><td>0.3197</td></tr>
               </tbody>
             </table>
           </div>
