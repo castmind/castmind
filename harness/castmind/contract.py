@@ -1,4 +1,4 @@
-"""Frozen v7 tools, shared SI cards, and bounded initial context."""
+"""Tool schemas, experience cards and initial context."""
 import copy
 from statistics import fmean, pstdev
 
@@ -7,7 +7,8 @@ from castmind.history_tools import axis_label
 from castmind.schema_codec import (array, boolean, canonical, digest, enum, finite, integer,
                           number, obj, require, string, tool, validate)
 
-CONTRACT_VERSION = 'v7.0'
+__version__ = '1.0.0'
+CONTRACT_VERSION = __version__
 MAX_READ_POINTS = 96
 MAX_CONTEXT_IDS = 8
 EXCLUSIVE_TOOLS = ('commit_forecast',)
@@ -153,10 +154,7 @@ def make_si_envelope(si_version, findings, status='ok', drilldown_hint=None, ext
 
 
 def build_turn0_context_brief(task, ingested_ids=None, char_budget=2600):
-    """Budget is measured in canonical JSON characters; catalog metadata is never dropped.
-
-    If mandatory metadata alone exceeds the budget, raise rather than silently violate it.
-    The near-event window starts six delivered steps before the forecast origin.
+    """Build the context catalog within a canonical JSON character budget.
     """
     require(type(char_budget) is int and char_budget > 0, 'invalid_char_budget')
     ingested = set(ingested_ids or [])
@@ -226,7 +224,7 @@ def build_turn0_context_brief(task, ingested_ids=None, char_budget=2600):
     return result
 
 
-PROTOCOL_VERSION = 'v7.1.1-strongwarn-mmd'
+PROTOCOL_VERSION = __version__
 LEAN_TOOL_NAMES = ('read_history', 'read_context', 'analyze_series', 'analyze_context',
                    'simulate_forecast', 'commit_forecast', 'retrieve_cases',
                    'query_reasoning_experience', 'query_agentic_experience')

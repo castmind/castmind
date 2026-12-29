@@ -127,7 +127,6 @@ def snap_index(epoch, grid_epochs, tolerance):
     """
     if epoch is None or not grid_epochs:
         return None, None
-    # Binary search since grid is strictly increasing
     lo, hi = 0, len(grid_epochs) - 1
     if epoch < grid_epochs[0] - tolerance or epoch > grid_epochs[-1] + tolerance:
         return None, None
@@ -165,7 +164,6 @@ def align_context_to_window(task, item, window, *, field=None, allow_snap=True):
     grid = _grid_epochs(task, window)
     n = len(grid)
     vis = item['visibility']
-    # Calendar is derived from timestamps and always safe for alignment; other future items require known_future + available_at
     eligible = (
         vis in ('history_only', 'known_future')
         and (
@@ -203,7 +201,6 @@ def align_context_to_window(task, item, window, *, field=None, allow_snap=True):
         if field is not None:
             val = val.get(field) if isinstance(val, dict) else None
         elif isinstance(val, dict):
-            # Row already carries the aligned grid timestamp; drop redundant time keys to keep pages compact.
             val = {k: v for k, v in val.items() if k not in ('timestamp', 'time', 'event_time', 'visit_time')}
         if val is not None:
             aligned[idx] = val
@@ -223,7 +220,7 @@ def align_context_to_window(task, item, window, *, field=None, allow_snap=True):
 
 
 def _preview_context(task, item, cid):
-    """Build compact, leak-free catalog entry with distribution preview."""
+    """Build a catalog entry with a compact distribution preview."""
     cat = context_category(item)
     entry = dict(
         id=cid,
@@ -288,7 +285,6 @@ def _preview_context(task, item, cid):
         if isinstance(item['value'], dict):
             entry['subtype'] = 'origin_event'
             entry['fields'] = sorted(item['value'].keys())
-            # Tiny origin event summary (e.g., CGMacros meal_event has 6 scalar fields)
             if len(canonical(item['value'])) <= 240:
                 entry['preview'] = item['value']
         elif recs:
@@ -428,7 +424,7 @@ def _extract_numeric_history_series(task, item, field=None):
 
 
 def analyze_context(task, args):
-    """General-purpose statistical analysis of context vs historical target (never prescribes edits)."""
+    """Measure associations between context and historical observations."""
     mode = args['mode']
     items = task['contexts']
     target = observed_history(task)
@@ -581,8 +577,6 @@ def analyze_context(task, args):
                 k: dict(count=len(idxs), forecast_indices=idxs[:32])
                 for k, idxs in sorted(by_state_idx.items(), key=lambda kv: -len(kv[1]))[:12]
             }
-            # If the plan only exists in the forecast window (e.g. Rossmann retail_plan),
-            # provide transparent native-axis historical cycle baseline for each future state's dates!
             if not hist_stats and by_state_idx:
                 cycle = same_cycle_baseline(task)
                 if cycle['mode'] in ('same_weekday', 'same_clock_time'):
@@ -731,7 +725,7 @@ def bounded_page(build, maximum):
 
 
 def inspect_context_support(task, args, y0, *, max_points=48, max_ids=4):
-    """Align contexts alongside Y0; legacy limits remain 48 points and 4 IDs by default."""
+    """Align context values and the initial forecast."""
     items = task['contexts']
     ids = args['ids']
     require(1 <= len(ids) <= max_ids and len(set(ids)) == len(ids) and all(0 <= i < len(items) for i in ids),

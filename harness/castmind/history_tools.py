@@ -84,11 +84,7 @@ def _autocorr(vals, lag):
 
 
 def same_cycle_baseline(task):
-    """Compute data-native historical cycle baselines purely from delivered history timestamps.
-
-    Never guesses timezones: matches forecast timestamps against historical timestamps using
-    the exact timezone/clock representation present in the delivered axis.
-    """
+    """Match historical cycles using the clock and timezone of the supplied axis."""
     axis = task['axis']
     vals = observed_history(task)
     step = step_seconds(task)
@@ -286,7 +282,7 @@ def y0_overview(task, y0):
 
 
 def analyze_history(task, args):
-    """Unified history diagnostic replacing overlapping v3 diagnostics & broken inspect_history_context."""
+    """Summarize historical patterns and recent changes."""
     aspect = args.get('aspect', 'all')
     vals = observed_history(task)
     axis = task['axis']
@@ -429,7 +425,7 @@ def analyze_history(task, args):
 
 
 def read_history(task, args, *, max_points=MAX_HISTORY_READ):
-    """Flexible history reader; legacy limit 48, caller-specific cap, unchanged character budget."""
+    """Read a bounded window of historical observations."""
     vals = observed_history(task)
     axis = task['axis']
     n = len(vals)

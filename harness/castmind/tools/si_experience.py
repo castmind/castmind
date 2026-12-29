@@ -1,4 +1,4 @@
-"""Temporally safe case evidence and calibrated reusable SI experience."""
+"""Historical case retrieval and reusable forecasting experience."""
 from __future__ import annotations
 
 import copy
@@ -88,7 +88,6 @@ def _stats(values):
 
 
 def _fingerprint(task, workbench, query):
-    # Only observed history, context descriptors and the anchor enter retrieval.
     contexts = _get(task, 'contexts', [])
     text = [( _get(c, 'name', ''), _get(c, 'kind', ''),
               _get(c, 'brief', ''), _get(c, 'summary', '')) for c in contexts]
@@ -151,7 +150,7 @@ def _task_cutoff_epoch(task):
 
 class TemporalCaseStore:
     def __init__(self, anchor_model='chronos3_base', *, feature_weights=None,
-                 cast_by_case_store=None, si_version='exp_v0', living_wiki=None,
+                 cast_by_case_store=None, si_version='default', living_wiki=None,
                  living_wikis=None, embeddings=None, retrieval_mode='cast_by_case',
                  amem_memory: TriViewCaseMemory | None = None, text_embed_fn=None):
         self.anchor_model = anchor_model
@@ -492,7 +491,7 @@ class ExperienceCard:
 
 
 class SIExperienceStore:
-    def __init__(self, anchor_model='chronos3_base', si_version='exp_v0', scope_weights: dict | None = None,
+    def __init__(self, anchor_model='chronos3_base', si_version='default', scope_weights: dict | None = None,
                  living_wikis=None):
         self.anchor_model = anchor_model
         self.si_version = si_version

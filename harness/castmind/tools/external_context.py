@@ -38,7 +38,6 @@ def make_fetch_external_context_tool(registry=None):
         items = []
         out = dict(result, items=items)
         for item in result['items'][:48]:
-            # Keep complete JSON records; omit oversized records rather than corrupting them.
             items.append(item)
             if len(canonical(out)) > PAGE_CHAR_LIMIT:
                 items.pop()

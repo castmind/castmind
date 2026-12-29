@@ -1,4 +1,4 @@
-"""Read-only recovery hints for three known argument mistakes; never repair or execute calls."""
+"""Argument hints for malformed tool calls."""
 import copy
 
 from castmind.schema_codec import from_native, from_xml
@@ -12,8 +12,6 @@ def argument_error_hint(error, message, specs, *, wire_mode, max_calls, valid_co
     ):
         return None
 
-    # Decode only for diagnosis AFTER the original strict parser/dispatcher rejected
-    # the turn. These temporary schemas are never sent to the model or executed.
     diagnostic_specs = copy.deepcopy(specs)
     for spec in diagnostic_specs:
         fn = spec['function']

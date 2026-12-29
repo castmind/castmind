@@ -1,9 +1,13 @@
-"""Provider-native JSON <-> Qwen3.5 native function/parameter XML. Never wrap a JSON call in a tag."""
+"""Qwen3.5 prompt encoding and tool call conversion."""
 import copy
 import json
 from pathlib import Path
 from castmind.schema_codec import from_native,from_xml
 from castmind.contract import EXCLUSIVE_TOOLS
+
+
+class ReplyFormatError(ValueError):
+    """A model reply could not be converted to tool calls."""
 
 def normalized(messages,tools):
     result=copy.deepcopy(messages)
@@ -23,8 +27,6 @@ def compiler(model):
     return env.from_string((Path(model)/'chat_template.jinja').read_text(encoding='utf8'))
 
 def encode_qwen(tok,text):
-    # Keep the real generation prefix intact even when BPE would merge its last newline
-    # with the empty-thought newline. Use this identical convention at inference.
     pieces=text.split('<|im_start|>assistant\n<think>\n')
     prefix='<|im_start|>assistant\n<think>\n'
     out=[];bounds={}
@@ -40,10 +42,13 @@ def encode_qwen(tok,text):
     return out,bounds
 
 def reply_native(text,tools,uid):
-    # Model input already ends with <think>\n; never execute tags in the thinking span.
-    if '</think>' not in text:raise ValueError('unclosed_thinking')
+    if not isinstance(text, str) or '</think>' not in text:
+        raise ReplyFormatError('unclosed_thinking')
     reason,body=text.split('</think>',1)
-    explanation,calls=from_xml(body.strip(),tools,max_calls=5,exclusive=EXCLUSIVE_TOOLS)
+    try:
+        explanation,calls=from_xml(body.strip(),tools,max_calls=5,exclusive=EXCLUSIVE_TOOLS)
+    except ValueError as exc:
+        raise ReplyFormatError('invalid_tool_call') from exc
     return dict(role='assistant',content=explanation.strip() or None,reasoning_content=reason.removeprefix('<think>').strip(),
                 tool_calls=[dict(type='function',id=f'qwen-{uid}-{i}',function=dict(name=c['name'],arguments=json.dumps(c['arguments'],ensure_ascii=False,allow_nan=False))) for i,c in enumerate(calls)])
 

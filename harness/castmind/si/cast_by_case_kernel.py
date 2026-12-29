@@ -414,7 +414,7 @@ class SixAngleCaseEngine:
             result.append(row)
         return result
 
-    def synthesize_findings(self, task, workbench, *, query=None, max_findings=3, si_version='exp_v0') -> dict:
+    def synthesize_findings(self, task, workbench, *, query=None, max_findings=3, si_version='default') -> dict:
         features = extract_task_features(task, workbench)
         if self.living_wiki is None:
             wiki = self.living_wikis.get(features['domain']) or self.living_wikis.get('general')

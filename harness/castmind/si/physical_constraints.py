@@ -1,4 +1,4 @@
-"""Reviewed physical rules, separate from the frozen forecasting protocol."""
+"""Physical constraints for candidate forecasts."""
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 import math
@@ -134,7 +134,6 @@ class PhysicalConstraintRegistry:
             raise ValueError('unknown_constraint')
         spec = self.specs[constraint_id]
         if spec.severity == 'hard':
-            # Hard FAIL rules can NEVER be self-approved by an LLM; human approval is mandatory.
             if approval_mode != 'human':
                 raise ValueError('hard_constraint_requires_human_approval')
             if spec.historical_violations:

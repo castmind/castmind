@@ -1,4 +1,4 @@
-"""Validated reference-only forecasts registered in a sample's workbench."""
+"""Statistical forecasters and reference forecast tools."""
 import copy
 from statistics import fmean
 
@@ -96,7 +96,6 @@ def make_run_reference_forecaster_tool(task, workbench, *, predictor_fn=None,
                                        anchor_runner=None, max_calls=2):
     require(type(max_calls) is int and max_calls >= 0, 'invalid_reference_forecaster_max_calls')
     schema = frozen_tool_schemas(['run_reference_forecaster'])[0]['function']['parameters']
-    # Keep the sample budget on its workbench so recreating a tool cannot reset it.
     if not hasattr(workbench, '_reference_forecaster_calls'):
         workbench._reference_forecaster_calls = 0
 

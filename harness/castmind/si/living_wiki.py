@@ -183,7 +183,7 @@ class LivingWikiStore:
         self.domain = domain
         self.anchor_model = anchor_model
         self.version_num = 0
-        self.version_id = f'{domain}_lw_v0'
+        self.version_id = f'{domain}_wiki_0'
         self.domain_wiki = domain_wiki or DomainWiki(domain=domain, anchor_model=anchor_model)
         self.physical_constraints = PhysicalConstraintRegistry()
         self.skills: dict[str, PlaybookSkill] = {}
@@ -246,7 +246,6 @@ class LivingWikiStore:
                        audit_meta: dict | None = None) -> bool:
         if proposal.parent_wiki_version != self.version_id:
             raise ValueError('stale_wiki_proposal')
-        # Stage changes so malformed proposals never leave a partial revision.
         updated = copy.deepcopy(self)
         patch = proposal.domain_wiki_patch or {}
         for key, attr in (('add_strengths', 'anchor_strengths'),
@@ -287,7 +286,7 @@ class LivingWikiStore:
         if updated == self:
             return False
         updated.version_num += 1
-        updated.version_id = f'{self.domain}_lw_v{updated.version_num}'
+        updated.version_id = f'{self.domain}_wiki_{updated.version_num}'
         updated.release_log.append({
             'proposal_id': proposal.proposal_id,
             'parent_wiki_version': self.version_id,
@@ -339,7 +338,7 @@ class LivingWikiStore:
         page.setdefault('anchor_model', anchor)
         store = cls(domain, anchor_model=anchor, domain_wiki=DomainWiki.from_dict(page))
         store.version_num = raw.get('version_num', 0)
-        store.version_id = raw.get('version_id', f'{domain}_lw_v{store.version_num}')
+        store.version_id = raw.get('version_id', f'{domain}_wiki_{store.version_num}')
         for attr, record_type, id_field in (
             ('skills', PlaybookSkill, 'skill_id'), ('case_ledger', CaseQualityEntry, 'case_id')
         ):
@@ -362,7 +361,7 @@ class LivingWikiStore:
 
     @classmethod
     def from_cast_by_case_snapshot(cls, path, *, anchor_model='chronos3_base'):
-        """Load legacy store snapshots (or a standalone legacy domain page)."""
+        """Load a store snapshot or a domain page."""
         raw = json.loads(Path(path).read_text(encoding='utf-8'))
         if 'domain_wiki' not in raw:
             raw = {**raw, 'domain_wiki': dict(raw)}

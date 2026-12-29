@@ -58,7 +58,6 @@ def _fit(points):
 
 
 def _spectrum(series):
-    # shortcut: a trailing 512-point window bounds DFT cost; use a longer window for longer cycles.
     series = series[-512:]
     n = len(series)
     if n < 4:

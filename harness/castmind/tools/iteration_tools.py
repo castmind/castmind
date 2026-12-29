@@ -47,8 +47,8 @@ def make_simulate_forecast_tool(workbench, *, step_counter=None, verify_fn=None)
 def _case_intervals(evidence, horizon):
     """Accept retrieved quant_hint envelopes or direct q10/q90 residual intervals.
 
-    Scalars apply to all steps; arrays must cover the entire forecast horizon.
-    Multiple cases form an empirical envelope, never an inferred target interval.
+    Scalars apply to all steps. Arrays span the forecast horizon.
+    Intervals from multiple cases form an empirical envelope.
     """
     intervals = []
 
@@ -78,7 +78,7 @@ def _case_intervals(evidence, horizon):
 
 
 def make_verify_forecast_tool(task, workbench, *, case_evidence_fn=None, physical_constraints=None, constraint_registry=None):
-    """case_evidence_fn() supplies retrieved residual evidence, never future labels."""
+    """Use residual evidence from retrieved cases for verification."""
     schema = _schema('verify_forecast')
     def verify_forecast(args):
         validate(args, schema)
@@ -112,7 +112,6 @@ def make_verify_forecast_tool(task, workbench, *, case_evidence_fn=None, physica
             (fraction > .5 and band_excursion > 5.0 and relative_c0_shift > 3.0)
             or (relative_c0_shift > 10.0 and mean_abs_diff > .5 * scale)
         )
-        # A statistical interval alone cannot veto a candidate. Extreme shifts are
         # blocked independently of residual hints; hard physical checks run below.
         strong = fraction > .6 and excursion > 1.5 and not extreme_relative_shift
         status = ('FAIL' if extreme_relative_shift else

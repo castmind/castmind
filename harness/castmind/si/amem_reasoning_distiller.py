@@ -49,8 +49,7 @@ def distill_amem_reasoning_experience(
         min_unmodeled_fraction: float = 0.25) -> dict:
     """Publish dataset-scoped evidence from independent, non-retired mature events.
 
-    Without a batch epoch, all attached notes are assumed already mature. Generic
-    context labels alone never become context-effect triggers.
+    Without a batch epoch, all attached notes are treated as mature.
     """
     if (not isinstance(min_cluster_events, int) or isinstance(min_cluster_events, bool)
             or min_cluster_events < 1 or not _finite(min_consistency_rate)

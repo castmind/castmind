@@ -4,95 +4,77 @@
 
 CastMind Harness is the inference orchestration layer for CastMind-M1 (星思), a context-aware time-series forecasting model. It connects a forecasting task, an initial forecast, contextual evidence, and a model-serving endpoint in a bounded tool-use workflow.
 
-[Project homepage](https://castmind.github.io/?lang=en) · [CastMind-M1 on Hugging Face](https://huggingface.co/USTC-AGI/CastMind-M1) · [GitHub repository](https://github.com/castmind/castmind)
+[Project homepage](https://castmind.github.io/castmind/) · [CastMind-M1 on Hugging Face](https://huggingface.co/USTC-AGI/CastMind-M1) · [GitHub repository](https://github.com/castmind/castmind)
 
-## Overview
+## Installation
 
-The harness validates the task, obtains an initial forecast and uncertainty quantiles, presents the model with task-relevant evidence and tools, and manages candidate forecast revisions. Candidate revisions pass through verification before they can be selected. The result includes the selected forecast and its provenance.
+Use Python 3.11 or later. From the repository root, run `python -m pip install ./harness` or add `harness/` to `PYTHONPATH`. The orchestration layer uses the standard library. Local Chronos inference requires NumPy, PyTorch, a `chronos` installation providing the matching pipeline, and local model weights. Install the Qwen template dependencies with `python -m pip install "./harness[qwen]"`.
 
-The model-serving endpoint and external prediction, context, knowledge, or experience services are supplied by the application using the harness. Model weights and training data are hosted separately.
+## Fixed prior
 
-## Main components
-
-| Component | Role |
-| --- | --- |
-| `castmind.task_schema` | Normalize forecasting tasks and validate their time axes, histories, targets, and context records. |
-| `castmind.workflow` | Coordinate model interaction, tool calls, candidate state, and final forecast selection. |
-| `castmind.prior_anchor` | Accept an injected forecast or run a locally available supported anchor model. |
-| `castmind.workbench` | Track forecast candidates, supported edits, and their lineage. |
-| `castmind.tools` | Provide bounded history and context access, analysis, forecast simulation, verification, and selection. |
-| `castmind.qwen` | Adapt Qwen3.5 prompts and native tool-call responses for inference. |
-| `castmind.si` | Provide optional experience retrieval and physical-constraint support. |
-
-## Requirements
-
-Python 3.11 or newer is required. Core orchestration uses the Python standard library. Optional integrations may require their serving or model-specific dependencies. The Qwen tokenizer adapter uses `jinja2` and `tokenizers`.
-
-From the repository root, run your application with `harness/` as the working directory, or add `harness/` to `PYTHONPATH`, so Python can import the `castmind` package. Connect a chat-completion-compatible serving adapter and provide any optional resources required by your deployment.
-
-## Inference integration
-
-`run_v7_case` accepts a normalized forecasting task, a chat callback, and optional harness resources. The callback receives `messages`, `tools`, `max_tokens`, and `thinking`, and returns a response with `choices[0].message`.
-
-The example below uses an application-provided anchor forecast. Set the anchor model to `provided` so its provenance matches the supplied values.
+Chronos-3 Base produces the initial forecast C0 by default. With `enable_model_selection=False`, the model sees no alternative forecasters or selection tool. Registering extra forecasters does not add a model request.
 
 ```python
-import asyncio
+from castmind import HarnessConfig, HarnessResources, PriorAnchorRunner, run_case
 
-from castmind import AnchorConfig, AnchorResult, PriorAnchorRunner
-from castmind import V7HarnessConfig, V7Resources, run_v7_case
+resources = HarnessResources(anchor_runner=PriorAnchorRunner())
 
-task = {
-    "axis": {
-        "kind": "index",
-        "history": list(range(8)),
-        "forecast": list(range(8, 12)),
-    },
-    "history": {"values": [10.0, 11.0, 10.5, 12.0, 12.5, 12.0, 13.0, 13.5]},
-    "forecast": {"name": "load", "unit": "MW"},
-    "contexts": [],
-}
-
-anchor = AnchorResult(
-    values=[13.8, 14.0, 14.2, 14.4],
-    quantiles={
-        "q10": [12.0, 12.1, 12.2, 12.3],
-        "q25": [12.9, 13.0, 13.1, 13.2],
-        "q50": [13.8, 14.0, 14.2, 14.4],
-        "q75": [14.7, 15.0, 15.3, 15.6],
-        "q90": [15.6, 16.0, 16.4, 16.8],
-    },
-    anchor_model="provided",
-)
-
-resources = V7Resources(
-    anchor_runner=PriorAnchorRunner(
-        AnchorConfig(anchor_model="provided"),
-        predictor_fn=lambda task, config: anchor,
+async def forecast(task, chat_fn):
+    result = await run_case(
+        task, chat_fn, resources=resources,
+        config=HarnessConfig(enable_model_selection=False),
     )
-)
-
-async def chat_fn(request):
-    # Call the CastMind-M1 serving endpoint with request fields and return
-    # its chat-completion-compatible response.
-    raise NotImplementedError("Connect a model-serving endpoint")
-
-async def main():
-    result = await run_v7_case(
-        task,
-        chat_fn,
-        config=V7HarnessConfig(tool_profile="lean", edit_style="balanced"),
-        resources=resources,
-    )
-    print(result["forecast_values"])
-
-asyncio.run(main())
+    return result["forecast_values"]
 ```
 
-The default `PriorAnchorRunner` configuration uses Chronos-3 Base and expects its checkpoint to be available locally. An application can provide a different predictor through `predictor_fn`. The harness does not fetch or include predictor weights.
+Supply `axis.history`, `axis.forecast`, `history.values` and `contexts` in `task`. Include the target `name` and `unit` in `history`. The forecast axis contains timestamps only. Future covariates should be available at the forecast origin.
 
-## Candidate selection
+The synchronous or asynchronous `chat_fn(request)` callback receives `messages`, `tools`, `max_tokens` and `thinking` and returns a dictionary containing `choices[0].message`. Native tool calls are the default. Synchronous applications can use `run_case_sync`.
 
-The initial forecast is candidate `C0`. The model may request supported forecast simulations, which carry operation lineage and verification results. Candidates marked `FAIL` cannot be committed. The harness returns the selected eligible forecast without blending it after selection.
+## Optional model selection
 
-`V7HarnessConfig` sets interaction limits, tool profile, wire format, thinking mode, and forecast-edit policy. `V7Resources` supplies the anchor predictor and optional integrations.
+When enabled, a separate `select_forecaster` request precedes C0. The model receives a summary of the history, frequency, horizon, covariate counts and model descriptions. Only the selected forecaster runs. The selection request contributes to total usage and leaves the forecast turn budget intact.
+
+The initial choices are the default prior, `seasonal_naive` and damped exponential smoothing (`ets`). The example adds a local Chronos-2 model. Reuse runner instances to retain loaded weights.
+
+```python
+from castmind import AnchorConfig
+
+models = HarnessResources(
+    anchor_runner=resources.anchor_runner,
+    forecasters=(
+        PriorAnchorRunner(AnchorConfig(anchor_model="chronos2")),
+    ),
+)
+
+async def forecast_with_selection(task, chat_fn):
+    return await run_case(
+        task, chat_fn, resources=models,
+        config=HarnessConfig(enable_model_selection=True),
+    )
+```
+
+An invalid or truncated selection uses the default prior. Serving and checkpoint errors propagate to the caller. `result["model_selection"]` records the options, status and selected model. `selection_usage` records selection usage and `usage` includes all requests. The two selection fields are omitted when selection is off.
+
+## Custom forecasters
+
+Wrap a model such as TimesFM, Moirai or Sundial in a synchronous `predict(task, config)` callback. Give it a unique name and describe the patterns it supports. Return a list of values, a dictionary or an `AnchorResult` in forecast order. `castmind.task_schema.project_for_prior(task)` provides aligned history and numeric covariates.
+
+```python
+def with_forecaster(name, description, predict):
+    runner = PriorAnchorRunner(
+        AnchorConfig(anchor_model=name),
+        predictor_fn=predict,
+        description=description,
+    )
+    return HarnessResources(
+        anchor_runner=resources.anchor_runner,
+        forecasters=(runner,),
+    )
+```
+
+Supply `q10`, `q25`, `q50`, `q75` and `q90` for native quantiles, with point forecasts equal to `q50`. For point forecasts alone the runner estimates intervals from historical differences and marks them in `anchor_provenance`. Declare the consumed and remaining context IDs as `ingested_ids` and `unmodeled_ids` in `context_coverage`. Custom predictors default to no consumed context and manage their own caches.
+
+## Results
+
+`forecast_values` contains the final series. `anchor_model` identifies the source of C0 and `selected_candidate_id` identifies the selected candidate. `commit_origin` distinguishes explicit selection (`explicit`), a verified candidate selected automatically (`fallback_verified`) and the initial forecast (`fallback_c0`). Candidates marked `FAIL` cannot be committed.

@@ -85,7 +85,6 @@ def _shape(values, count):
 
 
 def _clean_context(value):
-    # Defense against outcome fields accidentally nested in otherwise visible context.
     if isinstance(value, dict):
         return {k: _clean_context(v) for k, v in value.items()
                 if k not in ('actual_values', 'residuals')}
@@ -135,7 +134,7 @@ def _context_previews(task):
 
 
 def build_observable_key(task_or_case, workbench=None) -> dict:
-    """Explicit allowlist: never accesses target actuals or residuals."""
+    """Collect features available at forecast time."""
     obj = task_or_case
     history = _get(obj, 'history_values', None)
     if history is None:
@@ -341,7 +340,6 @@ class TriViewCaseMemory:
                 continue
             shared = set.intersection(*(set(n.base_keywords) for n in nodes))
             if llm_tagger_fn:
-                # The tagger sees observable evidence only; it cannot embed outcome labels.
                 proposed = llm_tagger_fn([dict(fact_text=n.observable_fact_text, keywords=n.base_keywords,
                                                tags=n.base_tags) for n in nodes])
                 if isinstance(proposed, dict):
@@ -370,7 +368,7 @@ class TriViewCaseMemory:
 
     def retrieve_and_synthesize(self, task, workbench, cases_by_id: dict[str, CaseRecord], *,
                                cutoff_epoch: float, query: str | None = None, max_findings=3,
-                               quality_ledger: QualityLedger | None = None, si_version='exp_v0', text_embed_fn=None) -> dict:
+                               quality_ledger: QualityLedger | None = None, si_version='default', text_embed_fn=None) -> dict:
         if not _finite(cutoff_epoch):
             raise ValueError('cutoff must be finite')
         # An explicit task origin also bounds the caller's cutoff.

@@ -14,7 +14,6 @@ def make_read_history_tool(task):
     def read_history(args):
         validate(args, schema)
         page = history_tools.read_history(task, args, max_points=MAX_READ_POINTS)
-        # The shared reader formats labels; v7 retains the delivered timestamps exactly.
         for point in page['points']:
             point['timestamp'] = task['axis']['history'][point['index']]
         while len(canonical(page)) > PAGE_CHAR_LIMIT and len(page['points']) > 1:
@@ -74,7 +73,6 @@ def make_read_context_tool(task, workbench, *, report_cards=True):
                 for cid in ids:
                     item = task['contexts'][cid]
                     if cid in reports:
-                        # An axis offset must never cut characters from a dated report.
                         offset = args.get('start', 0) if 'window' not in args else 0
                         sections.append(report_card(item, cid, offset,
                                                     snippet * count, aligned=False))

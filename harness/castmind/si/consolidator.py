@@ -57,10 +57,12 @@ class ConsolidationReport:
 
 
 def bump_version(version_str):
-    match = re.fullmatch(r'exp_v(\d+)', version_str)
+    if version_str == 'default':
+        return 'snapshot_1'
+    match = re.fullmatch(r'(.+?)(\d+)', version_str)
     if match is None:
-        raise ValueError('SI version must have the form exp_vN')
-    return f'exp_v{int(match[1]) + 1}'
+        raise ValueError('Expected a snapshot name with a numeric suffix')
+    return f'{match[1]}{int(match[2]) + 1}'
 
 
 def _values(values):
@@ -247,7 +249,6 @@ class SIConsolidator:
                     raise ValueError('zero-leakage violation: noncausal retrieval')
                 if (hint.get('independent_events', 0) >= self.config.min_independent_events
                         and hint.get('sign_agreement', 0) >= max(self.config.min_consistency_rate, 0.75)):
-                    # Conservative 0.5x shrinkage prevents overshooting unaligned event peaks during blind replay.
                     correction = [0.5 * d for d in hint.get('median', correction)]
             if len(correction) != len(case.anchor_values):
                 raise ValueError('residual hint horizon differs from holdout')
@@ -280,8 +281,6 @@ class SIConsolidator:
                        if staged_ledger.is_retired(c.case_id, self.config.anchor_model))
         assignments = {}
         for case in self._active(staged_case_store, staged_ledger):
-            # Cluster strictly by origin-visible features (never by target residual sign)
-            # so sign_agreement reflects true causal predictability rather than post-hoc bucketing.
             tag = sorted(case.context_tags)[0] if case.context_tags else 'general'
             assignments[case.case_id] = json.dumps([case.domain, tag])
         staged_case_store.update_storage_config(cluster_assignments=assignments, retired_ids=retired)
@@ -392,7 +391,6 @@ class SIConsolidator:
                     tags.setdefault(tag, []).append(case)
             for tag, rows in sorted(tags.items()):
                 events = self._support(rows)
-                # Normalize before voting so large-scale episodes cannot dominate an event.
                 biases = [median(fmean(c.residuals) / max(fmean(abs(x) for x in c.anchor_values), 1e-9)
                                  for c in episodes) for episodes in events.values()]
                 errors = [median(_mae(c.actual_values, c.anchor_values) /
@@ -435,8 +433,6 @@ class SIConsolidator:
             edited_gains = [median(values) for values in edited.values()]
             skill = None
             predicates = {'has_unmodeled_context': False}
-            # This prescribed regime may cover the entire batch; independent-event
-            # support and the early-versus-edited comparison still gate publication.
             covered, _, _ = check_scoped_skill_coverage(
                 predicates, list(features.values()), min_matched_events=self.config.min_independent_events,
                 max_coverage_ratio=1.0)
@@ -474,7 +470,6 @@ class SIConsolidator:
             result, gain = self._trajectory(item)
             event = (item.get('event_group_id') or result.get('event_group_id')
                      or result.get('task_id') or result.get('sample_id'))
-            # Identical trajectories without explicit identities cannot inflate support.
             event = event or _identifier('trajectory_', item)
             source = result.get('run_id') or result.get('task_id') or result.get('sample_id') or _identifier('run_', item)
             row = (event, gain, source, item.get('domain', result.get('domain', 'general')),
@@ -556,7 +551,6 @@ class SIConsolidator:
         return evaluation
 
     def consolidate_from_cases(self, labeled_train_cases, *, holdout_cases=None):
-        # This track deliberately bypasses the optional LLM distiller.
         worker = SIConsolidator(self.case_store, self.experience_store, self.quality_ledger,
                                 config=self.config)
         worker.proposal_queue = deepcopy(self.proposal_queue)
@@ -636,7 +630,6 @@ class SIConsolidator:
         worker.proposal_queue = deepcopy(self.proposal_queue)
         count = worker.ingest_labeled_cases(labeled_train_cases)
         worker.update_ledger_from_trajectories(trajectories)
-        # Check overlap before feature tuning can observe holdout labels.
         try:
             self._check_holdout(staged_cases, holdouts)
             clusters, retired, weights = worker.optimize_case_storage(staged_cases, staged_ledger, holdouts)

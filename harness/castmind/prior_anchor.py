@@ -6,7 +6,7 @@ from statistics import NormalDist, pstdev
 
 from castmind.task_schema import normalize_task, project_for_prior
 from castmind.history_tools import observed_history
-from castmind.schema_codec import canonical, digest, finite, loads, require
+from castmind.schema_codec import IDENT, canonical, digest, finite, loads, require
 
 QUANTILES = (0.1, 0.25, 0.5, 0.75, 0.9)
 QUANTILE_KEYS = ('q10', 'q25', 'q50', 'q75', 'q90')
@@ -15,15 +15,21 @@ QUANTILE_KEYS = ('q10', 'q25', 'q50', 'q75', 'q90')
 @dataclass(frozen=True)
 class AnchorConfig:
     anchor_model: str = 'chronos3_base'
-    repo_id: str = 'amazon/chronos-3-base'
+    repo_id: str | None = None
     quantiles: tuple = QUANTILES
     cache_path: str | None = None
 
     def __post_init__(self):
         require(tuple(self.quantiles) == QUANTILES, 'anchor_requires_five_canonical_quantiles')
         object.__setattr__(self, 'quantiles', tuple(self.quantiles))
-        require(self.anchor_model in ('chronos3_small', 'chronos3_base', 'chronos3_large',
-                                      'chronos2', 't0', 'granite', 'timestral', 'provided'), 'unknown_anchor_model')
+        require(isinstance(self.anchor_model, str) and len(self.anchor_model) <= 64
+                and IDENT.fullmatch(self.anchor_model), 'invalid_anchor_name')
+        if self.repo_id is None:
+            checkpoints = {'chronos2': 'amazon/chronos-2',
+                           'chronos3_small': 'amazon/chronos-3-small',
+                           'chronos3_base': 'amazon/chronos-3-base',
+                           'chronos3_large': 'amazon/chronos-3-large'}
+            object.__setattr__(self, 'repo_id', checkpoints.get(self.anchor_model))
 
 
 @dataclass
@@ -50,29 +56,42 @@ def validate_quantiles(quantiles, horizon):
 
 
 class PriorAnchorRunner:
-    def __init__(self, anchor_config=None, predictor_fn=None):
+    """Run a local Chronos checkpoint or a supplied forecasting function."""
+
+    def __init__(self, anchor_config=None, predictor_fn=None, *, description=''):
         self._config = copy.deepcopy(anchor_config or AnchorConfig())
         self._predictor_fn = predictor_fn
+        require(isinstance(description, str) and len(description) <= 320, 'invalid_forecaster_description')
+        self.description = description
         self._pipeline = None
 
     @property
     def config(self):
         return self._config
 
-    def _coverage(self, task):
-        ingested = project_for_prior(
-            task, include_covariates=self.config.anchor_model != 'granite')['ingested_ids']
+    def _coverage(self, task, declared=None):
+        ids = set(range(len(task['contexts'])))
+        if declared is not None:
+            require(isinstance(declared, dict), 'invalid_context_coverage')
+        if declared and (declared.get('ingested_ids') or declared.get('unmodeled_ids')):
+            ingested = declared.get('ingested_ids', [])
+            require(isinstance(ingested, list) and all(type(i) is int and i in ids for i in ingested)
+                    and len(set(ingested)) == len(ingested), 'invalid_ingested_ids')
+            remaining = ids.difference(ingested)
+            if 'unmodeled_ids' in declared:
+                other = declared['unmodeled_ids']
+                require(isinstance(other, list) and all(type(i) is int for i in other)
+                        and len(other) == len(remaining) and set(other) == remaining, 'invalid_unmodeled_ids')
+        elif self._predictor_fn is None:
+            ingested = project_for_prior(task)['ingested_ids']
+        else:
+            ingested = []
         return dict(ingested_ids=ingested,
                     unmodeled_ids=[i for i in range(len(task.get('contexts', []))) if i not in ingested])
 
     def _cache_key(self, task):
-        return digest(dict(cache_schema='v2_content',
-                           projected=project_for_prior(task, include_covariates=self.config.anchor_model != 'granite'),
-                           anchor_model=self.config.anchor_model, repo_id=self.config.repo_id,
-                           quantiles=self.config.quantiles))
-
-    def legacy_cache_key(self, task):
-        return digest(dict(sample=task.get('sample_id') if task.get('sample_id') is not None else digest(task),
+        return digest(dict(cache_schema='castmind.anchor',
+                           projected=project_for_prior(task),
                            anchor_model=self.config.anchor_model, repo_id=self.config.repo_id,
                            quantiles=self.config.quantiles))
 
@@ -88,12 +107,15 @@ class PriorAnchorRunner:
                         result = row['result']
         return result
 
-    def _chronos3(self, task):
+    def _chronos(self, task):
         import numpy as np
         import torch
         if self._pipeline is None:
-            from chronos import Chronos3Pipeline
-            self._pipeline = Chronos3Pipeline.from_pretrained(
+            if self.config.anchor_model == 'chronos2':
+                from chronos import Chronos2Pipeline as Pipeline
+            else:
+                from chronos import Chronos3Pipeline as Pipeline
+            self._pipeline = Pipeline.from_pretrained(
                 self.config.repo_id, device_map='cpu', dtype=torch.float32, local_files_only=True)
         row = project_for_prior(task)
         def numeric_array(values):
@@ -120,40 +142,41 @@ class PriorAnchorRunner:
         history = observed_history(task)
         changes = [b - a for a, b in zip(history, history[1:]) if a is not None and b is not None]
         scale = pstdev(changes) if len(changes) > 1 else 0.0
-        # shortcut: constant history yields a zero-width synthetic band; use native quantiles for calibrated uncertainty.
         return {key: [v + NormalDist().inv_cdf(q) * scale * (i + 1) ** .5
                       for i, v in enumerate(values)]
                 for key, q in zip(QUANTILE_KEYS, QUANTILES, strict=True)}
 
     def run(self, task):
         task = normalize_task(task)
-        key = self._cache_key(task)
-        cached = self._cached(key)
+        use_cache = self._predictor_fn is None and bool(self.config.cache_path)
+        key = self._cache_key(task) if use_cache else None
+        cached = self._cached(key) if use_cache else None
         horizon = len(task['axis']['forecast'])
-        coverage = self._coverage(task)
         if cached is not None:
             raw = copy.deepcopy(cached)
         elif self._predictor_fn is not None:
             raw = self._predictor_fn(copy.deepcopy(task), self.config)
-        elif self.config.anchor_model.startswith('chronos3_'):
-            raw = self._chronos3(task)
+        elif self.config.anchor_model in ('chronos2', 'chronos3_small', 'chronos3_base', 'chronos3_large'):
+            raw = self._chronos(task)
         else:
-            raise ValueError("Supply predictor_fn for non-Chronos-3 anchors.")
+            raise ValueError("Supply predictor_fn for this anchor.")
         if isinstance(raw, AnchorResult):
             raw = asdict(raw)
         elif isinstance(raw, (list, tuple)):
             raw = dict(values=list(raw))
         require(isinstance(raw, dict), 'invalid_anchor_prediction')
+        coverage = self._coverage(task, raw.get('context_coverage'))
         values = validate_forecast(raw['values'], horizon)
         quantiles = raw.get('quantiles')
         synthetic = quantiles is None
         quantiles = validate_quantiles(self._synthetic_quantiles(task, values) if synthetic else quantiles, horizon)
         require(values == quantiles['q50'], 'anchor_values_must_equal_q50')
         provenance = copy.deepcopy(raw.get('provenance', {}))
+        synthetic = synthetic or bool(provenance.get('synthetic_quantiles'))
         provenance.update(anchor_model=self.config.anchor_model, synthetic_quantiles=synthetic,
                           cache_hit=cached is not None)
         result = AnchorResult(values, quantiles, coverage, provenance, self.config.anchor_model)
-        if cached is None and self.config.cache_path:
+        if cached is None and use_cache:
             path = Path(self.config.cache_path)
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open('a', encoding='utf-8') as stream:

@@ -7,7 +7,9 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 from castmind.history_tools import history_overview, y0_overview
-from castmind.schema_codec import from_native, from_xml, require, validate
+from castmind.schema_codec import digest, from_native, from_xml, require, validate
+from .model_selection import select_forecaster
+from .qwen import ReplyFormatError
 from .contract import (CONTRACT_VERSION, EXCLUSIVE_TOOLS, FROZEN_TOOL_NAMES, build_turn0_context_brief,
                        contract_digest, frozen_tool_schemas, PROTOCOL_VERSION, LEAN_TOOL_NAMES, protocol_digest,
                        MAX_READ_POINTS, MAX_CONTEXT_IDS)
@@ -30,7 +32,7 @@ from .tools.iteration_tools import (make_simulate_forecast_tool, make_verify_for
 
 
 @dataclass
-class V7HarnessConfig:
+class HarnessConfig:
     anchor_config: AnchorConfig = field(default_factory=AnchorConfig)
     max_turns: int = 8
     max_calls_per_turn: int = 5
@@ -44,8 +46,10 @@ class V7HarnessConfig:
     tool_profile: str = 'lean'
     allow_optional_plugins: bool = False
     edit_style: str = "balanced"
+    enable_model_selection: bool = False
 
     def __post_init__(self):
+        require(type(self.enable_model_selection) is bool, 'invalid_model_selection_flag')
         require(self.edit_style in ('conservative', 'balanced', 'aggressive'), 'invalid_edit_style')
         require(self.tool_profile in ('full', 'lean'), 'invalid_tool_profile')
         require(self.wire_mode in ('native', 'xml'), 'invalid_wire_mode')
@@ -59,7 +63,7 @@ from .si.physical_constraints import PhysicalConstraintRegistry
 
 
 @dataclass
-class V7Resources:
+class HarnessResources:
     anchor_runner: PriorAnchorRunner | None = None
     reference_predictor_fn: Callable | None = None
     external_context_registry: ExternalContextRegistry | None = None
@@ -69,15 +73,17 @@ class V7Resources:
     quality_ledger: QualityLedger | None = None
     case_synthesizer_fn: Callable | None = None
     constraint_registry: PhysicalConstraintRegistry | None = None
+    forecasters: tuple[PriorAnchorRunner, ...] = ()
 
 
 def select_active_tool_names(resources, config) -> tuple[str, ...]:
     if config.tool_profile == 'full':
-        return FROZEN_TOOL_NAMES
+        return tuple(name for name in FROZEN_TOOL_NAMES
+                     if config.enable_model_selection or name != 'run_reference_forecaster')
     if not config.allow_optional_plugins:
         return LEAN_TOOL_NAMES
     names = list(LEAN_TOOL_NAMES)
-    if resources.reference_predictor_fn is not None:
+    if config.enable_model_selection and resources.reference_predictor_fn is not None:
         names.append('run_reference_forecaster')
     if len(getattr(resources.knowledge_store, '_docs', {})) > 0:
         names.append('query_knowledge')
@@ -86,7 +92,7 @@ def select_active_tool_names(resources, config) -> tuple[str, ...]:
     return tuple(names)
 
 
-def _base_system_prompt(tool_profile='full'):
+def _base_system_prompt(tool_profile='full', *, references=False):
     if tool_profile == 'lean':
         return (
             'Inspect anchor C0, c0_overview, forecast_timestamps, and Turn-0 context_brief first. '
@@ -106,6 +112,9 @@ def _base_system_prompt(tool_profile='full'):
             'whose count is 0 (si_case_count/si_reasoning_cards/si_agentic_cards). Emit valid tool '
             'calls directly without long preambles.'
         )
+    reference_policy = ('Reference forecasts (C_ref) are comparison/blend inputs only—never '
+                        'commit C_ref directly (commit C0 or simulated C1..Ck alone). '
+                        if references else '')
     return (
         'Inspect anchor C0 and the Turn-0 brief first. Be lean and avoid redundant tool calls: '
         'when all covariates are already ingested_by_y0=true and no unmodeled events or '
@@ -114,8 +123,7 @@ def _base_system_prompt(tool_profile='full'):
         'clear C0 drift exist, gather only targeted evidence, state a quantitative hypothesis, '
         'call simulate_forecast, then verify_forecast. On WARN compare C0 and eligible candidates, '
         'then retain the best supported one or revise it. FAIL blocks submission. '
-        'Reference forecasts (C_ref) are comparison/blend inputs only—never '
-        'commit C_ref directly (commit C0 or simulated C1..Ck alone). Check available_resources '
+        f'{reference_policy}Check available_resources '
         f'and skip any tool whose store is empty. Respect bounds (count<={MAX_READ_POINTS}, '
         f'read_context ids 1..{MAX_CONTEXT_IDS}, '
         'steps in 0..horizon-1) and emit valid tool calls directly without long preambles.'
@@ -125,8 +133,8 @@ def _base_system_prompt(tool_profile='full'):
 def build_system_prompt(resources=None, config=None, *, tool_profile='full'):
     # Both profiles share the same submission policy and report handling.
     if config is None:
-        config = V7HarnessConfig(tool_profile=resources if isinstance(resources, str) else tool_profile)
-    prompt = _base_system_prompt(config.tool_profile)
+        config = HarnessConfig(tool_profile=resources if isinstance(resources, str) else tool_profile)
+    prompt = _base_system_prompt(config.tool_profile, references=config.enable_model_selection)
     prompt += (
         '\nSTRONG_WARN is a WARN for a large, widespread quantile-band breach. '
         'Before choosing it, explain in decision_summary which available evidence supports the '
@@ -175,8 +183,10 @@ def build_turn0_message(task, anchor_result, resources, config):
     si_agentic_cards = sum(1 for c in exp_cards if c.status == 'active' and c.aspect == 'agentic')
     si_living_wiki_domains = sorted(getattr(resources.experience_store, 'living_wikis', {}).keys())
     payload = dict(
-        sample_id=task.get('sample_id'), dataset=task.get('dataset'), domain=task.get('domain'), target_name=task.get('target_name', target.get('name')),
-        unit=task.get('unit', target.get('unit')), horizon=len(times), axis_kind=axis['kind'],
+        sample_id=task.get('sample_id'), dataset=task.get('dataset'), domain=task.get('domain'),
+        target_name=task.get('target_name') or target.get('name') or task['forecast'].get('name', ''),
+        unit=task.get('unit') or target.get('unit') or task['forecast'].get('unit', ''),
+        horizon=len(times), axis_kind=axis['kind'],
         origin_time=task.get('origin_time', axis.get('origin_time', axis['history'][-1] if axis['history'] else None)),
         forecast_timestamps=dict(first=times[0], last=times[-1], count=len(times),
                                  **({'values': list(times)} if len(times) <= 128 else {})),
@@ -195,8 +205,8 @@ def build_turn0_message(task, anchor_result, resources, config):
             si_case_count=len(getattr(resources.case_store, '_cases', {})),
             si_version=getattr(resources.experience_store, 'si_version',
                                getattr(resources.case_store, 'si_version', None)),
-            reference_models=[] if config.tool_profile == 'lean' and not (
-                resources.reference_predictor_fn) else ['seasonal_naive', 'ets'] + (
+            reference_models=[] if 'run_reference_forecaster' not in select_active_tool_names(
+                resources, config) else ['seasonal_naive', 'ets'] + (
                 ['t0', 'granite', 'timestral', 'chronos2', 'chronos3_whatif']
                 if resources.reference_predictor_fn else []),
             external_context_sources=list(getattr(resources.external_context_registry, '_providers', {}))))
@@ -258,15 +268,18 @@ def _source_ids(value):
             yield from _source_ids(child)
 
 
-async def run_v7_case(task, chat_fn, *, config=None, resources=None):
+async def run_case(task, chat_fn, *, config=None, resources=None):
     task = normalize_task(task)
-    # Validate before the prior, Turn-0 brief, or any model request can see the text.
     for item in task['contexts']:
         if is_report(item):
             validate_report(task, item)
-    config = config or V7HarnessConfig()
-    resources = copy.copy(resources or V7Resources())
+    config = config or HarnessConfig()
+    resources = copy.copy(resources or HarnessResources())
     resources.anchor_runner = resources.anchor_runner or PriorAnchorRunner(config.anchor_config)
+    selection = None
+    if config.enable_model_selection and config.max_turns:
+        selection = await select_forecaster(task, chat_fn, config, resources)
+        resources.anchor_runner = selection.runner
     anchor = resources.anchor_runner.run(task)
     workbench = ForecastWorkbench(task, anchor)
     current_turn = [0]
@@ -276,7 +289,7 @@ async def run_v7_case(task, chat_fn, *, config=None, resources=None):
     accepted = [dict(role='system', content=build_system_prompt(resources, config)),
                 build_turn0_message(task, anchor, resources, config)]
     messages = copy.deepcopy(accepted)
-    audit, citations, usage = [], {}, {}
+    audit, citations, usage = [], {}, dict(selection.usage) if selection else {}
     wire_exchanges = []
     errors = turns = tool_count = 0
     committed = None
@@ -298,11 +311,15 @@ async def run_v7_case(task, chat_fn, *, config=None, resources=None):
                         final_turn_nudge=turn_nudge is not None, error=None)
         wire_exchanges.append(exchange)
         snap = (workbench.snapshot(), copy.deepcopy(citations), len(audit), tool_count)
-        reply = chat_fn(dict(messages=req_messages, tools=copy.deepcopy(specs),
-                             max_tokens=config.max_tokens,
-                             thinking={'type': 'enabled' if config.enable_thinking else 'disabled'}))
-        if inspect.isawaitable(reply):
-            reply = await reply
+        format_error = None
+        try:
+            reply = chat_fn(dict(messages=req_messages, tools=copy.deepcopy(specs),
+                                 max_tokens=config.max_tokens,
+                                 thinking={'type': 'enabled' if config.enable_thinking else 'disabled'}))
+            if inspect.isawaitable(reply):
+                reply = await reply
+        except ReplyFormatError as exc:
+            format_error, reply = str(exc), None
         reported_usage = reply.get('usage') if isinstance(reply, dict) else None
         for key, value in (reported_usage if isinstance(reported_usage, dict) else {}).items():
             if isinstance(value, (int, float)):
@@ -311,7 +328,11 @@ async def run_v7_case(task, chat_fn, *, config=None, resources=None):
         message = None
         try:
             try:
-                message = reply['choices'][0]['message']
+                if format_error is not None:
+                    raise ValueError(format_error)
+                choice = reply['choices'][0]
+                require(choice.get('finish_reason') != 'length', 'output_length_exceeded')
+                message = choice['message']
                 if config.wire_mode == 'native':
                     calls = from_native(message.get('tool_calls'), specs,
                                         max_calls=config.max_calls_per_turn, exclusive=EXCLUSIVE_TOOLS)
@@ -387,9 +408,13 @@ async def run_v7_case(task, chat_fn, *, config=None, resources=None):
         committed = workbench.commit(selected, 'Automatic selection after loop budget exhaustion.')
         audit.append(dict(turn=turns, event='fallback_commit', commit_origin=origin, result=copy.deepcopy(committed)))
     counts = json.loads(accepted[1]['content'])['available_resources']
-    return dict(protocol_version=PROTOCOL_VERSION,
-                protocol_digest=protocol_digest(config.tool_profile, active_names, accepted[0]['content'],
-                                                specs, inline_verify=config.tool_profile == 'lean'),
+    signature = protocol_digest(config.tool_profile, active_names, accepted[0]['content'],
+                                specs, inline_verify=config.tool_profile == 'lean')
+    if selection:
+        signature = digest([signature, selection.details['selection_digest']])
+    return dict(protocol_version=PROTOCOL_VERSION, protocol_digest=signature,
+                **({'model_selection': selection.details, 'selection_usage': selection.usage}
+                   if selection else {}),
                 tool_profile=config.tool_profile, edit_style=config.edit_style, tool_schemas=copy.deepcopy(specs),
                 anchor_provenance=copy.deepcopy(anchor.provenance), c0_quantiles=copy.deepcopy(anchor.quantiles),
                 si_regime='empty_si' if all(counts[k] == 0 for k in
@@ -405,5 +430,5 @@ async def run_v7_case(task, chat_fn, *, config=None, resources=None):
                 tool_calls_used=tool_count, usage=usage, active_tool_names=list(active_names))
 
 
-def run_v7_case_sync(task, chat_fn, *, config=None, resources=None):
-    return asyncio.run(run_v7_case(task, chat_fn, config=config, resources=resources))
+def run_case_sync(task, chat_fn, *, config=None, resources=None):
+    return asyncio.run(run_case(task, chat_fn, config=config, resources=resources))
