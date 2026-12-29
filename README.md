@@ -8,6 +8,7 @@
   <p>
     <a href="https://castmind.github.io/?lang=en">Website</a> ·
     <a href="https://huggingface.co/USTC-AGI/CastMind-M1">Hugging Face</a> ·
+    <a href="https://modelscope.cn/models/USTC-AGI/CastMind-M1/files">ModelScope</a> ·
     <a href="harness/README.md">Harness</a> ·
     <a href="README.zh-CN.md" lang="zh-CN">简体中文</a>
   </p>
@@ -61,7 +62,7 @@ By incorporating rainfall information, CastMind-M1 accurately captures both the 
 
 The [Python harness](harness/castmind/) runs the forecasting workflow and returns the selected values and the sequence of edits that produced them.
 
-1. **Connect the model.** Serve the [CastMind-M1 weights](https://huggingface.co/USTC-AGI/CastMind-M1) and connect your endpoint through the `chat_fn` callback in the [integration example](harness/README.md#inference-integration).
+1. **Connect the model.** Download the CastMind-M1 weights from [Hugging Face](https://huggingface.co/USTC-AGI/CastMind-M1) or [ModelScope](https://modelscope.cn/models/USTC-AGI/CastMind-M1/files). Serve the model and connect your endpoint through the `chat_fn` callback in the [integration example](harness/README.md#fixed-prior).
 2. **Define the task.** Provide the time axis, past observations, and available context. Pass in your own initial forecast and quantiles, or use a local Chronos-3 Base checkpoint.
 3. **Read the result.** Use `forecast_values` for the final forecast, `c0_values` for the original, and `operations_chain` to inspect the edits.
 

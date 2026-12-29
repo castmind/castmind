@@ -8,6 +8,7 @@
   <p>
     <a href="https://castmind.github.io/">项目主页</a> ·
     <a href="https://huggingface.co/USTC-AGI/CastMind-M1">Hugging Face</a> ·
+    <a href="https://modelscope.cn/models/USTC-AGI/CastMind-M1/files">魔搭社区</a> ·
     <a href="harness/README.zh-CN.md">Harness</a> ·
     <a href="README.md" lang="en">English</a>
   </p>
@@ -59,7 +60,7 @@ CastMind-M1 的全样本 MAE 为 **0.8456**，是图中最低值，较 Cast-R1�
 
 [Python 版 Harness](harness/castmind/) 负责校验任务、调用工具并返回选定的预测值及其修改记录。
 
-1. **连接模型服务。** 部署 [CastMind-M1 权重](https://huggingface.co/USTC-AGI/CastMind-M1)，在[接入示例](harness/README.zh-CN.md#推理接入)的 `chat_fn` 回调中调用模型服务。
+1. **连接模型服务。** 从 [Hugging Face](https://huggingface.co/USTC-AGI/CastMind-M1) 或[魔搭社区](https://modelscope.cn/models/USTC-AGI/CastMind-M1/files) 下载 CastMind-M1 权重并部署模型，在[接入示例](harness/README.zh-CN.md#固定先验)的 `chat_fn` 回调中调用模型服务。
 2. **提供预测任务。** 传入时间轴、历史观测和可用的情境信息。可以自行提供初始预测和分位数，也可以使用本地的 Chronos-3 Base 模型生成。
 3. **查看预测结果。** `forecast_values` 是最终预测，`c0_values` 是初始预测，`operations_chain` 记录了从初始预测到最终预测的各步修改。
 
